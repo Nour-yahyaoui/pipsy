@@ -94,8 +94,8 @@ Usage guidance (not a strict ratio, but the intended feel):
 
 - Big head (≥ 35 % of height), body compact, limbs short and tube-shaped with
   round hands/feet.
-- Eyes: ink ovals or dots plus a white highlight circle; distance between eyes
-  ≈ one eye-width; eyes sit slightly above the face center.
+- Eyes: ink ovals or dots plus a small white highlight; the gap between the
+  eyes is roughly 1–3 eye-widths, and eyes sit slightly above the face center.
 - Mouths: one rounded-cap stroke (smile, small open ellipse with cream/ink).
 - Expressions come from eyebrows, eye shape and mouth curve — keep them simple.
 - Antennae, ear tufts, tails and hair blobs are welcome; keep silhouette
