@@ -264,6 +264,27 @@ class RustGeneratedArtTests(unittest.TestCase):
                 problems.append(f"{path.name}:{lineno}: {message}")
         self.assertEqual(problems, [])
 
+    def test_count_assertions_match_the_art(self):
+        import re
+
+        problems = []
+        for path in sorted(self.MATH.glob("*.rs")):
+            text = path.read_text("utf-8")
+            match = re.search(r'r#"(.*?)"#;', text, flags=re.S)
+            if not match:
+                continue
+            svg = match.group(1)
+            zone = text[match.end():]
+            for cm in re.finditer(r'SVG\.matches\("((?:[^"\\]|\\.)*)"\)\.count\(\),\s*(\d+)', zone):
+                raw, expected = cm.groups()
+                needle = re.sub(r"\\(.)", r"\1", raw)
+                actual = svg.count(needle)
+                if actual != int(expected):
+                    problems.append(
+                        f"{path.name}: matches({needle!r}) counts {actual}, asserted {expected}"
+                    )
+        self.assertEqual(problems, [])
+
     def test_test_needles_exist_in_svg(self):
         import re
 
