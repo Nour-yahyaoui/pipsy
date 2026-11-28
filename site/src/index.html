@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pipsy — big, friendly illustrations for web apps</title>
-  <meta name="description" content="Pipsy is a library of large, cute, colorful SVG illustrations — scenes, characters and objects for empty states, onboarding, auth pages and celebrations. Rust crate + npm package.">
+  <meta name="description" content="Pipsy is a library of large, cute, colorful SVG illustrations — scenes, characters and objects for empty states, onboarding, auth pages and celebrations. Rust crate, npm package and Python package for Flask &amp; Django.">
   <link rel="icon" type="image/svg+xml" href="assets/illustrations/pip.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -18,8 +18,8 @@
       <a href="#gallery">Collection</a>
       <a href="#palette">Palette</a>
       <a href="#usage">Usage</a>
-      <a href="https://github.com/Nour-yahyaoui/pipsy">GitHub</a>
-      <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+      <a href="https://github.com/Nour-yahyaoui/pipsy"><i data-icon="github" data-size="18" class="toolbar-icon"></i> GitHub</a>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode"><i data-icon="moon" data-size="18"></i></button>
     </nav>
   </header>
 
@@ -31,12 +31,12 @@
         <p class="lede">
           Cute 2D SVG scenes and characters with soft flat colors and rounded ink
           strokes — for empty states, onboarding, 404s and celebrations.
-          A dependency-free Rust crate, an npm package and a palette that plays
-          nice with your UI.
+          A dependency-free Rust crate, an npm package, a Python package for
+          Flask &amp; Django, and a palette that plays nice with your UI.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#gallery">Browse the collection</a>
-          <a class="btn btn-ghost" href="#usage">Get started</a>
+          <a class="btn btn-primary" href="#gallery"><i data-icon="layout-grid" data-size="18"></i> Browse the collection</a>
+          <a class="btn btn-ghost" href="#usage"><i data-icon="code" data-size="18"></i> Get started</a>
         </div>
         <p class="hero-meta"><span id="hero-count">…</span> illustrations · 512 × 512 SVG · MIT OR Apache-2.0</p>
       </div>
@@ -56,6 +56,7 @@
       <div class="toolbar">
         <label class="search">
           <span class="sr-only">Search illustrations</span>
+          <i data-icon="search" data-size="18" class="search-icon"></i>
           <input id="search" type="search" placeholder="Search: rocket, 404, sleep…" autocomplete="off">
         </label>
         <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
@@ -68,14 +69,14 @@
       <h2>Drop it in</h2>
       <div class="code-cards">
         <article class="code-card">
-          <header><span>Plain HTML</span><button class="copy-btn" data-copy-target="code-html" type="button">Copy</button></header>
+          <header><span>Plain HTML</span><button class="copy-btn" data-copy-target="code-html" type="button"><i data-icon="copy" data-size="15"></i> Copy</button></header>
           <pre id="code-html"><code>&lt;script src="https://cdn.jsdelivr.net/npm/pipsy/dist/global.js"&gt;&lt;/script&gt;
 &lt;i data-pipsy="rocket"&gt;&lt;/i&gt;
 &lt;i data-pipsy="empty-inbox" data-size="320" aria-label="Nothing here"&gt;&lt;/i&gt;
 &lt;script&gt;Pipsy.create();&lt;/script&gt;</code></pre>
         </article>
         <article class="code-card">
-          <header><span>ESM / TypeScript</span><button class="copy-btn" data-copy-target="code-esm" type="button">Copy</button></header>
+          <header><span>ESM / TypeScript</span><button class="copy-btn" data-copy-target="code-esm" type="button"><i data-icon="copy" data-size="15"></i> Copy</button></header>
           <pre id="code-esm"><code>import { create, get, element } from 'pipsy';
 
 create();                    // render every &lt;i data-pipsy&gt;
@@ -83,16 +84,25 @@ const svg = get('rocket');   // raw SVG string, SSR-safe
 const node = element('pip', { size: 320, label: 'Pip' });</code></pre>
         </article>
         <article class="code-card">
-          <header><span>Rust</span><button class="copy-btn" data-copy-target="code-rust" type="button">Copy</button></header>
+          <header><span>Rust</span><button class="copy-btn" data-copy-target="code-rust" type="button"><i data-icon="copy" data-size="15"></i> Copy</button></header>
           <pre id="code-rust"><code>use pipsy::{art, get};
 
 let rocket = art::rocket();        // typed accessor
 let scene = get("empty-inbox");    // kebab-case lookup
 print!("{rocket}");                // raw SVG markup</code></pre>
         </article>
+        <article class="code-card">
+          <header><span>Python · Flask &amp; Django</span><button class="copy-btn" data-copy-target="code-python" type="button"><i data-icon="copy" data-size="15"></i> Copy</button></header>
+          <pre id="code-python"><code>from pipsy import art, render
+
+svg = art.rocket()                             # typed accessor
+tag = render("empty-inbox", size=320)          # SafeSvg (__html__)
+# Flask:  {{ pipsy("rocket", size=320) }}
+# Django: {% load pipsy %}{% pipsy "rocket" size=320 %}</code></pre>
+        </article>
       </div>
       <p class="usage-note">
-        Install once: <code>npm install pipsy</code> or <code>cargo add pipsy</code> (once published).
+        Install once: <code>npm install pipsy</code>, <code>pip install pipsy-py</code> or <code>cargo add pipsy</code> (once published).
         Every illustration is also a plain file: <code>pipsy/illustrations/rocket.svg</code>.
       </p>
     </section>
@@ -108,6 +118,7 @@ print!("{rocket}");                // raw SVG markup</code></pre>
   </footer>
 
   <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/actix-icons.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -4,16 +4,16 @@
 
 Pipsy is a library of large, cute, colorful 2D SVG illustrations — scenes,
 characters and objects for empty states, onboarding, auth pages and
-celebrations — published as a Rust crate (`pipsy`) and an npm package
-(`pipsy`), plus a landing page. It is the "big scenes and characters" sibling
-of [actix-icons](https://github.com/Nour-yahyaoui/actix-icons), the 2,144-icon
-interface glyph library, and mirrors its conventions: canonical kebab-case
-names, compile-time Rust embedding, generated JavaScript distributions and
-deterministic validation tooling.
+celebrations — published as a Rust crate (`pipsy`), an npm package (`pipsy`)
+and a PyPI package (`pipsy-py`), plus a landing page. It is the "big scenes and
+characters" sibling of [actix-icons](https://github.com/Nour-yahyaoui/actix-icons),
+the 2,144-icon interface glyph library, and mirrors its conventions: canonical
+kebab-case names, compile-time Rust embedding, generated JavaScript & Python
+distributions and deterministic validation tooling.
 
 > **Status: under active development.** STYLE.md is locked in and the build
 > pipeline exists; illustrations are being drawn one commit at a time. Nothing
-> is published to npm or crates.io yet — see RELEASE.md for the plan.
+> is published to npm, crates.io or PyPI yet — see RELEASE.md for the plan.
 
 ## What's included
 
@@ -29,6 +29,11 @@ deterministic validation tooling.
 - **`pipsy` npm package**: ESM + CommonJS + TypeScript declarations, flat SVG
   files, `catalog.json`, `pipsy.css`, per-illustration modules, zero runtime
   dependencies — fully generated from the Rust crate sources.
+- **`pipsy-py` PyPI package**: installs the `pipsy` Python module with zero
+  runtime dependencies, typed `pipsy.art` accessors, HTML-safe `SafeSvg`
+  rendering (`__html__`), first-class Flask (`pipsy.flask.Pipsy`) and Django
+  (`pipsy.django` template tags + `staticfiles`) integrations, and PEP 561
+  type annotations.
 - **A landing page** (`site/`) showcasing the collection.
 - **Deterministic tooling**: one `scripts/generate.py` validates all SVGs
   against STYLE.md and regenerates every distribution; `--check` catches drift;
@@ -39,6 +44,7 @@ deterministic validation tooling.
 ```
 crates/pipsy/          the published Rust crate (canonical SVGs + src)
 packages/pipsy/        the npm package (generated — never edit by hand)
+packages/pipsy-py/     the PyPI package (`pipsy-py` -> `import pipsy`, Flask + Django)
 site/                  the landing page
 art/                   notes, drafts and style studies (not shipped)
 metadata/              collection metadata (hand-maintained) + generated index
@@ -105,6 +111,34 @@ The JavaScript package covers ESM, CommonJS, a browser global and flat SVGs:
 <script src="https://cdn.jsdelivr.net/npm/pipsy/dist/global.js"></script>
 <i data-pipsy="empty-inbox" data-size="320"></i>
 <script>Pipsy.create();</script>
+```
+
+The Python package (`pip install pipsy-py`, plus optional `[flask]` and
+`[django]` extras) works standalone or inside Flask and Django templates:
+
+```python
+from pipsy import art, get, render
+
+rocket = art.rocket()                             # typed accessor -> Illustration
+scene = get("empty-inbox")                        # kebab-case lookup -> Illustration | None
+markup = render("rocket", size=320, label="Ship") # HTML-safe <svg> (SafeSvg)
+```
+
+```python
+# Flask
+from flask import Flask, render_template_string
+from pipsy.flask import Pipsy
+
+app = Flask(__name__)
+Pipsy(app)  # registers {{ pipsy(...) }}, {{ pipsy_css() }} and static Blueprint
+```
+
+```django
+{# Django — add "pipsy.django" to INSTALLED_APPS #}
+{% load pipsy static %}
+{% pipsy_css %}
+{% pipsy "empty-inbox" size=320 label="Nothing here" class="mx-auto" %}
+<img src="{% static 'pipsy/illustrations/pip.svg' %}" alt="" width="240" height="240">
 ```
 
 Nothing is published yet — see RELEASE.md for the release checklist.

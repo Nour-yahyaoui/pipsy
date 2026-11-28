@@ -6,9 +6,18 @@ const RUST_KEYWORDS = new Set(
   'as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while abstract become box do final macro override priv typeof unsized virtual yield try gen'.split(' ')
 );
 
+const PYTHON_KEYWORDS = new Set(
+  'False None True and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try type while with yield _'.split(' ')
+);
+
 function rustName(name) {
   const snake = name.replaceAll('-', '_');
   return RUST_KEYWORDS.has(snake) ? `${snake}_art` : snake;
+}
+
+function pythonName(name) {
+  const snake = name.replaceAll('-', '_');
+  return PYTHON_KEYWORDS.has(snake) ? `${snake}_art` : snake;
 }
 
 function toast(message) {
@@ -35,8 +44,6 @@ async function copySvg(name) {
 
 function cardHtml(item) {
   const name = item.name;
-  const rust = `pipsy::art::${rustName(name)}()`;
-  const jsImport = `import rocket from 'pipsy/dist/illustrations/${name}.js';`.replace('rocket', rustName(name));
   const chips = item.categories.map((c) => `<span>${c}</span>`).join('');
   return `
     <article class="card" data-name="${name}">
@@ -45,11 +52,12 @@ function cardHtml(item) {
         <h3>${escapeHtml(item.title)}</h3>
         <div class="cats">${chips}</div>
         <div class="actions">
-          <button class="icon-btn" data-action="copy-svg" type="button">Copy SVG</button>
+          <button class="icon-btn" data-action="copy-svg" type="button"><i data-icon="copy" data-size="14"></i> Copy SVG</button>
           <button class="icon-btn" data-action="copy-html" type="button">HTML</button>
           <button class="icon-btn" data-action="copy-rust" type="button">Rust</button>
+          <button class="icon-btn" data-action="copy-py" type="button">Python</button>
           <button class="icon-btn" data-action="copy-js" type="button">JS</button>
-          <a class="icon-btn" href="assets/illustrations/${name}.svg" download="${name}.svg">↓ SVG</a>
+          <a class="icon-btn" href="assets/illustrations/${name}.svg" download="${name}.svg"><i data-icon="download" data-size="14"></i> SVG</a>
         </div>
       </div>
     </article>`;
@@ -72,7 +80,9 @@ function matches(item) {
 
 function render() {
   const items = state.catalog.illustrations.filter(matches);
-  document.getElementById('grid').innerHTML = items.map(cardHtml).join('');
+  const grid = document.getElementById('grid');
+  grid.innerHTML = items.map(cardHtml).join('');
+  globalThis.ActixIcons?.create({ root: grid });
   document.getElementById('count').textContent =
     `${items.length} of ${state.catalog.illustrations.length} illustrations`;
 }
@@ -133,9 +143,16 @@ document.addEventListener('click', async (event) => {
       await copyText(html, `Copied <img> snippet for ${name}`);
       break;
     }
-    case 'copy-rust':
+    case 'copy-rust': {
+      const rust = `pipsy::art::${rustName(name)}()`;
       await copyText(rust, `Copied Rust snippet for ${name}`);
       break;
+    }
+    case 'copy-py': {
+      const py = `pipsy.art.${pythonName(name)}()`;
+      await copyText(py, `Copied Python snippet for ${name}`);
+      break;
+    }
     case 'copy-js': {
       const js = `import ${rustName(name)} from 'pipsy/dist/illustrations/${name}.js';`;
       await copyText(js, `Copied JS import for ${name}`);
@@ -150,19 +167,27 @@ document.getElementById('search').addEventListener('input', (event) => {
 });
 
 const themeToggle = document.getElementById('theme-toggle');
+
+function syncThemeIcon(isDark) {
+  themeToggle.innerHTML = `<i data-icon="${isDark ? 'sun' : 'moon'}" data-size="18"></i>`;
+  globalThis.ActixIcons?.create({ root: themeToggle });
+}
+
 themeToggle.addEventListener('click', () => {
   const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
   document.body.dataset.theme = next;
-  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  syncThemeIcon(next === 'dark');
   try { localStorage.setItem('pipsy-theme', next); } catch { /* private mode */ }
 });
 try {
   const saved = localStorage.getItem('pipsy-theme');
   if (saved === 'dark' || (saved === null && matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.body.dataset.theme = 'dark';
-    themeToggle.textContent = '☀️';
+    syncThemeIcon(true);
   }
 } catch { /* private mode */ }
+
+globalThis.ActixIcons?.create();
 
 fetch('assets/catalog.json')
   .then((response) => response.json())
