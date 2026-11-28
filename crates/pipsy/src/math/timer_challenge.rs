@@ -2,6 +2,7 @@
 // Scene: stopwatch face with 12 ticks; the ring drains while the hand sweeps one full turn per 6s.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Timer Challenge illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="timer-challenge" role="img" aria-labelledby="timer-challenge__t">
 <title id="timer-challenge__t">Stopwatch draining one full turn in six seconds</title>
 <style>

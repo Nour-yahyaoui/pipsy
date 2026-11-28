@@ -2,6 +2,7 @@
 // Scene: u = (3,1) primary, v = (1,2) secondary from origin (120,220); u+v = (4,3) accent.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Vectors illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-vectors" role="img" aria-labelledby="math-vectors__t">
 <title id="math-vectors__t">Two vectors and their sum completing a parallelogram</title>
 <style>

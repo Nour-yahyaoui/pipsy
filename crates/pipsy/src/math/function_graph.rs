@@ -3,6 +3,7 @@
 // Mapping: px = 200 + 40x, py = 150 - 20y (roots at 160 and 360, vertex at 230).
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Function Graph illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-function-graph" role="img" aria-labelledby="math-function-graph__t">
 <title id="math-function-graph__t">A parabola with vertex, roots and axis of symmetry</title>
 <style>

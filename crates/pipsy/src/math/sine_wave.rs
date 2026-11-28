@@ -2,6 +2,7 @@
 // Scene: y = sin(x) over [0, 2π]; px = 60 + 48x, py = 150 - 60y; ticks at π/2, π, 3π/2, 2π.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Sine Wave illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-sine-wave" role="img" aria-labelledby="math-sine-wave__t">
 <title id="math-sine-wave__t">One full sine wave with its peaks marked</title>
 <style>
@@ -51,7 +52,7 @@ mod tests {
 
     #[test]
     fn pi_tick_has_the_pi_glyph_only_at_pi() {
-        assert_eq!(SVG.matches("<g transform=\"translate(").count() >= 1, true);
+        assert!(SVG.matches("<g transform=\"translate(").count() >= 1);
         assert!(SVG.contains("translate(200.8,160) scale(0.2)"), "pi glyph under the pi tick");
         assert!(!SVG.contains("translate(108,160)"), "no glyph at pi/2");
     }

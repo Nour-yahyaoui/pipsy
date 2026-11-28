@@ -2,6 +2,7 @@
 // Scene: y = 3 + 1.6 sin(0.9x) over [0.4, 6.4]; Riemann layers 4/8/16 then the smooth area.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Integral as Area illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-integral-area" role="img" aria-labelledby="math-integral-area__t">
 <title id="math-integral-area__t">Riemann rectangles refining into the area under a curve</title>
 <style>

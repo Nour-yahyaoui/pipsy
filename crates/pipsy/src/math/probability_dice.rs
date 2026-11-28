@@ -3,6 +3,7 @@
 // Motion: tumble = translate+bounce with steps() switching between pip groups, settle on 3/4.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Probability Dice illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="math-probability-dice" role="img" aria-labelledby="math-probability-dice__t">
 <title id="math-probability-dice__t">Two tumbling dice settling on three and four</title>
 <style>

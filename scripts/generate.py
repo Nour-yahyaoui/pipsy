@@ -1274,6 +1274,7 @@ def build_outputs(data, illustrations, aliases, assets):
         module = math_module(asset["name"])
         # `items.rs` is a file module, so a bare `pub mod` would resolve under
         # `src/math/items/`; pin each child to its real file in `src/math/`.
+        items.append(f"/// {asset.get('title') or module} illustration.")
         items.append(f'#[path = "{module}.rs"]')
         items.append(f"pub mod {module};")
     items.append("")

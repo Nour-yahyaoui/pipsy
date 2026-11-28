@@ -2,6 +2,7 @@
 // Scene: Pipsy with both arms up, mouth open, rays bursting around the antenna, exclamation above.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Pipsy Eureka illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="pipsy-eureka" role="img" aria-labelledby="pipsy-eureka__t">
 <title id="pipsy-eureka__t">Pipsy shouting eureka with a burst of rays</title>
 <style>

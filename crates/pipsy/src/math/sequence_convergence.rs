@@ -3,6 +3,7 @@
 // with the epsilon band [0.75, 1.25]; dots inside the band turn mint.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Sequence Convergence illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-sequence-convergence" role="img" aria-labelledby="math-sequence-convergence__t">
 <title id="math-sequence-convergence__t">A sequence whose dots settle into the epsilon band</title>
 <style>

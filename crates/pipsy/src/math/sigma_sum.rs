@@ -2,6 +2,7 @@
 // Scene: staircase of unit blocks 1..5 rows (15 cubes), Sigma with n above and i=1 below.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Sigma Sum illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-sigma-sum" role="img" aria-labelledby="math-sigma-sum__t">
 <title id="math-sigma-sum__t">A staircase of blocks summed by sigma</title>
 <style>

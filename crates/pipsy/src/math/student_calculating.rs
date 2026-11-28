@@ -2,6 +2,7 @@
 // Scene: student writing 2+2=4 on a sheet; pencil hand bobs while digits appear one by one.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Student Calculating illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="student-calculating" role="img" aria-labelledby="student-calculating__t">
 <title id="student-calculating__t">Student writing two plus two equals four</title>
 <style>

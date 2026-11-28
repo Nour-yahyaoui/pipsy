@@ -422,10 +422,10 @@ mod tests {
 ${RUST_FMT}
     #[test]
     fn twenty_four_keyframes_every_fifteen_degrees() {
-        for deg in [0f32, 15, 45, 90, 180, 270, 345] {
-            assert!(SVG.contains(&format!("{}%{{transform:rotate({}deg)}}", num(deg), num2(-deg))), "deg {deg}");
+        for deg in [0.0f32, 15.0, 45.0, 90.0, 180.0, 270.0, 345.0] {
+            assert!(SVG.contains(&format!("{}%{{transform:rotate({}deg)}}", n(deg), n2(-deg))), "deg {deg}");
         }
-        assert_eq!(SVG.matches("rotate(-").count() >= 24, true);
+        assert!(SVG.matches("rotate(-").count() >= 24);
     }
 
     #[test]
@@ -515,7 +515,7 @@ ${RUST_FMT}
 
     #[test]
     fn pi_tick_has_the_pi_glyph_only_at_pi() {
-        assert_eq!(SVG.matches("<g transform=\\"translate(").count() >= 1, true);
+        assert!(SVG.matches("<g transform=\\"translate(").count() >= 1);
         assert!(SVG.contains("translate(200.8,160) scale(0.2)"), "pi glyph under the pi tick");
         assert!(!SVG.contains("translate(108,160)"), "no glyph at pi/2");
     }

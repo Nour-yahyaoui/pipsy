@@ -3,6 +3,7 @@
 // and the square on the hypotenuse drawn dashed (5u). Legend: a² + b² = c².
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Pythagoras illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-pythagoras" role="img" aria-labelledby="math-pythagoras__t">
 <title id="math-pythagoras__t">The 3-4-5 right triangle with squares on every side</title>
 <style>

@@ -37,7 +37,7 @@ fn strokes(c: char) -> Option<&'static str> {
         }
         let mut parts = line.split('|');
         let first = parts.next()?;
-        if first.chars().next() == Some(c) && first.chars().count() == 1 {
+        if first.starts_with(c) && first.chars().count() == 1 {
             // Re-join without the char column; strokes are the remaining fields.
             let rest = &line[first.len() + 1..];
             return Some(rest);
@@ -117,12 +117,22 @@ mod tests {
             }
             let mut parts = line.split('|');
             let column = parts.next().unwrap();
-            assert_eq!(column.chars().count(), 1, "char column must be one char: {line}");
+            assert_eq!(
+                column.chars().count(),
+                1,
+                "char column must be one char: {line}"
+            );
             let strokes: Vec<&str> = parts.collect();
             assert!(!strokes.is_empty(), "glyph needs strokes: {line}");
             for d in strokes {
-                assert!(d.starts_with('M') || d.starts_with('m'), "stroke must move first: {d}");
-                assert!(!d.contains('<') && !d.contains('>'), "no markup in table: {d}");
+                assert!(
+                    d.starts_with('M') || d.starts_with('m'),
+                    "stroke must move first: {d}"
+                );
+                assert!(
+                    !d.contains('<') && !d.contains('>'),
+                    "no markup in table: {d}"
+                );
             }
         }
     }
@@ -132,9 +142,15 @@ mod tests {
         let (x, y, size) = (40.0, 30.0, 28.0);
         for c in CHARS.iter() {
             let g = glyph(*c, x, y, size);
-            assert!(g.contains(&format!("translate({x},{y})")), "glyph {c:?} origin");
+            assert!(
+                g.contains(&format!("translate({x},{y})")),
+                "glyph {c:?} origin"
+            );
             assert!(!g.contains("<text"), "glyph {c:?} must not contain <text>");
-            assert!(!g.contains("http"), "glyph {c:?} must not reference externals");
+            assert!(
+                !g.contains("http"),
+                "glyph {c:?} must not reference externals"
+            );
         }
     }
 

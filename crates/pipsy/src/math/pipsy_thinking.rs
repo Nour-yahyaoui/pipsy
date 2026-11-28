@@ -2,6 +2,7 @@
 // Scene: Pipsy close-up looking up at a thought bubble holding a question mark.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Pipsy Thinking illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="pipsy-thinking" role="img" aria-labelledby="pipsy-thinking__t">
 <title id="pipsy-thinking__t">Pipsy thinking with a question bubble</title>
 <style>
