@@ -19,8 +19,9 @@
 /// Strokes per glyph, in a 0..100 unit box, as embedded at compile time.
 pub const TABLE: &str = include_str!("glyphs.table");
 
-/// Stroke width in unit-box space; renders as 0.16 × `size` on canvas.
-pub const STROKE_UNITS: f32 = 16.0;
+/// Stroke width in unit-box space; renders as 0.07 × `size` on canvas
+/// (about 2 px at the typical 28–30 unit glyph sizes).
+pub const STROKE_UNITS: f32 = 7.0;
 
 /// All characters with a glyph, sorted.
 pub const CHARS: &[char] = &[
@@ -67,7 +68,7 @@ pub fn glyph(c: char, x: f32, y: f32, size: f32) -> String {
         "<g transform=\"translate({}) scale({})\" fill=\"none\" stroke-width=\"{}\" stroke-linecap=\"round\" stroke-linejoin=\"round\">",
         fmt(x) + "," + &fmt(y),
         fmt(scale),
-        fmt(STROKE_UNITS / scale),
+        fmt(STROKE_UNITS),
     );
     for d in spec.split('|') {
         out.push_str(&format!("<path d=\"{d}\"/>"));

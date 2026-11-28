@@ -11,10 +11,12 @@ const { Resvg } = require('/tmp/render/node_modules/@resvg/resvg-js');
 const args = process.argv.slice(2);
 const out = args[0];
 const dark = args.includes('--dark');
+const reducedMotion = args.includes('--reduced');
 const sizeIndex = args.indexOf('--size');
 const size = sizeIndex >= 0 ? Number(args[sizeIndex + 1]) : 460;
-const skip = new Set(['--dark', '--size', args[sizeIndex + 1]]);
-const files = args.slice(1).filter((a, i) => !skip.has(a) && !(sizeIndex >= 0 && i === sizeIndex + 1));
+const skip = new Set(['--dark', '--reduced', '--size']);
+if (sizeIndex >= 0) skip.add(args[sizeIndex + 1]);
+const files = args.slice(1).filter((a) => !skip.has(a));
 
 const VAR = (css) => css.replace(/var\(--[a-zA-Z0-9_-]+,\s*(#[0-9A-Fa-f]{3,8})\)/g, '$1');
 
@@ -69,7 +71,12 @@ function flatten(svg) {
       rules.push([m[1].trim(), m[2].trim()]);
     }
   }
-  void reduced;
+  if (reducedMotion) {
+    for (const m of (reduced || '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      rules.push([m[1].trim(), m[2].trim()]);
+    }
+  }
+  void reducedMotion;
 
   // Custom property map in rule order (later wins).
   const vars = new Map();
@@ -87,6 +94,10 @@ function flatten(svg) {
     });
 
   let markup = svg.replace(/<style>[\s\S]*?<\/style>/, '');
+  if (reducedMotion) {
+    // Drop the static data attribute declarations so reduced rules win cleanly.
+    markup = markup.replace(/ data-pipsy-static="true"/g, '');
+  }
   for (const [selector, declsRaw] of rules) {
     if (!selector.startsWith('.') || selector.includes(' ')) continue;
     const className = selector.slice(1);
@@ -99,7 +110,11 @@ function flatten(svg) {
         return [prop.trim(), substitute(rest.join(':').trim())];
       })
       .filter(([prop]) => !prop.startsWith('--') && prop !== 'animation')
-      .map(([prop, value]) => [prop, value]);
+      // resvg parses SVG transform attributes (no CSS units): strip `px`/`deg`.
+      .map(([prop, value]) => [
+        prop,
+        prop === 'transform' ? value.replace(/([\d.+-]+)px/g, '$1').replace(/deg/g, '') : value,
+      ]);
     if (!decls.length) continue;
     const tagPattern = new RegExp(`<([a-zA-Z]+)((?:[^>"]|"[^"]*")*?)class="([^"]*)\\b${className}\\b([^"]*)"((?:[^>"]|"[^"]*")*?)(/?)>`, 'g');
     markup = markup.replace(tagPattern, (full, tag, before, clsBefore, clsAfter, after, selfClose) => {

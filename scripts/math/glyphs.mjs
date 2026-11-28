@@ -26,7 +26,7 @@ function fmt(value) {
   return rounded.toFixed(2).replace(/0$/, '').replace(/\.$/, '');
 }
 
-export const STROKE_UNITS = 16;
+export const STROKE_UNITS = 7;
 
 /**
  * One glyph as a <g> translated to (x, y) top-left and scaled to `size`.
@@ -38,7 +38,7 @@ export function glyph(c, x, y, size) {
   const scale = size / 100;
   let out =
     `<g transform="translate(${fmt(x)},${fmt(y)}) scale(${fmt(scale)})" fill="none"` +
-    ` stroke-width="${fmt(STROKE_UNITS / scale)}" stroke-linecap="round" stroke-linejoin="round">`;
+    ` stroke-width="${fmt(STROKE_UNITS)}" stroke-linecap="round" stroke-linejoin="round">`;
   for (const d of spec) out += `<path d="${d}"/>`;
   return out + '</g>';
 }

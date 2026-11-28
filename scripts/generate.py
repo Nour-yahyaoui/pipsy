@@ -420,7 +420,7 @@ def load_math_source(item):
 def without_media(css):
     """Strip every @media block (their declarations are checked separately)."""
     while True:
-        match = re.search(r"@media[^{]*\{", css)
+        match = re.search(r"@media[^{]*", css)
         if match is None:
             return css
         start = css.index("{", match.end())
@@ -576,7 +576,7 @@ def validate_math_svg(item, text):
                 continue
             require(prop in KEYFRAME_PROPS, f"{name}: keyframes may only use {sorted(KEYFRAME_PROPS)}, got {prop}")
 
-    animations = re.findall(r"animation\s*:\s*([^;]+)", without_media(css))
+    animations = re.findall(r"animation\s*:\s*([^;}]+)", without_media(css))
     keyframe_names = {kf_name for kf_name, _ in keyframe_blocks(css)}
     for declaration in animations:
         require("infinite" in declaration, f"{name}: animations must loop infinitely")
