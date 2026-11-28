@@ -16,7 +16,11 @@
 //! Rust keywords get an `_art` suffix (e.g. [`art::box_art`]).
 //! Returned SVGs are decorative markup by default: add `aria-hidden="true"`
 //! to your wrapper, or supply an accessible label in the consuming application.
-#![no_std]
+//!
+//! The Math Pack (module [`math`], see MATH-PACK.md) needs string building for
+//! its glyph API, so the crate is `no_std` only when the `math` feature is
+//! disabled; `full` (the default) includes it.
+#![cfg_attr(not(feature = "math"), no_std)]
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
@@ -25,6 +29,14 @@ use core::fmt;
 #[rustfmt::skip]
 mod generated;
 pub use generated::{art, ALL, NAMES};
+
+/// The math pack: lesson illustrations plus glyph and graph helpers.
+#[cfg(feature = "math")]
+pub mod math;
+
+/// Pipsy mascot parts as reusable SVG fragments (used by the math pack).
+#[cfg(feature = "math")]
+pub mod mascot;
 
 /// An immutable illustration backed entirely by compile-time static data.
 ///
