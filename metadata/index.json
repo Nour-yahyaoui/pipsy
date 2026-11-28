@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 0,
+  "count": 1,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -29,6 +29,20 @@
       "description": "Mail, chat bubbles, notifications and messages."
     }
   },
-  "illustrations": {},
+  "illustrations": {
+    "pip": {
+      "title": "Pip the Mascot",
+      "categories": [
+        "characters"
+      ],
+      "tags": [
+        "mascot",
+        "hello",
+        "welcome",
+        "onboarding",
+        "greeting"
+      ]
+    }
+  },
   "aliases": {}
 }

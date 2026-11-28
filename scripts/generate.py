@@ -57,6 +57,9 @@ KEYWORDS = set(
 )
 
 ROOT_ATTRS = {"xmlns": XMLNS, "width": CANVAS, "height": CANVAS, "viewBox": VIEWBOX}
+# Optional inherited defaults on the root element; when present they must be
+# "round", so every stroked shape in the file gets rounded caps and joins.
+ROOT_INHERITED = {"stroke-linecap", "stroke-linejoin"}
 STROKE_ATTRS = ("stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray")
 PAINT_ATTRS = {
     "fill",
@@ -224,13 +227,15 @@ def validate_svg(name, text):
     # ElementTree consumes the xmlns declaration; the raw-text check below
     # guarantees it exists exactly once, so only paintable attrs live in attrib.
     require(
-        set(root_attrs) == set(ROOT_ATTRS) - {"xmlns"},
-        f"root attributes must be exactly {sorted(ROOT_ATTRS)}",
+        set(root_attrs) <= (set(ROOT_ATTRS) - {"xmlns"}) | ROOT_INHERITED,
+        f"root attributes must be {sorted(ROOT_ATTRS)} plus optional {sorted(ROOT_INHERITED)}",
     )
+    for key in ROOT_INHERITED & set(root_attrs):
+        require(root_attrs[key] == "round", f"root {key} must be round")
     for key, expected in ROOT_ATTRS.items():
         if key == "xmlns":
             continue
-        require(root_attrs[key] == expected, f"root {key} must be {expected!r}")
+        require(root_attrs.get(key) == expected, f"root {key} must be {expected!r}")
 
     ids = {}
     refs = []
@@ -244,7 +249,7 @@ def validate_svg(name, text):
         label = f"<{tag}>"
 
         if tag == "svg":
-            allowed = set(ROOT_ATTRS) - {"xmlns"}
+            allowed = (set(ROOT_ATTRS) - {"xmlns"}) | ROOT_INHERITED
         elif tag == "g":
             allowed = PAINT_ATTRS | set(STROKE_ATTRS)
         elif tag == "defs":
@@ -338,7 +343,7 @@ def validate_svg(name, text):
         for child in element:
             walk(child, child_stroke, child_fill, child_renderable)
 
-    walk(root, None, None, True)
+    walk(root, inherit_stroke(None, root_attrs), None, True)
     require(drawing_shapes > 0, "illustration must contain at least one drawn shape")
 
     for target, kind in refs:

@@ -44,6 +44,21 @@
       "description": "Mail, chat bubbles, notifications and messages."
     }
   ],
-  "illustrations": [],
+  "illustrations": [
+    {
+      "name": "pip",
+      "title": "Pip the Mascot",
+      "categories": [
+        "characters"
+      ],
+      "tags": [
+        "mascot",
+        "hello",
+        "welcome",
+        "onboarding",
+        "greeting"
+      ]
+    }
+  ],
   "aliases": {}
 }

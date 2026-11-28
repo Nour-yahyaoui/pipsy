@@ -1,2 +1,2 @@
 /** Canonical illustration names and supported aliases. Generated from SVG sources. */
-export type IllustrationName = never;
+export type IllustrationName = "pip";

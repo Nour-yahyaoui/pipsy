@@ -121,9 +121,11 @@ Usage guidance (not a strict ratio, but the intended feel):
 - UTF-8, no BOM, no tabs, no `\r`, exactly one trailing newline; pretty
   multi-line markup is fine (it is the source of truth, byte-copied into the
   npm package and embedded verbatim into Rust via `include_str!`).
-- Root element exactly:
+- Root element:
   `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">`
-  with no other root attributes.
+  with no other attributes, except optionally `stroke-linecap="round"` and
+  `stroke-linejoin="round"` as file-wide inherited ink defaults (recommended;
+  every stroked shape then inherits them).
 - Allowed elements: `svg`, `g`, `defs`, `clipPath`, `path`, `circle`,
   `ellipse`, `rect`, `line`, `polyline`, `polygon`, `use`.
 - Forbidden: `<text>`, `<image>`, `<script>`, `<style>`, gradients, filters,
