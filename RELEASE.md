@@ -77,11 +77,21 @@ the `pipsy` Python module with optional `flask` and `django` extras).
 ```sh
 cd packages/pipsy-py
 rm -rf dist build
-python3 -m pip install --upgrade build twine
+# PEP 668 distros (Ubuntu ≥ 23.04, Fedora) refuse system-wide pip installs —
+# build inside a virtualenv (`.venv/` is already gitignored):
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade build twine
 python3 -m build
 python3 -m twine check dist/*
+# Upload with a PyPI API token: username `__token__`, password = pypi-… token.
 python3 -m twine upload dist/*
+deactivate
 ```
+
+Dry-run against TestPyPI first if you like:
+`python3 -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
+(separate token, registered at test.pypi.org).
 
 ## 6. Tag and release on GitHub
 
