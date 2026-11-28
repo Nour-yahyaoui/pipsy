@@ -19,10 +19,12 @@ pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40
 mod tests {
     use super::SVG;
 
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
@@ -31,14 +33,10 @@ mod tests {
         }
     }
 
-    fn u(n: f32) -> f32 {
-        1.0 + (if n as i64 % 2 == 0 { 1.0 } else { -1.0 }) / n
-    }
-
     #[test]
     fn ten_dots_seven_of_them_mint() {
-        assert_eq!(SVG.matches("<circle").count(), 17, "10 accent dots + 7 mint overlays");
-        assert_eq!(SVG.matches("math-sequence-convergence__mint").count(), 7);
+        assert_eq!(SVG.matches("<circle").count(), 10, "ten terms");
+        assert_eq!(SVG.matches("<circle class=\"math-sequence-convergence__mint").count(), 7);
     }
 
     #[test]

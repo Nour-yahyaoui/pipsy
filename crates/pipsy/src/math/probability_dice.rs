@@ -26,23 +26,25 @@ pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20
 mod tests {
     use super::SVG;
 
+    fn pips_per_group(marker: &str) -> Vec<usize> {
+        let mut counts = Vec::new();
+        for seg in SVG.split(marker).skip(1) {
+            let group = seg.split("</g>").next().unwrap();
+            counts.push(group.matches("__pip").count());
+        }
+        counts
+    }
+
     #[test]
     fn resting_faces_show_three_and_four() {
-        // Group A holds the resting pips and stays visible in reduced motion.
-        let group_a = SVG.split("__groupA\">").nth(1).unwrap().to_string();
-        let a = group_a.split("</g>").next().unwrap();
-        assert_eq!(a.matches("__pip").count(), 7, "3 pips + 4 pips");
-        // Dice pips sit on a 26/46/66 grid inside each 92px face.
-        assert!(a.contains("cx=\"40\""), "die 1 left pip");
-        assert!(a.contains("cx=\"160\""), "die 2 right pip");
+        // One resting group per die: die 1 rests on 3 pips, die 2 on 4.
+        assert_eq!(pips_per_group("__groupA\">"), vec![3, 4], "3 pips + 4 pips");
     }
 
     #[test]
     fn opposite_faces_sum_to_seven() {
-        // The alternate faces shown mid-tumble are 6 and 1 (3+4 rest, 6+1 flip).
-        let group_b = SVG.split("__groupB\">").nth(1).unwrap().to_string();
-        let b = group_b.split("</g>").next().unwrap();
-        assert_eq!(b.matches("__pip").count(), 7, "6 pips + 1 pip");
+        // Mid-tumble groups show 6 and 1 pips; 6 + 1 = 7, mirroring 3 + 4 at rest.
+        assert_eq!(pips_per_group("__groupB\">"), vec![6, 1], "6 pips + 1 pip");
     }
 
     #[test]

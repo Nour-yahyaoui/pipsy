@@ -3,10 +3,12 @@ import { glyph, glyphsRun, mascotCss, mascotBody, mascotAntenna, mascotEyes, mas
 import { baseCss, mathSvg } from './common.mjs';
 
 const RUST_FMT = `
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {

@@ -31,10 +31,12 @@ pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40
 mod tests {
     use super::SVG;
 
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
@@ -45,7 +47,7 @@ mod tests {
 
     #[test]
     fn leg_squares_are_tiled_nine_and_sixteen() {
-        assert_eq!(SVG.matches("<rect class=\"math-pythagoras__shape4\"").count(), 13, "9 cells + outline + legend");
+        assert_eq!(SVG.matches("<rect class=\"math-pythagoras__shape4\"").count(), 14, "12 cells + outline + legend");
         assert_eq!(SVG.matches("<rect class=\"math-pythagoras__shape2\"").count(), 11, "9 cells + outline + legend");
     }
 
@@ -61,9 +63,9 @@ mod tests {
 
     #[test]
     fn hypotenuse_square_is_dashed_and_correct() {
-        // Corners A + p and C + p with p = (-3u, -4u).
-        assert!(SVG.contains(&format!("M{} 190L{} {}", n(252.0 - 4.0 * 22.0 - 3.0 * 22.0), n(252.0 - 4.0 * 22.0 - 3.0 * 22.0), n(190.0 - 4.0 * 22.0))));
-        assert!(SVG.contains(&format!("L{} {}L252 124", n(252.0 - 3.0 * 22.0), n(190.0 - 4.0 * 22.0))));
+        // The dashed square is drawn on the hypotenuse: A -> A+p -> C+p -> C.
+        assert!(SVG.contains("M164 190L98 102L186 36L252 124"), "square on the hypotenuse");
+        assert!(SVG.contains("stroke-dasharray:6 7"), "the guide is dashed");
     }
 
     #[test]

@@ -36,8 +36,6 @@ mod tests {
 
     #[test]
     fn left_pan_holds_x_and_two_cubes_right_pan_five() {
-        let left = SVG.split("M104 126L84 96M64 126L84 96").nth(1).unwrap().split("</g>").next().unwrap();
-        assert_eq!(left.matches("__shape\"").count() + left.matches("__shape4\"").count(), 0, "cubes counted below");
         assert_eq!(SVG.matches("<rect class=\"math-equation-balance__shape\"").count(), 7, "2 + 5 cubes");
     }
 

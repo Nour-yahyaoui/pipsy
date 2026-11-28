@@ -45,7 +45,7 @@ mod tests {
 
     #[test]
     fn two_pencils_one_touching_one_lifted() {
-        assert_eq!(SVG.matches("math-continuity-jump__pencilbody").count(), 2);
+        assert_eq!(SVG.matches("<path class=\"math-continuity-jump__pencilbody\"").count(), 2);
         assert!(SVG.contains("translate(122 182) rotate(24)"));
         assert!(SVG.contains("translate(336 84) rotate(38)"));
     }

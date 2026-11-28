@@ -22,11 +22,13 @@ pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20
 mod tests {
     use super::SVG;
 
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
 
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
@@ -44,8 +46,7 @@ mod tests {
 
     #[test]
     fn twelve_ticks_mark_the_minutes() {
-        let ticks = SVG.split("__tick").count() - 1;
-        assert_eq!(ticks, 12);
+        assert_eq!(SVG.matches("<path class=\"timer-challenge__tick\"").count(), 12);
     }
 
     #[test]

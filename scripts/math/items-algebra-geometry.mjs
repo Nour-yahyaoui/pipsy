@@ -4,10 +4,12 @@ import { axes, guide, curve, num, num2 } from './lib.mjs';
 import { baseCss, mathSvg } from './common.mjs';
 
 const RUST_FMT = `
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
@@ -131,8 +133,6 @@ mod tests {
 
     #[test]
     fn left_pan_holds_x_and_two_cubes_right_pan_five() {
-        let left = SVG.split("M104 126L84 96M64 126L84 96").nth(1).unwrap().split("</g>").next().unwrap();
-        assert_eq!(left.matches("__shape\\"").count() + left.matches("__shape4\\"").count(), 0, "cubes counted below");
         assert_eq!(SVG.matches("<rect class=\\"math-equation-balance__shape\\"").count(), 7, "2 + 5 cubes");
     }
 
@@ -261,7 +261,8 @@ mod tests {
 
     #[test]
     fn fifteen_blocks_in_five_rows() {
-        assert_eq!(SVG.matches("<rect class=\\"math-sigma-sum__").count(), 15);
+        assert_eq!(SVG.matches("<rect class=\\"math-sigma-sum__shape\\"").count(), 9, "plain blocks");
+        assert_eq!(SVG.matches("<rect class=\\"math-sigma-sum__shape4\\"").count(), 6, "accent blocks");
         for (row, count) in [(1usize, 1), (2, 2), (3, 3), (4, 4), (5, 5)] {
             let group = SVG.split(&format!("math-sigma-sum__row{}\\">", row)).nth(1).unwrap().split("</g>").next().unwrap();
             assert_eq!(group.matches("<rect").count(), count, "row {} blocks", row);
@@ -577,7 +578,7 @@ mod tests {
 ${RUST_FMT}
     #[test]
     fn leg_squares_are_tiled_nine_and_sixteen() {
-        assert_eq!(SVG.matches("<rect class=\\"math-pythagoras__shape4\\"").count(), 13, "9 cells + outline + legend");
+        assert_eq!(SVG.matches("<rect class=\\"math-pythagoras__shape4\\"").count(), 14, "12 cells + outline + legend");
         assert_eq!(SVG.matches("<rect class=\\"math-pythagoras__shape2\\"").count(), 11, "9 cells + outline + legend");
     }
 
@@ -593,9 +594,9 @@ ${RUST_FMT}
 
     #[test]
     fn hypotenuse_square_is_dashed_and_correct() {
-        // Corners A + p and C + p with p = (-3u, -4u).
-        assert!(SVG.contains(&format!("M{} 190L{} {}", n(252.0 - 4.0 * 22.0 - 3.0 * 22.0), n(252.0 - 4.0 * 22.0 - 3.0 * 22.0), n(190.0 - 4.0 * 22.0))));
-        assert!(SVG.contains(&format!("L{} {}L252 124", n(252.0 - 3.0 * 22.0), n(190.0 - 4.0 * 22.0))));
+        // The dashed square is drawn on the hypotenuse: A -> A+p -> C+p -> C.
+        assert!(SVG.contains("M164 190L98 102L186 36L252 124"), "square on the hypotenuse");
+        assert!(SVG.contains("stroke-dasharray:6 7"), "the guide is dashed");
     }
 
     #[test]

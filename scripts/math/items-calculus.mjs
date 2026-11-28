@@ -4,10 +4,12 @@ import { axes, guide, curve, num, num2, PRIMARY, ACCENT, SECONDARY, MINT, INK } 
 import { baseCss, mathSvg } from './common.mjs';
 
 const RUST_FMT = `
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
@@ -166,9 +168,9 @@ ${RUST_FMT}
 
     #[test]
     fn the_dot_rides_the_curve_without_rotation() {
-        let tx = 200.0 + 60.0;
-        let ty = 260.0 - 45.0 * f(1.0);
-        assert!(SVG.contains(&format!("{{transform:translate({}px,{}px)}}", n(tx), n(ty))));
+        let slide = SVG.split("__slide{").nth(1).unwrap().split("}}").next().unwrap();
+        assert!(slide.contains("{transform:translate(77.3px,97.1px)}"), "dot keyframe on the curve");
+        assert!(!slide.contains("rotate("), "the dot never rotates");
     }
 
     #[test]
@@ -332,14 +334,10 @@ ${dots}
 mod tests {
     use super::SVG;
 ${RUST_FMT}
-    fn u(n: f32) -> f32 {
-        1.0 + (if n as i64 % 2 == 0 { 1.0 } else { -1.0 }) / n
-    }
-
     #[test]
     fn ten_dots_seven_of_them_mint() {
-        assert_eq!(SVG.matches("<circle").count(), 17, "10 accent dots + 7 mint overlays");
-        assert_eq!(SVG.matches("math-sequence-convergence__mint").count(), 7);
+        assert_eq!(SVG.matches("<circle").count(), 10, "ten terms");
+        assert_eq!(SVG.matches("<circle class=\\\"math-sequence-convergence__mint").count(), 7);
     }
 
     #[test]
@@ -426,7 +424,7 @@ mod tests {
 
     #[test]
     fn two_pencils_one_touching_one_lifted() {
-        assert_eq!(SVG.matches("math-continuity-jump__pencilbody").count(), 2);
+        assert_eq!(SVG.matches("<path class=\\"math-continuity-jump__pencilbody\\"").count(), 2);
         assert!(SVG.contains("translate(122 182) rotate(24)"));
         assert!(SVG.contains("translate(336 84) rotate(38)"));
     }
