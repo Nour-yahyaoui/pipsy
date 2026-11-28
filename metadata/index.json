@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 3,
+  "count": 4,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -30,6 +30,20 @@
     }
   },
   "illustrations": {
+    "empty-inbox": {
+      "title": "Empty Inbox",
+      "categories": [
+        "scenes",
+        "communication"
+      ],
+      "tags": [
+        "mail",
+        "empty",
+        "inbox",
+        "messages",
+        "zero"
+      ]
+    },
     "pip": {
       "title": "Pip the Mascot",
       "categories": [

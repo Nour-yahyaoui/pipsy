@@ -2,6 +2,8 @@
 
 /// All distinct illustrations, sorted by canonical name. Aliases are not counted.
 pub const ALL: &[crate::Illustration] = &[
+    #[cfg(feature = "scenes")]
+    crate::Illustration { name: "empty-inbox", title: "Empty Inbox", svg: include_str!("../illustrations/empty-inbox.svg"), categories: &["scenes", "communication"] },
     #[cfg(feature = "characters")]
     crate::Illustration { name: "pip", title: "Pip the Mascot", svg: include_str!("../illustrations/pip.svg"), categories: &["characters"] },
     #[cfg(feature = "objects")]
@@ -12,6 +14,8 @@ pub const ALL: &[crate::Illustration] = &[
 
 /// Sorted canonical illustration names, aligned with `ALL`.
 pub const NAMES: &[&str] = &[
+    #[cfg(feature = "scenes")]
+    "empty-inbox",
     #[cfg(feature = "characters")]
     "pip",
     #[cfg(feature = "objects")]
@@ -24,6 +28,10 @@ pub const NAMES: &[&str] = &[
 /// snake_case; Rust keywords get an `_art` suffix (e.g. `box_art`).
 #[rustfmt::skip]
 pub mod art {
+    /// The `empty-inbox` illustration (Empty Inbox).
+    #[inline]
+    #[cfg(feature = "scenes")]
+    pub const fn empty_inbox() -> crate::Illustration { super::ALL[super::slot("empty-inbox")] }
     /// The `pip` illustration (Pip the Mascot).
     #[inline]
     #[cfg(feature = "characters")]

@@ -46,6 +46,21 @@
   ],
   "illustrations": [
     {
+      "name": "empty-inbox",
+      "title": "Empty Inbox",
+      "categories": [
+        "scenes",
+        "communication"
+      ],
+      "tags": [
+        "mail",
+        "empty",
+        "inbox",
+        "messages",
+        "zero"
+      ]
+    },
+    {
       "name": "pip",
       "title": "Pip the Mascot",
       "categories": [
