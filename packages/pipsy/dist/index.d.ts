@@ -21,5 +21,17 @@ export interface CreateOptions {
 }
 export declare function element(name: IllustrationName | string, options?: ElementOptions): SVGSVGElement | null;
 export declare function create(options?: CreateOptions): number;
+/** Raw SVG markup for the `math-continuity-jump` illustration. */
+export declare const mathContinuityJump: string;
+/** Raw SVG markup for the `math-derivative-tangent` illustration. */
+export declare const mathDerivativeTangent: string;
+/** Raw SVG markup for the `math-infinity-loop` illustration. */
+export declare const mathInfinityLoop: string;
+/** Raw SVG markup for the `math-integral-area` illustration. */
+export declare const mathIntegralArea: string;
 /** Raw SVG markup for the `math-limit-approach` illustration. */
 export declare const mathLimitApproach: string;
+/** Raw SVG markup for the `math-limit-infinity` illustration. */
+export declare const mathLimitInfinity: string;
+/** Raw SVG markup for the `math-sequence-convergence` illustration. */
+export declare const mathSequenceConvergence: string;

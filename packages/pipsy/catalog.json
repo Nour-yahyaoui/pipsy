@@ -115,6 +115,71 @@
       ]
     },
     {
+      "name": "math-continuity-jump",
+      "title": "Continuity and Jump",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "continuity",
+        "jump",
+        "discontinuity",
+        "pencil"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/continuity_jump.rs"
+    },
+    {
+      "name": "math-derivative-tangent",
+      "title": "Derivative as Tangent",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "derivative",
+        "tangent",
+        "slope",
+        "curve"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/derivative_tangent.rs"
+    },
+    {
+      "name": "math-infinity-loop",
+      "title": "Infinity Loop",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "infinity",
+        "loop",
+        "endless",
+        "lemniscate"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/infinity_loop.rs"
+    },
+    {
+      "name": "math-integral-area",
+      "title": "Integral as Area",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "integral",
+        "area",
+        "riemann",
+        "sum",
+        "calculus"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/integral_area.rs"
+    },
+    {
       "name": "math-limit-approach",
       "title": "Limit Approach",
       "categories": [
@@ -130,6 +195,38 @@
       "animated": true,
       "viewbox": "0 0 400 300",
       "source": "src/math/limit_approach.rs"
+    },
+    {
+      "name": "math-limit-infinity",
+      "title": "Limit at Infinity",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "limit",
+        "infinity",
+        "asymptote",
+        "horizontal"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/limit_infinity.rs"
+    },
+    {
+      "name": "math-sequence-convergence",
+      "title": "Sequence Convergence",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sequence",
+        "convergence",
+        "epsilon",
+        "limit"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/sequence_convergence.rs"
     },
     {
       "name": "not-found",

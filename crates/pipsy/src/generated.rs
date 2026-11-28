@@ -27,7 +27,19 @@ pub const ALL: &[crate::Illustration] = &[
     #[cfg(feature = "celebrations")]
     crate::Illustration { name: "trophy", title: "Trophy", svg: include_str!("../illustrations/trophy.svg"), categories: &["celebrations", "scenes"] },
     #[cfg(feature = "math")]
+    crate::Illustration { name: "math-continuity-jump", title: "Continuity and Jump", svg: crate::math::continuity_jump::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-derivative-tangent", title: "Derivative as Tangent", svg: crate::math::derivative_tangent::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-infinity-loop", title: "Infinity Loop", svg: crate::math::infinity_loop::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-integral-area", title: "Integral as Area", svg: crate::math::integral_area::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
     crate::Illustration { name: "math-limit-approach", title: "Limit Approach", svg: crate::math::limit_approach::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-limit-infinity", title: "Limit at Infinity", svg: crate::math::limit_infinity::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-sequence-convergence", title: "Sequence Convergence", svg: crate::math::sequence_convergence::SVG, categories: &["math"] },
 ];
 
 /// Sorted canonical illustration names, aligned with `ALL`.
@@ -57,7 +69,19 @@ pub const NAMES: &[&str] = &[
     #[cfg(feature = "celebrations")]
     "trophy",
     #[cfg(feature = "math")]
+    "math-continuity-jump",
+    #[cfg(feature = "math")]
+    "math-derivative-tangent",
+    #[cfg(feature = "math")]
+    "math-infinity-loop",
+    #[cfg(feature = "math")]
+    "math-integral-area",
+    #[cfg(feature = "math")]
     "math-limit-approach",
+    #[cfg(feature = "math")]
+    "math-limit-infinity",
+    #[cfg(feature = "math")]
+    "math-sequence-convergence",
 ];
 
 /// Typed accessors, one const function per illustration. Kebab-case becomes
@@ -112,10 +136,34 @@ pub mod art {
     #[inline]
     #[cfg(feature = "celebrations")]
     pub const fn trophy() -> crate::Illustration { super::ALL[super::slot("trophy")] }
+    /// The `math-continuity-jump` illustration (Continuity and Jump).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_continuity_jump() -> crate::Illustration { super::ALL[super::slot("math-continuity-jump")] }
+    /// The `math-derivative-tangent` illustration (Derivative as Tangent).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_derivative_tangent() -> crate::Illustration { super::ALL[super::slot("math-derivative-tangent")] }
+    /// The `math-infinity-loop` illustration (Infinity Loop).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_infinity_loop() -> crate::Illustration { super::ALL[super::slot("math-infinity-loop")] }
+    /// The `math-integral-area` illustration (Integral as Area).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_integral_area() -> crate::Illustration { super::ALL[super::slot("math-integral-area")] }
     /// The `math-limit-approach` illustration (Limit Approach).
     #[inline]
     #[cfg(feature = "math")]
     pub const fn math_limit_approach() -> crate::Illustration { super::ALL[super::slot("math-limit-approach")] }
+    /// The `math-limit-infinity` illustration (Limit at Infinity).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_limit_infinity() -> crate::Illustration { super::ALL[super::slot("math-limit-infinity")] }
+    /// The `math-sequence-convergence` illustration (Sequence Convergence).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_sequence_convergence() -> crate::Illustration { super::ALL[super::slot("math-sequence-convergence")] }
     /// The `ghost` illustration (Not Found Ghost); alias of `not-found`.
     #[inline]
     #[cfg(feature = "scenes")]

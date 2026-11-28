@@ -65,6 +65,6 @@ the animation on its static frame.
 
 ## The collection
 
-0.1.0 ships 13 illustrations: `cat-nap`, `cloud-rain`, `empty-inbox`, `love-letter`, `not-found`, `party-popper`, `pip`, `potted-plant`, `rocket`, `server-down`, `sunrise`, `trophy`, `math-limit-approach`.
+0.1.0 ships 19 illustrations: `cat-nap`, `cloud-rain`, `empty-inbox`, `love-letter`, `not-found`, `party-popper`, `pip`, `potted-plant`, `rocket`, `server-down`, `sunrise`, `trophy`, `math-continuity-jump`, `math-derivative-tangent`, `math-infinity-loop`, `math-integral-area`, `math-limit-approach`, `math-limit-infinity`, `math-sequence-convergence`.
 
 License: MIT or Apache-2.0, at your option.
