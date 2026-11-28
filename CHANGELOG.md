@@ -28,6 +28,11 @@ semantic versioning.
   and 256 px.
 - The `ghost` alias for `not-found`; aliases resolve in every distribution
   (Rust `get`/accessors, JavaScript `get`, TypeScript name union).
+- The static landing page (`site/`): hero, palette showcase, searchable and
+  category-filtered gallery with copy-SVG/HTML/Rust/JS actions, usage snippets,
+  dark mode — built by `scripts/build-site.mjs` from canonical sources, served
+  dependency-free by `scripts/serve.mjs` on `0.0.0.0`, deployable to Vercel via
+  `vercel.json`, and covered by build/smoke tests.
 - DOM test suite (jsdom) covering `create()`, `element()`, the browser global
   and per-illustration modules; drift-detection tests for the npm SVG copies.
 - Dual MIT / Apache-2.0 licensing (`LICENSE-MIT`, `LICENSE-APACHE`), release
