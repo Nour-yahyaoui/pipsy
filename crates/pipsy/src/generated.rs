@@ -5,6 +5,8 @@ pub const ALL: &[crate::Illustration] = &[
     #[cfg(feature = "characters")]
     crate::Illustration { name: "pip", title: "Pip the Mascot", svg: include_str!("../illustrations/pip.svg"), categories: &["characters"] },
     #[cfg(feature = "objects")]
+    crate::Illustration { name: "potted-plant", title: "Potted Plant", svg: include_str!("../illustrations/potted-plant.svg"), categories: &["objects", "nature"] },
+    #[cfg(feature = "objects")]
     crate::Illustration { name: "rocket", title: "Rocket", svg: include_str!("../illustrations/rocket.svg"), categories: &["objects", "scenes"] },
 ];
 
@@ -12,6 +14,8 @@ pub const ALL: &[crate::Illustration] = &[
 pub const NAMES: &[&str] = &[
     #[cfg(feature = "characters")]
     "pip",
+    #[cfg(feature = "objects")]
+    "potted-plant",
     #[cfg(feature = "objects")]
     "rocket",
 ];
@@ -24,6 +28,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "characters")]
     pub const fn pip() -> crate::Illustration { super::ALL[super::slot("pip")] }
+    /// The `potted-plant` illustration (Potted Plant).
+    #[inline]
+    #[cfg(feature = "objects")]
+    pub const fn potted_plant() -> crate::Illustration { super::ALL[super::slot("potted-plant")] }
     /// The `rocket` illustration (Rocket).
     #[inline]
     #[cfg(feature = "objects")]

@@ -60,6 +60,21 @@
       ]
     },
     {
+      "name": "potted-plant",
+      "title": "Potted Plant",
+      "categories": [
+        "objects",
+        "nature"
+      ],
+      "tags": [
+        "plant",
+        "growth",
+        "green",
+        "pot",
+        "leaf"
+      ]
+    },
+    {
       "name": "rocket",
       "title": "Rocket",
       "categories": [

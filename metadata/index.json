@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 2,
+  "count": 3,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -41,6 +41,20 @@
         "welcome",
         "onboarding",
         "greeting"
+      ]
+    },
+    "potted-plant": {
+      "title": "Potted Plant",
+      "categories": [
+        "objects",
+        "nature"
+      ],
+      "tags": [
+        "plant",
+        "growth",
+        "green",
+        "pot",
+        "leaf"
       ]
     },
     "rocket": {
