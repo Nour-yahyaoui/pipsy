@@ -56,6 +56,40 @@ KEYWORDS = set(
     "macro override priv typeof unsized virtual yield try gen".split()
 )
 
+# ------------------------------------------------------------------ math pack
+# Extra palette members from MATH-PACK.md: internal-variable fallbacks, plus
+# five skin tones for people illustrations. `#3B2F4A` is the pack's standalone
+# ink fallback inside `var(--pipsy-ink, #3B2F4A)` when pipsy.css is not loaded.
+MATH_INK_FALLBACK = "#3B2F4A"
+MATH_FALLBACKS = {
+    "--pipsy-soft": "#FFF4E6",
+    "--pipsy-ink-dark": "#F3E9FF",
+    "--pipsy-soft-dark": "#2A2238",
+}
+SKINS = [
+    ("--pipsy-skin-1", "#F7D1B4"),
+    ("--pipsy-skin-2", "#E8B48C"),
+    ("--pipsy-skin-3", "#C98E68"),
+    ("--pipsy-skin-4", "#9C6748"),
+    ("--pipsy-skin-5", "#6E4630"),
+]
+MATH_PALETTE = frozenset(PALETTE) | set(MATH_FALLBACKS.values()) | {MATH_INK_FALLBACK} | {hex for _, hex in SKINS}
+MATH_VARS = frozenset(css for _, (css, _) in PALETTE.items()) | set(MATH_FALLBACKS) | {name for name, _ in SKINS}
+MATH_CANVASES = ("0 0 400 300", "0 0 200 200")
+KEYFRAME_PROPS = frozenset({"transform", "opacity", "stroke-dashoffset"})
+STATIC_BUDGET = 8192
+ANIMATED_BUDGET = 12288
+MATH_ROOT_ATTRS = frozenset({"viewBox", "class", "role", "aria-labelledby", "id", "data-pipsy-static"})
+MATH_PAINT_ATTRS = frozenset(
+    {"fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-linecap",
+     "stroke-linejoin", "stroke-dasharray", "stroke-dashoffset", "opacity", "transform",
+     "id", "class", "clip-path", "clip-rule", "data-pipsy-static"}
+)
+MATH_ELEMENTS = frozenset(
+    {"svg", "title", "style", "g", "defs", "clipPath", "use", "path", "circle",
+     "ellipse", "rect", "line", "polyline", "polygon"}
+)
+
 ROOT_ATTRS = {"xmlns": XMLNS, "width": CANVAS, "height": CANVAS, "viewBox": VIEWBOX}
 # Optional inherited defaults on the root element; when present they must be
 # "round", so every stroked shape in the file gets rounded caps and joins.
@@ -107,6 +141,19 @@ def rust_name(name):
 def js(value):
     """Deterministic JavaScript string/JSON literal."""
     return json.dumps(value, separators=(",", ":"))
+
+
+def math_module(name):
+    """Registry name -> Rust module name under src/math (no `math_` prefix)."""
+    snake = rust_name(name)
+    require(snake.startswith("math_"), f"{name}: math registry names start with math-")
+    return snake[len("math_"):]
+
+
+def camel_case(name):
+    """`math-limit-approach` -> `mathLimitApproach` (npm named exports)."""
+    parts = name.split("-")
+    return parts[0] + "".join(part[:1].upper() + part[1:] for part in parts[1:])
 
 
 # ---------------------------------------------------------------- path grammar
@@ -352,6 +399,201 @@ def validate_svg(name, text):
             require(ids[target] == "clipPath", f"clip-path must reference a clipPath, not #{target}")
 
 
+# ------------------------------------------------------------- math validation
+
+
+def load_math_source(item):
+    """Extract the single SVG const from a math pack Rust module."""
+    name = item["name"]
+    path = ROOT / "crates/pipsy" / item["source"]
+    require(path.exists(), f"{name}: missing Rust source {item['source']}")
+    text = path.read_text(encoding="utf-8")
+    matches = [m for m in re.findall(r'r#"(.*?)"#;', text, re.DOTALL) if "<svg" in m]
+    require(len(matches) == 1, f"{name} must declare exactly one SVG raw-string const")
+    svg = matches[0]
+    require(svg.startswith("<svg"), f"{name} const must start with <svg")
+    require(svg.endswith("</svg>"), f"{name} const must end with </svg>")
+    require(re.search(r"\bmod tests\b", text) is not None, f"{name} must carry unit tests")
+    return svg + "\n"
+
+
+def without_media(css):
+    """Strip every @media block (their declarations are checked separately)."""
+    while True:
+        match = re.search(r"@media[^{]*\{", css)
+        if match is None:
+            return css
+        start = css.index("{", match.end())
+        depth = 0
+        for index in range(start, len(css)):
+            if css[index] == "{":
+                depth += 1
+            elif css[index] == "}":
+                depth -= 1
+                if depth == 0:
+                    css = css[:match.start()] + css[index + 1:]
+                    break
+        else:
+            return css
+
+
+def keyframe_blocks(css):
+    for match in re.finditer(r"@keyframes\s+([a-zA-Z][a-zA-Z0-9_-]*)\s*\{", css):
+        start = match.end() - 1
+        depth = 0
+        for index in range(start, len(css)):
+            if css[index] == "{":
+                depth += 1
+            elif css[index] == "}":
+                depth -= 1
+                if depth == 0:
+                    yield match.group(1), css[start + 1:index]
+                    break
+
+
+def block(css, header):
+    """Extract the body of a `@media ... header { ... }` block."""
+    match = re.search(re.escape(header), css)
+    if match is None:
+        return None
+    start = css.index("{", match.end())
+    depth = 0
+    for index in range(start, len(css)):
+        if css[index] == "{":
+            depth += 1
+        elif css[index] == "}":
+            depth -= 1
+            if depth == 0:
+                return css[start + 1:index]
+    return None
+
+
+def validate_math_svg(item, text):
+    """Validate one math-pack illustration against MATH-PACK.md rules."""
+    name = item["name"]
+    animated = item["animated"]
+    width, height = (float(v) for v in item["viewbox"].split()[2:])
+    budget = ANIMATED_BUDGET if animated else STATIC_BUDGET
+    require(len(text.encode("utf-8")) <= budget, f"{name} exceeds the {budget}-byte budget")
+    require("\t" not in text and "\r" not in text, f"{name}: no tabs or carriage returns")
+    require(text.endswith("\n") and not text.endswith("\n\n"), f"{name}: exactly one trailing newline")
+    for forbidden in ("<text", "<script", "<image", "<foreignObject", "data:", "javascript:", "@import", "font-family", "@font-face"):
+        require(forbidden not in text, f"{name}: {forbidden!r} is not allowed")
+    require(text.count("http://") == 1 and XMLNS in text, f"{name}: external URLs are not allowed")
+
+    for hex_value in re.findall(r"#[0-9A-Fa-f]{3,8}", text):
+        require(hex_value in MATH_PALETTE, f"{name}: color {hex_value} is not in the math palette")
+    for var_name in re.findall(r"--pipsy-[a-z0-9-]+", text):
+        require(var_name in MATH_VARS, f"{name}: unknown CSS variable {var_name}")
+
+    root = ET.fromstring(text)
+    require(local_name(root.tag) == "svg", f"{name}: root must be svg")
+    unexpected = set(root.attrib) - MATH_ROOT_ATTRS
+    require(not unexpected, f"{name}: root attributes not allowed: {sorted(unexpected)}")
+    require(root.get("viewBox") == item["viewbox"], f"{name}: viewBox must be {item['viewbox']}")
+    require(name in (root.get("class") or "").split(), f"{name}: root class must include the registry name")
+    require(root.get("role") == "img", f"{name}: role=img required")
+    title_id = f"{name}__t"
+    require(root.get("aria-labelledby") == title_id, f"{name}: aria-labelledby must reference the title")
+
+    ids = {}
+    refs = []
+    style_content = None
+    for element in root.iter():
+        tag = local_name(element.tag)
+        require(tag in MATH_ELEMENTS, f"{name}: element <{tag}> is not allowed")
+        attrs = dict(element.attrib)
+        if tag == "title":
+            require(set(attrs) <= {"id"}, f"{name}: <title> attributes")
+            require(element.text and element.text.strip(), f"{name}: <title> must have content")
+        elif tag == "style":
+            require(not attrs, f"{name}: <style> must be attribute-free")
+            require(style_content is None, f"{name}: only one <style> element")
+            style_content = (element.text or "")
+        elif tag == "svg":
+            pass
+        elif tag == "g":
+            require(set(attrs) <= MATH_PAINT_ATTRS, f"{name}: <g> attributes {sorted(set(attrs) - MATH_PAINT_ATTRS)}")
+        elif tag == "use":
+            require(set(attrs) <= {"href", "x", "y", "id", "class"}, f"{name}: <use> attributes")
+        elif tag in SHAPE_ELEMENTS:
+            require(
+                set(attrs) <= SHAPE_ATTRS[tag] | MATH_PAINT_ATTRS,
+                f"{name}: <{tag}> attributes {sorted(set(attrs) - SHAPE_ATTRS[tag] - MATH_PAINT_ATTRS)}",
+            )
+        elif tag in ("defs", "clipPath"):
+            require(set(attrs) <= {"id", "class"}, f"{name}: <{tag}> attributes")
+        if "id" in attrs:
+            value = attrs["id"]
+            require(value == name or value.startswith(f"{name}__"), f"{name}: unprefixed id {value!r}")
+            require(value not in ids, f"{name}: duplicate id {value!r}")
+            ids[value] = tag
+        for token in (attrs.get("class") or "").split():
+            require(token == name or token.startswith(f"{name}__"), f"{name}: unprefixed class {token!r}")
+        if tag == "use":
+            href = attrs.get("href", "")
+            require(href.startswith("#") and len(href) > 1, f"{name}: use href must be a local #id")
+            refs.append((href[1:], "use"))
+        if "clip-path" in attrs:
+            target = attrs["clip-path"]
+            require(target.startswith("url(#") and target.endswith(")"), f"{name}: clip-path must be url(#id)")
+            refs.append((target[5:-1], "clip-path"))
+        if tag in SHAPE_ELEMENTS:
+            if "d" in attrs:
+                validate_path(attrs["d"])
+            for key in NUMBER_ATTRS & set(attrs):
+                validate_number(attrs[key], f"{name} {key}", minimum=-40.0, maximum=max(width, height) + 40.0)
+            if "stroke-width" in attrs:
+                validate_number(attrs["stroke-width"], f"{name} stroke-width", minimum=2.0, maximum=6.0)
+            if "transform" in attrs:
+                validate_transform(attrs["transform"], f"{name} transform")
+            for key in ("opacity", "fill-opacity", "stroke-opacity"):
+                if key in attrs:
+                    validate_number(attrs[key], f"{name} {key}", minimum=0.0, maximum=1.0)
+
+    for target, kind in refs:
+        require(target in ids, f"{name}: {kind} references undefined id #{target}")
+        if kind == "clip-path":
+            require(ids[target] == "clipPath", f"{name}: clip-path must reference a clipPath")
+
+    require(style_content is not None, f"{name}: math art requires its internal <style> block")
+    css = style_content
+    require(f".{name}{{" in css or f".{name} {{" in css, f"{name}: style must define the root class")
+    require(
+        "--_ink:var(--pipsy-ink" in css and "--_soft:var(--pipsy-soft" in css,
+        f"{name}: internal variables must default from --pipsy-ink/--pipsy-soft",
+    )
+    dark = block(css, "prefers-color-scheme:dark")
+    require(dark is not None, f"{name}: dark-mode block required")
+    require("--_ink:var(--pipsy-ink-dark" in dark, f"{name}: dark mode must switch --_ink")
+    require("--_soft:var(--pipsy-soft-dark" in dark, f"{name}: dark mode must switch --_soft")
+    require("font-family" not in css and "position:" not in css, f"{name}: forbidden CSS property")
+
+    for kf_name, kf_body in keyframe_blocks(css):
+        require(kf_name.startswith(f"{name}__"), f"{name}: unprefixed keyframes {kf_name}")
+        for prop, value in re.findall(r"([a-zA-Z-]+)\s*:\s*([^;{}]+)", kf_body):
+            if prop in ("from", "to") or prop.endswith("%"):
+                continue
+            require(prop in KEYFRAME_PROPS, f"{name}: keyframes may only use {sorted(KEYFRAME_PROPS)}, got {prop}")
+
+    animations = re.findall(r"animation\s*:\s*([^;]+)", without_media(css))
+    keyframe_names = {kf_name for kf_name, _ in keyframe_blocks(css)}
+    for declaration in animations:
+        require("infinite" in declaration, f"{name}: animations must loop infinitely")
+        for duration in re.findall(r"(\d*\.?\d+)s", declaration):
+            require(3.0 <= float(duration) <= 6.0, f"{name}: animation duration {duration}s outside 3–6 s")
+        referenced = re.findall(r"math-[a-zA-Z0-9_-]*__?[a-zA-Z0-9_-]*", declaration)
+        for token in referenced:
+            require(token in keyframe_names or token == name, f"{name}: animation references unknown keyframes {token}")
+
+    if animated:
+        reduced = block(css, "prefers-reduced-motion:reduce")
+        require(reduced is not None, f"{name}: animated art needs a prefers-reduced-motion block")
+        require("animation:none" in reduced, f"{name}: reduced motion must disable animation")
+    else:
+        require("animation:" not in css and "@keyframes" not in css, f"{name}: static math art must not animate")
+
+
 # ------------------------------------------------------------ collection data
 
 
@@ -397,7 +639,24 @@ def load_collection():
         tags = entry.get("tags", [])
         require(all(TAG.match(tag) for tag in tags), f"{name} tags must be lowercase kebab tokens")
         require(len(set(tags)) == len(tags), f"{name} has duplicate tags")
-        illustrations.append({"name": name, "title": title, "categories": list(cats), "tags": list(tags)})
+        record = {"name": name, "title": title, "categories": list(cats), "tags": list(tags)}
+        if "math" in cats:
+            require(isinstance(entry.get("animated"), bool), f"{name} needs animated true/false")
+            require(entry.get("viewbox") in MATH_CANVASES, f"{name} needs viewbox 0 0 400 300 or 0 0 200 200")
+            source = entry.get("source", "")
+            require(
+                source.startswith("src/math/") and source.endswith(".rs"),
+                f"{name} needs a src/math/<module>.rs source",
+            )
+            record["animated"] = entry["animated"]
+            record["viewbox"] = entry["viewbox"]
+            record["source"] = source
+        else:
+            require(
+                not {"animated", "viewbox", "source"} & set(entry),
+                f"{name} has math-only registry fields outside the math category",
+            )
+        illustrations.append(record)
 
     aliases = []
     names = {item["name"] for item in illustrations}
@@ -420,10 +679,10 @@ def load_collection():
 def load_svgs(illustrations):
     directory = ROOT / "crates/pipsy/illustrations"
     files = {path.stem: path for path in sorted(directory.glob("*.svg"))}
-    registered = {item["name"] for item in illustrations}
-    missing = registered - set(files)
+    svg_names = {item["name"] for item in illustrations if "source" not in item}
+    missing = svg_names - set(files)
     require(not missing, f"missing SVG files for: {sorted(missing)}")
-    unregistered = set(files) - registered
+    unregistered = set(files) - svg_names
     require(not unregistered, f"unregistered SVG files: {sorted(unregistered)}")
 
     assets = []
@@ -432,6 +691,11 @@ def load_svgs(illustrations):
         text = path.read_text(encoding="utf-8")
         validate_svg(name, text)
         assets.append({**by_name[name], "svg": text})
+    for item in illustrations:
+        if "source" in item:
+            text = load_math_source(item)
+            validate_math_svg(item, text)
+            assets.append({**item, "svg": text})
     return assets
 
 
@@ -447,11 +711,15 @@ def rust_module(assets, aliases, version):
         for asset in assets:
             feature = asset["categories"][0]
             categories = ", ".join(f'"{slug}"' for slug in asset["categories"])
+            if "source" in asset:
+                svg_expr = f"crate::math::{math_module(asset['name'])}::SVG"
+            else:
+                svg_expr = f'include_str!("../illustrations/{asset["name"]}.svg")'
             lines.append(f"    #[cfg(feature = \"{feature}\")]")
             lines.append(
                 "    crate::Illustration { "
                 f'name: "{asset["name"]}", title: "{asset["title"]}", '
-                f'svg: include_str!("../illustrations/{asset["name"]}.svg"), '
+                f"svg: {svg_expr}, "
                 f"categories: &[{categories}] "
                 "},"
             )
@@ -588,8 +856,23 @@ function create({{ selector = '[data-pipsy]', size }} = {{}}) {{
 }}
 """
     header = "// @generated by scripts/generate.py. Do not edit.\n"
+    named_esm = "".join(
+        f"export const {camel_case(asset['name'])} = get({js(asset['name'])});\n"
+        for asset in assets
+        if "source" in asset
+    )
+    named_cjs = "".join(
+        f"module.exports.{camel_case(asset['name'])} = get({js(asset['name'])});\n"
+        for asset in assets
+        if "source" in asset
+    )
+    named_global = "".join(
+        f"Pipsy.{camel_case(asset['name'])} = get({js(asset['name'])});\n"
+        for asset in assets
+        if "source" in asset
+    )
     if kind == "esm":
-        return header + core + "export { names, version, get, element, create };\n"
+        return header + core + named_esm + "export { names, version, get, element, create };\n"
     if kind == "global":
         return (
             header
@@ -597,9 +880,10 @@ function create({{ selector = '[data-pipsy]', size }} = {{}}) {{
             + "(function () {\n"
             + core
             + "globalThis.Pipsy = { names, version, get, element, create };\n"
+            + named_global
             + "})();\n"
         )
-    return header + "'use strict';\n" + core + "module.exports = { names, version, get, element, create };\n"
+    return header + "'use strict';\n" + core + "module.exports = { names, version, get, element, create };\n" + named_cjs
 
 
 def typescript_types(assets, aliases):
@@ -636,6 +920,12 @@ export interface CreateOptions {
 export declare function element(name: IllustrationName | string, options?: ElementOptions): SVGSVGElement | null;
 export declare function create(options?: CreateOptions): number;
 """
+    index += "".join(
+        f"/** Raw SVG markup for the `{asset['name']}` illustration. */\n"
+        f"export declare const {camel_case(asset['name'])}: string;\n"
+        for asset in assets
+        if "source" in asset
+    )
     return names, index
 
 
@@ -685,19 +975,26 @@ const {{ get }} = require('pipsy');
 
 - `dist/index.js` / `dist/index.cjs` / `dist/index.d.ts` — the full API
 - `dist/global.js` — browser global (`Pipsy`), also served by jsDelivr/unpkg
+- `react.js` / `react.cjs` / `react.d.ts` — the `pipsy/react` subpath
+  (`import {{ Pipsy }} from 'pipsy/react'`; React is a peer dependency)
 - `illustrations/<name>.svg` — flat SVGs for `<img>`, CSS or direct fetch
 - `dist/illustrations/<name>.js` — per-illustration ES modules
   (`import rocket from 'pipsy/dist/illustrations/rocket.js'`)
 - `catalog.json` — names, titles, categories, tags, palette, aliases
 - `pipsy.css` — the palette as CSS custom properties (`--pipsy-primary`,
   `--pipsy-accent`, `--pipsy-secondary`, `--pipsy-mint`, `--pipsy-ink`,
-  `--pipsy-cream`, `--pipsy-white`)
+  `--pipsy-cream`, `--pipsy-white`, plus the math-pack `--pipsy-soft`,
+  `--pipsy-skin-1..5` and dark-mode variants)
 
 ## Accessibility
 
 Illustrations are decorative by default (`aria-hidden="true"`). When the art
 carries meaning, pass a label: `element('rocket', {{ label: 'Rocket' }})` or
-keep the `aria-label` on your `<i data-pipsy>` placeholder.
+keep the `aria-label` on your `<i data-pipsy>` placeholder. Math-pack art
+carries its own `<title>` and `role="img"`, and inline CSS theming: inline the
+SVG (do not use `<img>`) when you need dark mode and theming to apply, and
+render with `animate={{false}}` (or honor `prefers-reduced-motion`) to freeze
+the animation on its static frame.
 
 ## The collection
 
@@ -715,6 +1012,15 @@ def pipsy_css():
     ]
     for hex, (css, friendly) in PALETTE.items():
         lines.append(f"  {css}: {hex}; /* {friendly} */")
+    lines.append(f"  --pipsy-soft: {MATH_FALLBACKS['--pipsy-soft']}; /* soft card background (math pack) */")
+    for name, hex in SKINS:
+        lines.append(f"  {name}: {hex}; /* skin tone */")
+    lines.append("}")
+    lines.append("@media (prefers-color-scheme: dark) {")
+    lines.append("  :root {")
+    lines.append(f"    --pipsy-ink-dark: {MATH_FALLBACKS['--pipsy-ink-dark']};")
+    lines.append(f"    --pipsy-soft-dark: {MATH_FALLBACKS['--pipsy-soft-dark']};")
+    lines.append("  }")
     lines.append("}")
     return "\n".join(lines) + "\n"
 
@@ -722,6 +1028,13 @@ def pipsy_css():
 def build_outputs(data, illustrations, aliases, assets):
     version = data["version"]
     out = {}
+
+    math_modules = [asset for asset in assets if "source" in asset]
+    items = ["// @generated by scripts/generate.py. Do not edit."]
+    for asset in math_modules:
+        items.append(f"pub mod {math_module(asset['name'])};")
+    items.append("")
+    out["crates/pipsy/src/math/items.rs"] = ("\n".join(items)).encode("utf-8")
 
     out["crates/pipsy/src/generated.rs"] = rust_module(assets, aliases, version).encode("utf-8")
     for license in ("LICENSE-MIT", "LICENSE-APACHE"):
@@ -744,6 +1057,11 @@ def build_outputs(data, illustrations, aliases, assets):
     out["packages/pipsy/dist/index.d.ts"] = index_dts.encode("utf-8")
     out["packages/pipsy/pipsy.css"] = pipsy_css().encode("utf-8")
     out["packages/pipsy/README.md"] = package_readme(data, assets).encode("utf-8")
+
+    for file_name in ("react.js", "react.cjs", "react.d.ts"):
+        source = ROOT / "scripts/templates/react" / file_name
+        require(source.exists(), f"missing react template {file_name}")
+        out[f"packages/pipsy/{file_name}"] = source.read_bytes()
 
     alias_map = {alias["from"]: alias["to"] for alias in aliases}
     catalog = {
