@@ -4,4 +4,5 @@ export type IllustrationName = "empty-inbox" |
   "pip" |
   "potted-plant" |
   "rocket" |
-  "server-down";
+  "server-down" |
+  "sunrise";

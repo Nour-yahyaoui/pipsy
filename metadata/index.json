@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 6,
+  "count": 7,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -113,6 +113,21 @@
         "sleep",
         "offline",
         "downtime"
+      ]
+    },
+    "sunrise": {
+      "title": "Sunrise",
+      "categories": [
+        "nature",
+        "scenes"
+      ],
+      "tags": [
+        "sun",
+        "morning",
+        "hills",
+        "dawn",
+        "good-morning",
+        "fresh-start"
       ]
     }
   },

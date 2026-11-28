@@ -135,6 +135,22 @@
         "offline",
         "downtime"
       ]
+    },
+    {
+      "name": "sunrise",
+      "title": "Sunrise",
+      "categories": [
+        "nature",
+        "scenes"
+      ],
+      "tags": [
+        "sun",
+        "morning",
+        "hills",
+        "dawn",
+        "good-morning",
+        "fresh-start"
+      ]
     }
   ],
   "aliases": {}
