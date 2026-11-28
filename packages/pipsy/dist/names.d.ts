@@ -7,4 +7,5 @@ export type IllustrationName = "cat-nap" |
   "potted-plant" |
   "rocket" |
   "server-down" |
-  "sunrise";
+  "sunrise" |
+  "trophy";

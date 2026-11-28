@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 9,
+  "count": 10,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -159,6 +159,21 @@
         "dawn",
         "good-morning",
         "fresh-start"
+      ]
+    },
+    "trophy": {
+      "title": "Trophy",
+      "categories": [
+        "celebrations",
+        "scenes"
+      ],
+      "tags": [
+        "win",
+        "award",
+        "achievement",
+        "success",
+        "congrats",
+        "star"
       ]
     }
   },

@@ -184,6 +184,22 @@
         "good-morning",
         "fresh-start"
       ]
+    },
+    {
+      "name": "trophy",
+      "title": "Trophy",
+      "categories": [
+        "celebrations",
+        "scenes"
+      ],
+      "tags": [
+        "win",
+        "award",
+        "achievement",
+        "success",
+        "congrats",
+        "star"
+      ]
     }
   ],
   "aliases": {}
