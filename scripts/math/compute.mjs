@@ -9,6 +9,7 @@ import { glyph, glyphsRun, strokes } from './glyphs.mjs';
 import { baseCss, mathSvg } from './common.mjs';
 import { registerCalculus } from './items-calculus.mjs';
 import { registerAlgebra } from './items-algebra-geometry.mjs';
+import { registerData } from './items-data.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const OUT_DIR = join(ROOT, 'crates/pipsy/src/math');
@@ -21,6 +22,7 @@ function item(name, def) {
 
 registerCalculus(item);
 registerAlgebra(item);
+registerData(item);
 
 function writeRust(name, def) {
   const snake = name.replaceAll('-', '_');

@@ -43,14 +43,20 @@ export declare const mathLimitApproach: string;
 export declare const mathLimitInfinity: string;
 /** Raw SVG markup for the `math-number-line` illustration. */
 export declare const mathNumberLine: string;
+/** Raw SVG markup for the `math-probability-dice` illustration. */
+export declare const mathProbabilityDice: string;
 /** Raw SVG markup for the `math-pythagoras` illustration. */
 export declare const mathPythagoras: string;
 /** Raw SVG markup for the `math-sequence-convergence` illustration. */
 export declare const mathSequenceConvergence: string;
+/** Raw SVG markup for the `math-sets-venn` illustration. */
+export declare const mathSetsVenn: string;
 /** Raw SVG markup for the `math-sigma-sum` illustration. */
 export declare const mathSigmaSum: string;
 /** Raw SVG markup for the `math-sine-wave` illustration. */
 export declare const mathSineWave: string;
+/** Raw SVG markup for the `math-statistics-chart` illustration. */
+export declare const mathStatisticsChart: string;
 /** Raw SVG markup for the `math-unit-circle` illustration. */
 export declare const mathUnitCircle: string;
 /** Raw SVG markup for the `math-vectors` illustration. */

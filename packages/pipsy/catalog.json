@@ -297,6 +297,22 @@
       "source": "src/math/number_line.rs"
     },
     {
+      "name": "math-probability-dice",
+      "title": "Probability Dice",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "dice",
+        "probability",
+        "random",
+        "chance"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/probability_dice.rs"
+    },
+    {
       "name": "math-pythagoras",
       "title": "Pythagoras",
       "categories": [
@@ -327,6 +343,22 @@
       "animated": true,
       "viewbox": "0 0 400 300",
       "source": "src/math/sequence_convergence.rs"
+    },
+    {
+      "name": "math-sets-venn",
+      "title": "Sets Venn",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sets",
+        "venn",
+        "intersection",
+        "union"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/sets_venn.rs"
     },
     {
       "name": "math-sigma-sum",
@@ -360,6 +392,23 @@
       "animated": true,
       "viewbox": "0 0 400 300",
       "source": "src/math/sine_wave.rs"
+    },
+    {
+      "name": "math-statistics-chart",
+      "title": "Statistics Chart",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "statistics",
+        "histogram",
+        "gaussian",
+        "mean",
+        "chart"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/statistics_chart.rs"
     },
     {
       "name": "math-unit-circle",

@@ -15,10 +15,13 @@ export type IllustrationName = "cat-nap" |
   "math-limit-approach" |
   "math-limit-infinity" |
   "math-number-line" |
+  "math-probability-dice" |
   "math-pythagoras" |
   "math-sequence-convergence" |
+  "math-sets-venn" |
   "math-sigma-sum" |
   "math-sine-wave" |
+  "math-statistics-chart" |
   "math-unit-circle" |
   "math-vectors" |
   "not-found" |

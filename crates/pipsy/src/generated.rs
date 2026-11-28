@@ -49,13 +49,19 @@ pub const ALL: &[crate::Illustration] = &[
     #[cfg(feature = "math")]
     crate::Illustration { name: "math-number-line", title: "Number Line", svg: crate::math::number_line::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
+    crate::Illustration { name: "math-probability-dice", title: "Probability Dice", svg: crate::math::probability_dice::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
     crate::Illustration { name: "math-pythagoras", title: "Pythagoras", svg: crate::math::pythagoras::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "math-sequence-convergence", title: "Sequence Convergence", svg: crate::math::sequence_convergence::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
+    crate::Illustration { name: "math-sets-venn", title: "Sets Venn", svg: crate::math::sets_venn::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
     crate::Illustration { name: "math-sigma-sum", title: "Sigma Sum", svg: crate::math::sigma_sum::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "math-sine-wave", title: "Sine Wave", svg: crate::math::sine_wave::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-statistics-chart", title: "Statistics Chart", svg: crate::math::statistics_chart::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "math-unit-circle", title: "Unit Circle", svg: crate::math::unit_circle::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
@@ -111,13 +117,19 @@ pub const NAMES: &[&str] = &[
     #[cfg(feature = "math")]
     "math-number-line",
     #[cfg(feature = "math")]
+    "math-probability-dice",
+    #[cfg(feature = "math")]
     "math-pythagoras",
     #[cfg(feature = "math")]
     "math-sequence-convergence",
     #[cfg(feature = "math")]
+    "math-sets-venn",
+    #[cfg(feature = "math")]
     "math-sigma-sum",
     #[cfg(feature = "math")]
     "math-sine-wave",
+    #[cfg(feature = "math")]
+    "math-statistics-chart",
     #[cfg(feature = "math")]
     "math-unit-circle",
     #[cfg(feature = "math")]
@@ -220,6 +232,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "math")]
     pub const fn math_number_line() -> crate::Illustration { super::ALL[super::slot("math-number-line")] }
+    /// The `math-probability-dice` illustration (Probability Dice).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_probability_dice() -> crate::Illustration { super::ALL[super::slot("math-probability-dice")] }
     /// The `math-pythagoras` illustration (Pythagoras).
     #[inline]
     #[cfg(feature = "math")]
@@ -228,6 +244,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "math")]
     pub const fn math_sequence_convergence() -> crate::Illustration { super::ALL[super::slot("math-sequence-convergence")] }
+    /// The `math-sets-venn` illustration (Sets Venn).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_sets_venn() -> crate::Illustration { super::ALL[super::slot("math-sets-venn")] }
     /// The `math-sigma-sum` illustration (Sigma Sum).
     #[inline]
     #[cfg(feature = "math")]
@@ -236,6 +256,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "math")]
     pub const fn math_sine_wave() -> crate::Illustration { super::ALL[super::slot("math-sine-wave")] }
+    /// The `math-statistics-chart` illustration (Statistics Chart).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_statistics_chart() -> crate::Illustration { super::ALL[super::slot("math-statistics-chart")] }
     /// The `math-unit-circle` illustration (Unit Circle).
     #[inline]
     #[cfg(feature = "math")]
