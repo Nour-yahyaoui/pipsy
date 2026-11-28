@@ -94,6 +94,22 @@
       ]
     },
     {
+      "name": "love-letter",
+      "title": "Love Letter",
+      "categories": [
+        "communication",
+        "scenes"
+      ],
+      "tags": [
+        "love",
+        "heart",
+        "mail",
+        "valentine",
+        "message",
+        "thanks"
+      ]
+    },
+    {
       "name": "not-found",
       "title": "Not Found Ghost",
       "categories": [

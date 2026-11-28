@@ -8,6 +8,8 @@ pub const ALL: &[crate::Illustration] = &[
     crate::Illustration { name: "cloud-rain", title: "Cloud with Rain", svg: include_str!("../illustrations/cloud-rain.svg"), categories: &["nature", "scenes"] },
     #[cfg(feature = "scenes")]
     crate::Illustration { name: "empty-inbox", title: "Empty Inbox", svg: include_str!("../illustrations/empty-inbox.svg"), categories: &["scenes", "communication"] },
+    #[cfg(feature = "communication")]
+    crate::Illustration { name: "love-letter", title: "Love Letter", svg: include_str!("../illustrations/love-letter.svg"), categories: &["communication", "scenes"] },
     #[cfg(feature = "scenes")]
     crate::Illustration { name: "not-found", title: "Not Found Ghost", svg: include_str!("../illustrations/not-found.svg"), categories: &["scenes", "characters"] },
     #[cfg(feature = "celebrations")]
@@ -34,6 +36,8 @@ pub const NAMES: &[&str] = &[
     "cloud-rain",
     #[cfg(feature = "scenes")]
     "empty-inbox",
+    #[cfg(feature = "communication")]
+    "love-letter",
     #[cfg(feature = "scenes")]
     "not-found",
     #[cfg(feature = "celebrations")]
@@ -68,6 +72,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "scenes")]
     pub const fn empty_inbox() -> crate::Illustration { super::ALL[super::slot("empty-inbox")] }
+    /// The `love-letter` illustration (Love Letter).
+    #[inline]
+    #[cfg(feature = "communication")]
+    pub const fn love_letter() -> crate::Illustration { super::ALL[super::slot("love-letter")] }
     /// The `not-found` illustration (Not Found Ghost).
     #[inline]
     #[cfg(feature = "scenes")]

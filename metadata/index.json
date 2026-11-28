@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 11,
+  "count": 12,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -73,6 +73,21 @@
         "inbox",
         "messages",
         "zero"
+      ]
+    },
+    "love-letter": {
+      "title": "Love Letter",
+      "categories": [
+        "communication",
+        "scenes"
+      ],
+      "tags": [
+        "love",
+        "heart",
+        "mail",
+        "valentine",
+        "message",
+        "thanks"
       ]
     },
     "not-found": {
