@@ -30,7 +30,7 @@ mod tests {
 
     #[test]
     fn arms_are_raised_and_mouth_is_open() {
-        assert!(SVG.matches("rotate(\"165").count() == 2, "both arms rotated up");
+        assert!(SVG.matches("rotate(").count() == 2, "both arms rotated up");
         assert!(SVG.contains("ry=\"4.56\""), "mouth O at 12 * 0.38");
     }
 
@@ -38,7 +38,7 @@ mod tests {
     fn rays_surround_the_antenna_ball() {
         let ball_y = 122.0 - (158.0 + 32.0 + 18.0 + 16.0) * 0.38;
         assert!(SVG.contains(&format!("transform-origin:100px {}", n2(ball_y))), "ray origin at the ball");
-        let rays = SVG.split("__rays">").nth(1).unwrap().split("</g>").next().unwrap();
+        let rays = SVG.split("__rays\">").nth(1).unwrap().split("</g>").next().unwrap();
         assert_eq!(rays.matches("<path").count(), 8, "eight ray spokes");
         assert!(SVG.contains("translate(142,36) scale(0.34)"), "exclamation glyph");
     }

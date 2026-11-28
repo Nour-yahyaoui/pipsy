@@ -24,7 +24,7 @@ mod tests {
         let len = (34.0f32 * 34.0 + 34.0 * 34.0).sqrt() + (60.0f32 * 60.0 + 74.0 * 74.0).sqrt();
         assert!(len < 144.0 && len > 140.0, "dasharray 144 covers the polyline");
         assert!(SVG.contains("stroke-dasharray:144"));
-        assert!(SVG.contains("@keyframes math-correct-answer__draw{0%{stroke-dashoffset:144;opacity:0}12%{opacity:1}30%{stroke-dashoffset:0}"));
+        assert!(SVG.contains("@keyframes correct-answer__draw{0%{stroke-dashoffset:144;opacity:0}12%{opacity:1}30%{stroke-dashoffset:0}"));
         assert!(SVG.contains("M156 152L190 186L250 112"), "the check polyline");
     }
 
@@ -32,20 +32,20 @@ mod tests {
     fn eight_rays_pop_around_the_halo() {
         let rays = SVG.split("__rays\">").nth(1).unwrap().split("</g>").next().unwrap();
         assert_eq!(rays.matches("<path").count(), 8);
-        assert!(SVG.contains("<circle class=\"math-correct-answer__halo\" cx=\"200\" cy=\"150\" r=\"92\"/>"));
+        assert!(SVG.contains("<circle class=\"correct-answer__halo\" cx=\"200\" cy=\"150\" r=\"92\"/>"));
         assert!(SVG.contains("transform-origin:200px 150px"));
     }
 
     #[test]
     fn stars_twinkle_on_the_same_clock() {
-        assert!(SVG.contains("@keyframes math-correct-answer__twinkle{0%,20%{opacity:0.15}40%,78%{opacity:1}100%{opacity:0.15}}"));
-        assert!(SVG.contains("M90 66L94.35 74.53"), "left star path");
+        assert!(SVG.contains("@keyframes correct-answer__twinkle{0%,20%{opacity:0.15}40%,78%{opacity:1}100%{opacity:0.15}}"));
+        assert!(SVG.contains("M90 66L93.53 75.15"), "left star path");
     }
 
     #[test]
     fn reduced_motion_shows_the_full_check() {
-        assert!(SVG.contains(".math-correct-answer__check{animation:none;stroke-dashoffset:0;opacity:1}"));
-        assert!(SVG.contains(".math-correct-answer__ray{animation:none;opacity:1;transform:none}"));
-        assert!(SVG.contains(".math-correct-answer__star{animation:none;opacity:1}"));
+        assert!(SVG.contains(".correct-answer__check{animation:none;stroke-dashoffset:0;opacity:1}"));
+        assert!(SVG.contains(".correct-answer__ray{animation:none;opacity:1;transform:none}"));
+        assert!(SVG.contains(".correct-answer__star{animation:none;opacity:1}"));
     }
 }

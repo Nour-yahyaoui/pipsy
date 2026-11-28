@@ -26,10 +26,18 @@ mod tests {
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
 
+    fn n2(v: f32) -> String {
+        let r = (v * 100.0).round() / 100.0;
+        if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
+            let t = format!("{r:.2}");
+            t.trim_end_matches('0').trim_end_matches('.').to_string()
+        }
+    }
+
     #[test]
     fn ring_matches_the_face_circumference() {
         let c: f32 = 2.0 * std::f32::consts::PI * 70.0;
-        assert!(SVG.contains(&format!("stroke-dasharray:{}", n(c))), "dasharray = 2 pi r");
+        assert!(SVG.contains(&format!("stroke-dasharray:{}", n2(c))), "dasharray = 2 pi r");
         assert!(SVG.contains("M100 30A70 70 0 1 1 100 170A70 70 0 1 1 100 30"), "full-circle path");
     }
 
@@ -41,16 +49,16 @@ mod tests {
 
     #[test]
     fn drain_and_sweep_share_the_period() {
-        assert!(SVG.contains("@keyframes math-timer-challenge__drain{0%{stroke-dashoffset:0}100%{stroke-dashoffset:439.82}}"));
-        assert!(SVG.contains("@keyframes math-timer-challenge__sweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}"));
-        assert!(SVG.contains("math-timer-challenge__drain 6s linear infinite"));
-        assert!(SVG.contains("math-timer-challenge__sweep 6s linear infinite"));
+        assert!(SVG.contains("@keyframes timer-challenge__drain{0%{stroke-dashoffset:0}100%{stroke-dashoffset:439.82}}"));
+        assert!(SVG.contains("@keyframes timer-challenge__sweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}"));
+        assert!(SVG.contains("timer-challenge__drain 6s linear infinite"));
+        assert!(SVG.contains("timer-challenge__sweep 6s linear infinite"));
     }
 
     #[test]
     fn reduced_motion_shows_one_third_spent() {
         let c: f32 = 2.0 * std::f32::consts::PI * 70.0 / 3.0;
-        assert!(SVG.contains(&format!(".math-timer-challenge__ring{{animation:none;stroke-dashoffset:{}}}", n(c))));
-        assert!(SVG.contains(".math-timer-challenge__hand{animation:none;transform:rotate(120deg)}"));
+        assert!(SVG.contains(&format!(".timer-challenge__ring{{animation:none;stroke-dashoffset:{}}}", n2(c))));
+        assert!(SVG.contains(".timer-challenge__hand{animation:none;transform:rotate(120deg)}"));
     }
 }

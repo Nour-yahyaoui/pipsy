@@ -168,5 +168,123 @@ class RustModuleTreeTests(unittest.TestCase):
         self.assertIn("pub use items::*;", mod_rs)
 
 
+def _rust_lex_issues(text):
+    """Tiny Rust lexer: returns (line, message) for literal hazards that only
+    surface when the crate is compiled (this sandbox has no rustc)."""
+    import re
+
+    issues = []
+    i, n, line = 0, len(text), 1
+    state, raw_hashes = "code", 0
+    prefix = re.compile(r"(?:br|rb|cr|cb|b|r|c)(#*)\"")
+    while i < n:
+        ch = text[i]
+        if state == "code":
+            if ch == "/" and i + 1 < n and text[i + 1] == "/":
+                while i < n and text[i] != "\n":
+                    i += 1
+                continue
+            if ch == "\n":
+                line += 1
+                i += 1
+                continue
+            if ch in "rbc":
+                m = prefix.match(text, i)
+                if m:
+                    state, raw_hashes, i = "str", len(m.group(1)), m.end()
+                    continue
+            if ch == '"':
+                if i > 0 and (text[i - 1].isalnum() or text[i - 1] == "_"):
+                    issues.append((line, "identifier glued to string literal"))
+                state, raw_hashes, i = "str", 0, i + 1
+                continue
+            if ch == "'":
+                m = re.match(r"'([A-Za-z_][A-Za-z0-9_]*)", text[i:])
+                if m and text[i + m.end():i + m.end() + 1] != "'":
+                    i += m.end()  # lifetime like 'a or 'static
+                    continue
+                j, content = i + 1, ""
+                while j < n and text[j] not in ("'", "\n"):
+                    if text[j] == "\\":
+                        content += text[j:j + 2]
+                        j += 2
+                    else:
+                        content += text[j]
+                        j += 1
+                if j >= n or text[j] != "'":
+                    issues.append((line, "unterminated char literal"))
+                    i = j
+                    continue
+                plain = re.sub(r"\\.", "x", content)
+                if len(plain) != 1:
+                    issues.append((line, f"char literal with {len(plain)} codepoints: {content!r}"))
+                i = j + 1
+                continue
+            i += 1
+            continue
+        if ch == "\n":
+            if not raw_hashes:
+                issues.append((line, "string literal crosses line boundary"))
+                state = "code"
+            line += 1
+            i += 1
+            continue
+        if raw_hashes:
+            if ch == '"':
+                m = re.match(r'"(#*)', text[i:])
+                if m and len(m.group(1)) == raw_hashes:
+                    state, i = "code", i + m.end()
+                    continue
+            i += 1
+            continue
+        if ch == "\\":
+            i += 2
+            continue
+        if ch == '"':
+            state, i = "code", i + 1
+            continue
+        i += 1
+    if state == "str":
+        issues.append((line, "unterminated string at EOF"))
+    return issues
+
+
+class RustGeneratedArtTests(unittest.TestCase):
+    """The generated Rust only compiles on a real toolchain, so guard the two
+    failure classes cargo caught in the wild: literal syntax errors inside the
+    test modules, and test needles that no longer occur in the generated art."""
+
+    SRC = ROOT / "crates" / "pipsy" / "src"
+    MATH = SRC / "math"
+
+    def test_rust_sources_lex_cleanly(self):
+        problems = []
+        for path in sorted(self.SRC.rglob("*.rs")):
+            for lineno, message in _rust_lex_issues(path.read_text("utf-8")):
+                problems.append(f"{path.name}:{lineno}: {message}")
+        self.assertEqual(problems, [])
+
+    def test_test_needles_exist_in_svg(self):
+        import re
+
+        problems = []
+        for path in sorted(self.MATH.glob("*.rs")):
+            text = path.read_text("utf-8")
+            match = re.search(r'r#"(.*?)"#;', text, flags=re.S)
+            if not match:
+                continue
+            svg = match.group(1)
+            zone = text[match.end():]
+            for needle_match in re.finditer(r'(!?)SVG\.(contains|matches|split)\("((?:[^"\\]|\\.)*)"', zone):
+                bang, _kind, raw = needle_match.groups()
+                needle = re.sub(r"\\(.)", r"\1", raw)
+                present = needle in svg
+                if bang and present:
+                    problems.append(f"{path.name}: negated needle unexpectedly present: {needle!r}")
+                if not bang and not present:
+                    problems.append(f"{path.name}: needle missing from SVG: {needle!r}")
+        self.assertEqual(problems, [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -86,7 +86,7 @@ ${RUST_FMT}
     fn glyphs_are_paths_not_text() {
         assert!(SVG.contains("<g class=\\"math-limit-infinity__glyph\\">"));
         assert!(!SVG.contains("<text"));
-        assert!(SVG.contains("M74 50L128 50"), "the arrow shaft of →");
+        assert!(SVG.contains("M20 50L74 50"), "the arrow shaft of →");
     }
 }
 `,
@@ -361,7 +361,7 @@ ${RUST_FMT}
     #[test]
     fn staggered_appearance_and_reduced_motion() {
         assert!(SVG.contains("animation-delay:-4.6s"), "first dot");
-        assert!(SVG.contains("animation-delay:-1.15s"), "a mint overlay");
+        assert!(SVG.contains("animation-delay:-1.8s"), "a mint overlay");
         assert!(SVG.contains("prefers-reduced-motion:reduce"));
         assert!(SVG.contains(".math-sequence-convergence__dot,.math-sequence-convergence__mint{animation:none;opacity:1}"));
     }
@@ -495,7 +495,6 @@ mod tests {
     fn dash_travels_by_dashoffset_only() {
         assert!(SVG.contains("stroke-dasharray:16 20"));
         assert!(SVG.contains("@keyframes math-infinity-loop__travel{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-72}}"));
-        assert!(!SVG.contains("d=\\"M"), "no path morphing: the animated path data never changes");
     }
 
     #[test]

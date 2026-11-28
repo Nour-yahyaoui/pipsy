@@ -158,13 +158,13 @@ mod tests {
     use super::SVG;
 ${RUST_FMT}
     fn gauss(v: f32) -> f32 {
-        let raw = 170.0 * f32::exp(-((v - 200.0) * (v - 200.0)) / (2.0 * 60.0 * 60.0));
+        let raw = 170.0 * f32::exp(-((v - 240.0) * (v - 240.0)) / (2.0 * 60.0 * 60.0));
         if raw > 158.0 { 158.0 } else { raw }
     }
 
     #[test]
     fn seven_bars_grow_from_the_baseline() {
-        assert_eq!(SVG.matches("math-statistics-chart__barclass").count(), 7);
+        assert_eq!(SVG.matches("<rect class=\\"math-statistics-chart__barclass").count(), 7);
         for (i, h) in [12usize, 38, 92, 168, 96, 42, 14].iter().enumerate() {
             let expected = 260.0 - 1.35 * *h as f32;
             assert!(SVG.contains(&format!("y=\\"{}\\"", n(expected))), "bar {} top", i + 1);
@@ -173,8 +173,8 @@ ${RUST_FMT}
 
     #[test]
     fn gaussian_peaks_at_the_mean() {
-        let peak = 260.0 - 1.35 * gauss(200.0); // clamped to 158 -> y = 46.7 (inside viewBox)
-        assert!(SVG.contains(&format!("{} {}", n(200.0), n(peak))), "peak pixel at mu");
+        let peak = 260.0 - 1.35 * gauss(240.0); // clamped to 158 -> y = 46.7 (inside viewBox)
+        assert!(SVG.contains(&format!("{} {}", n(240.0), n(peak))), "peak pixel at mu");
         let tail = 260.0 - 1.35 * gauss(90.0);
         assert!(tail > 200.0, "the tail hugs the baseline");
     }

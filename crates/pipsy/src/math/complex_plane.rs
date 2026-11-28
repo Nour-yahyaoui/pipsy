@@ -38,14 +38,14 @@ mod tests {
 
     #[test]
     fn conjugate_is_faint_and_mirrored() {
-        assert!(SVG.contains("M200 170L312 245"), "mirror of the vector");
+        assert!(SVG.contains("M200 170L320 250"), "mirror of the vector");
         assert!(SVG.contains("cx=\"320\" cy=\"250\""), "mirror of the dot");
         assert!(SVG.contains("opacity:0.45"));
     }
 
     #[test]
     fn argument_arc_near_the_origin() {
-        assert!(SVG.contains("A26 26 0 0 0 241.6 155.6"), "arc endpoint at atan(2/3)");
+        assert!(SVG.contains("A26 26 0 0 0 221.6 155.6"), "arc endpoint at atan(2/3)");
         assert!(SVG.contains("<g transform=\"translate(234,148) scale(0.22)\""), "theta glyph");
     }
 }

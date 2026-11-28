@@ -71,7 +71,7 @@ ${RUST_FMT}
     #[test]
     fn symmetry_axis_is_dashed() {
         assert!(SVG.contains("stroke-dasharray:6 7"));
-        assert!(SVG.contains("M240 142L240 242"), "axis of symmetry through the vertex");
+        assert!(SVG.contains("M240 242L240 54"), "axis of symmetry through the vertex");
     }
 
     #[test]
@@ -132,7 +132,7 @@ mod tests {
     #[test]
     fn left_pan_holds_x_and_two_cubes_right_pan_five() {
         let left = SVG.split("M104 126L84 96M64 126L84 96").nth(1).unwrap().split("</g>").next().unwrap();
-        assert_eq!(left.matches("__shape\"").count() + left.matches("__shape4\"").count(), 0, "cubes counted below");
+        assert_eq!(left.matches("__shape\\"").count() + left.matches("__shape4\\"").count(), 0, "cubes counted below");
         assert_eq!(SVG.matches("<rect class=\\"math-equation-balance__shape\\"").count(), 7, "2 + 5 cubes");
     }
 
@@ -202,7 +202,7 @@ mod tests {
 
     #[test]
     fn two_hop_arcs_start_at_zero() {
-        assert!(SVG.contains("M200 174Q251 148 302 174"), "first hop");
+        assert!(SVG.contains("M200 174Q225.5 148 251 174"), "first hop");
         assert!(SVG.contains("M251 174Q276.5 110 302 174"), "second hop");
         assert!(SVG.contains("<circle class=\\"math-number-line__dot\\" cx=\\"302\\" cy=\\"174\\" r=\\"4\\"/>"), "landing dot");
     }
@@ -263,7 +263,8 @@ mod tests {
     fn fifteen_blocks_in_five_rows() {
         assert_eq!(SVG.matches("<rect class=\\"math-sigma-sum__").count(), 15);
         for (row, count) in [(1usize, 1), (2, 2), (3, 3), (4, 4), (5, 5)] {
-            assert_eq!(SVG.matches(&format!("math-sigma-sum__row{row}").replace('{row}', &row.to_string())).count(), count + 1, "row {row}");
+            let group = SVG.split(&format!("math-sigma-sum__row{}\\">", row)).nth(1).unwrap().split("</g>").next().unwrap();
+            assert_eq!(group.matches("<rect").count(), count, "row {} blocks", row);
         }
     }
 
@@ -339,14 +340,14 @@ mod tests {
 
     #[test]
     fn conjugate_is_faint_and_mirrored() {
-        assert!(SVG.contains("M200 170L312 245"), "mirror of the vector");
+        assert!(SVG.contains("M200 170L320 250"), "mirror of the vector");
         assert!(SVG.contains("cx=\\"320\\" cy=\\"250\\""), "mirror of the dot");
         assert!(SVG.contains("opacity:0.45"));
     }
 
     #[test]
     fn argument_arc_near_the_origin() {
-        assert!(SVG.contains("A26 26 0 0 0 241.6 155.6"), "arc endpoint at atan(2/3)");
+        assert!(SVG.contains("A26 26 0 0 0 221.6 155.6"), "arc endpoint at atan(2/3)");
         assert!(SVG.contains("<g transform=\\"translate(234,148) scale(0.22)\\""), "theta glyph");
     }
 }
@@ -496,8 +497,8 @@ ${RUST_FMT}
     #[test]
     fn sine_hits_one_at_half_pi() {
         // py(1) = 90: the curve's topmost sample.
-        assert!(SVG.contains("L108 90"), "sin(pi/2) = 1");
-        assert!(SVG.contains("L300 210"), "sin(3pi/2) = -1");
+        assert!(SVG.contains("L135.4 90"), "sin(pi/2) = 1");
+        assert!(SVG.contains("L286.2 210"), "sin(3pi/2) = -1");
     }
 
     #[test]
@@ -508,14 +509,14 @@ ${RUST_FMT}
 
     #[test]
     fn runner_travels_and_reduced_motion_holds_the_peak() {
-        assert!(SVG.contains("25%{transform:translate(48px,-60px)}"), "runner at pi/2");
-        assert!(SVG.contains("animation:none;transform:translate(48px,-60px)"));
+        assert!(SVG.contains("25%{transform:translate(75.4px,-60px)}"), "runner at pi/2");
+        assert!(SVG.contains("animation:none;transform:translate(75.4px,-60px)"));
     }
 
     #[test]
     fn pi_tick_has_the_pi_glyph_only_at_pi() {
         assert_eq!(SVG.matches("<g transform=\\"translate(").count() >= 1, true);
-        assert!(SVG.contains("translate(192,160) scale(0.2)"), "pi glyph under the pi tick");
+        assert!(SVG.contains("translate(200.8,160) scale(0.2)"), "pi glyph under the pi tick");
         assert!(!SVG.contains("translate(108,160)"), "no glyph at pi/2");
     }
 }
@@ -658,7 +659,9 @@ mod tests {
 
     #[test]
     fn ruler_has_eleven_ticks() {
-        assert_eq!(SVG.matches("M[0-9.]+ 76L[0-9.]+ 9[2]").count() + SVG.matches("M[0-9.]+ 76L[0-9.]+ 85").count(), 11);
+        for (x, end) in [("72", "85"), ("90", "85"), ("108", "85"), ("126", "85"), ("144", "85"), ("162", "92"), ("180", "85"), ("198", "85"), ("216", "85"), ("234", "85"), ("252", "85")] {
+            assert!(SVG.contains(&format!("M{x} 76L{x} {end}\\"")), "tick at {x}");
+        }
     }
 
     #[test]
@@ -754,27 +757,28 @@ mod tests {
 ${RUST_FMT}
     #[test]
     fn sum_vector_is_the_diagonal_of_the_parallelogram() {
-        // u+v = (4,3) -> (296, 88) in screen space.
-        assert!(SVG.contains("M120 220L284.6 96.1"), "sum arrow shaft");
-        assert!(SVG.contains("M296 88"), "arrowhead tip");
+        // sum shaft ends at (284.8, 96.4); head apex at (299.95, 74.57).
+        assert!(SVG.contains("M120 220L284.8 96.4"), "sum arrow shaft");
+        assert!(SVG.contains("M284.8 96.4L299.95 74.57L310 87.97Z"), "arrowhead tip");
     }
 
     #[test]
     fn parallelogram_guides_are_dashed() {
-        assert!(SVG.contains("M252 176L252 132M120 176L252 176"), "u's component guides");
-        assert!(SVG.contains("M252 132L296 88M252 176L296 132"), "upper guides");
+        assert!(SVG.contains("M252 220L252 176M120 176L252 176"), "u's component guides");
+        assert!(SVG.contains("M252 220L296 132M296 132L296 88"), "upper guides");
     }
 
     #[test]
     fn arrowheads_are_filled_triangles() {
         assert!(SVG.contains("math-vectors__sumshaft"), "the accent shaft class");
-        assert!(SVG.contains("stroke-width=\\"6\\""), "the thick diagonal");
+        assert!(SVG.contains("stroke-width:6"), "the thick diagonal");
     }
 
     #[test]
     fn labels_use_glyph_paths() {
         assert!(SVG.contains("<g transform=\\"translate(186,211.2) scale(0.24)\\""), "u label");
-        assert!(SVG.contains("u+v"), "glyph run renders both letters and the plus");
+        assert!(SVG.contains("translate(203.6,127.6) scale(0.24)"), "u+v glyph run position");
+        assert!(SVG.contains("M50 20L50 80"), "the plus glyph");
         assert!(!SVG.contains("<text"));
     }
 }

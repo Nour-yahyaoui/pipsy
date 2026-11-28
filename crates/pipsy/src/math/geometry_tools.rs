@@ -29,7 +29,9 @@ mod tests {
 
     #[test]
     fn ruler_has_eleven_ticks() {
-        assert_eq!(SVG.matches("M[0-9.]+ 76L[0-9.]+ 9[2]").count() + SVG.matches("M[0-9.]+ 76L[0-9.]+ 85").count(), 11);
+        for (x, end) in [("72", "85"), ("90", "85"), ("108", "85"), ("126", "85"), ("144", "85"), ("162", "92"), ("180", "85"), ("198", "85"), ("216", "85"), ("234", "85"), ("252", "85")] {
+            assert!(SVG.contains(&format!("M{x} 76L{x} {end}\"")), "tick at {x}");
+        }
     }
 
     #[test]

@@ -46,8 +46,8 @@ mod tests {
 
     #[test]
     fn digits_appear_staggered() {
-        for (cls, on, off) in [("d1", 15, 14), ("d2", 35, 34), ("d3", 55, 54), ("d4", 75, 74)] {
-            assert!(SVG.contains(&format!("@keyframes student-calculating__{}{{0%,{}%{{opacity:0}}{}%,100%{{opacity:1}}}}", cls, off, on)), "stagger for {}", cls);
+        for (cls, on, off) in [("1", 15, 14), ("2", 35, 34), ("3", 55, 54), ("4", 75, 74)] {
+            assert!(SVG.contains(&format!("@keyframes student-calculating__show{}{{0%,{}%{{opacity:0}}{}%,100%{{opacity:1}}}}", cls, off, on)), "stagger for {}", cls);
         }
     }
 

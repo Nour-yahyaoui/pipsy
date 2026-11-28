@@ -59,7 +59,7 @@ mod tests {
     #[test]
     fn staggered_appearance_and_reduced_motion() {
         assert!(SVG.contains("animation-delay:-4.6s"), "first dot");
-        assert!(SVG.contains("animation-delay:-1.15s"), "a mint overlay");
+        assert!(SVG.contains("animation-delay:-1.8s"), "a mint overlay");
         assert!(SVG.contains("prefers-reduced-motion:reduce"));
         assert!(SVG.contains(".math-sequence-convergence__dot,.math-sequence-convergence__mint{animation:none;opacity:1}"));
     }
