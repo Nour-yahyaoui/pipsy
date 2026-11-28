@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 29,
+  "count": 32,
   "categories": {
     "celebrations": {
       "label": "Celebrations",
@@ -348,6 +348,18 @@
         "real-numbers"
       ]
     },
+    "math-probability-dice": {
+      "title": "Probability Dice",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "dice",
+        "probability",
+        "random",
+        "chance"
+      ]
+    },
     "math-pythagoras": {
       "title": "Pythagoras",
       "categories": [
@@ -370,6 +382,18 @@
         "convergence",
         "epsilon",
         "limit"
+      ]
+    },
+    "math-sets-venn": {
+      "title": "Sets Venn",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sets",
+        "venn",
+        "intersection",
+        "union"
       ]
     },
     "math-sigma-sum": {
@@ -395,6 +419,19 @@
         "wave",
         "periodic",
         "trigonometry"
+      ]
+    },
+    "math-statistics-chart": {
+      "title": "Statistics Chart",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "statistics",
+        "histogram",
+        "gaussian",
+        "mean",
+        "chart"
       ]
     },
     "math-unit-circle": {
