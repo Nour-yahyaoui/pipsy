@@ -46,6 +46,23 @@
   ],
   "illustrations": [
     {
+      "name": "cat-nap",
+      "title": "Cat Nap",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "tags": [
+        "cat",
+        "sleep",
+        "nap",
+        "rest",
+        "zzz",
+        "cozy",
+        "pause"
+      ]
+    },
+    {
       "name": "cloud-rain",
       "title": "Cloud with Rain",
       "categories": [

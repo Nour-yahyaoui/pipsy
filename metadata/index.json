@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 8,
+  "count": 9,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -30,6 +30,22 @@
     }
   },
   "illustrations": {
+    "cat-nap": {
+      "title": "Cat Nap",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "tags": [
+        "cat",
+        "sleep",
+        "nap",
+        "rest",
+        "zzz",
+        "cozy",
+        "pause"
+      ]
+    },
     "cloud-rain": {
       "title": "Cloud with Rain",
       "categories": [
