@@ -132,5 +132,41 @@ class CollectionRuleTests(unittest.TestCase):
         )
 
 
+class RustModuleTreeTests(unittest.TestCase):
+    """items.rs is a file module: every `pub mod` must pin its real file."""
+
+    def test_item_modules_resolve_to_existing_files(self):
+        import re
+
+        text = (generate.ROOT / "crates/pipsy/src/math/items.rs").read_text("utf-8")
+        lines = text.splitlines()
+        declared = []
+        bare = []
+        for index, line in enumerate(lines):
+            match = re.fullmatch(r"pub mod ([a-z0-9_]+);", line.strip())
+            if not match:
+                continue
+            previous = lines[index - 1].strip() if index else ""
+            pinned = re.fullmatch(r'#\[path = "([^"]+)"\]', previous)
+            if pinned:
+                declared.append((pinned.group(1), match.group(1)))
+            else:
+                bare.append(match.group(1))
+        self.assertEqual(bare, [], "every declaration needs an explicit #[path]")
+        math_dir = generate.ROOT / "crates/pipsy/src/math"
+        for file_name, module in declared:
+            self.assertEqual(file_name, f"{module}.rs", "path pin must match the module name")
+            self.assertTrue((math_dir / file_name).is_file(), f"missing {file_name}")
+        collection, _, _, _ = generate.load_collection()
+        expected = {generate.math_module(i["name"]) for i in collection["illustrations"] if "source" in i}
+        self.assertEqual({module for _, module in declared}, expected)
+        # generated.rs references `crate::math::<module>::SVG`; mod.rs re-exports.
+        generated = (generate.ROOT / "crates/pipsy/src/generated.rs").read_text("utf-8")
+        for module in {module for _, module in declared}:
+            self.assertIn(f"crate::math::{module}::SVG", generated)
+        mod_rs = (generate.ROOT / "crates/pipsy/src/math/mod.rs").read_text("utf-8")
+        self.assertIn("pub use items::*;", mod_rs)
+
+
 if __name__ == "__main__":
     unittest.main()
