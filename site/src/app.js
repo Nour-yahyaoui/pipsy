@@ -52,12 +52,12 @@ function cardHtml(item) {
         <h3>${escapeHtml(item.title)}</h3>
         <div class="cats">${chips}</div>
         <div class="actions">
-          <button class="icon-btn" data-action="copy-svg" type="button">Copy SVG</button>
+          <button class="icon-btn" data-action="copy-svg" type="button"><i data-icon="copy" data-size="14"></i> Copy SVG</button>
           <button class="icon-btn" data-action="copy-html" type="button">HTML</button>
           <button class="icon-btn" data-action="copy-rust" type="button">Rust</button>
           <button class="icon-btn" data-action="copy-py" type="button">Python</button>
           <button class="icon-btn" data-action="copy-js" type="button">JS</button>
-          <a class="icon-btn" href="assets/illustrations/${name}.svg" download="${name}.svg">↓ SVG</a>
+          <a class="icon-btn" href="assets/illustrations/${name}.svg" download="${name}.svg"><i data-icon="download" data-size="14"></i> SVG</a>
         </div>
       </div>
     </article>`;
@@ -80,7 +80,9 @@ function matches(item) {
 
 function render() {
   const items = state.catalog.illustrations.filter(matches);
-  document.getElementById('grid').innerHTML = items.map(cardHtml).join('');
+  const grid = document.getElementById('grid');
+  grid.innerHTML = items.map(cardHtml).join('');
+  globalThis.ActixIcons?.create({ root: grid });
   document.getElementById('count').textContent =
     `${items.length} of ${state.catalog.illustrations.length} illustrations`;
 }
@@ -165,19 +167,27 @@ document.getElementById('search').addEventListener('input', (event) => {
 });
 
 const themeToggle = document.getElementById('theme-toggle');
+
+function syncThemeIcon(isDark) {
+  themeToggle.innerHTML = `<i data-icon="${isDark ? 'sun' : 'moon'}" data-size="18"></i>`;
+  globalThis.ActixIcons?.create({ root: themeToggle });
+}
+
 themeToggle.addEventListener('click', () => {
   const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
   document.body.dataset.theme = next;
-  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  syncThemeIcon(next === 'dark');
   try { localStorage.setItem('pipsy-theme', next); } catch { /* private mode */ }
 });
 try {
   const saved = localStorage.getItem('pipsy-theme');
   if (saved === 'dark' || (saved === null && matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.body.dataset.theme = 'dark';
-    themeToggle.textContent = '☀️';
+    syncThemeIcon(true);
   }
 } catch { /* private mode */ }
+
+globalThis.ActixIcons?.create();
 
 fetch('assets/catalog.json')
   .then((response) => response.json())

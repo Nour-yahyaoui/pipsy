@@ -1,10 +1,12 @@
 # site/ — the Pipsy landing page
 
-A static, dependency-free landing page: browse and search the collection,
-filter by category, copy SVG/HTML/Rust/JS snippets and download individual
-SVGs. It consumes the **same canonical sources** as every other distribution —
-`crates/pipsy/illustrations/` and the generated `catalog.json` — via
-`scripts/build-site.mjs` (never hand-copied).
+A static landing page: browse and search the collection, filter by category,
+copy SVG/HTML/Rust/Python/JS snippets and download individual SVGs. Interface
+glyphs (theme toggle, search, copy, download, GitHub) are powered by
+[`actix-icons`](https://github.com/Nour-yahyaoui/actix-icons) (`npm`, copied to
+`assets/actix-icons.min.js`), while the collection consumes the **same canonical
+sources** as every other distribution — `crates/pipsy/illustrations/` and the
+generated `catalog.json` — via `scripts/build-site.mjs` (never hand-copied).
 
 ## Build and serve
 

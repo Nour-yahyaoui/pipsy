@@ -17,6 +17,7 @@
     "dev": "node scripts/serve.mjs"
   },
   "devDependencies": {
+    "actix-icons": "^1.0.0",
     "jsdom": "^31.0.1"
   }
 }
