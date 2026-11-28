@@ -2,31 +2,35 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 12,
+  "count": 42,
   "categories": {
+    "celebrations": {
+      "label": "Celebrations",
+      "description": "Parties, achievements, confetti and small moments of joy."
+    },
     "characters": {
       "label": "Characters",
       "description": "Mascots, people and friendly creatures with big heads and big eyes."
     },
-    "scenes": {
-      "label": "Scenes",
-      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
+    "communication": {
+      "label": "Communication",
+      "description": "Mail, chat bubbles, notifications and messages."
     },
-    "objects": {
-      "label": "Objects",
-      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
+    "math": {
+      "label": "Math",
+      "description": "The math pack: lesson illustrations with computed curves, monoline glyph symbols and CSS-variable theming (see MATH-PACK.md)."
     },
     "nature": {
       "label": "Nature",
       "description": "Weather, plants, landscapes and little bits of the outdoors."
     },
-    "celebrations": {
-      "label": "Celebrations",
-      "description": "Parties, achievements, confetti and small moments of joy."
+    "objects": {
+      "label": "Objects",
+      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
     },
-    "communication": {
-      "label": "Communication",
-      "description": "Mail, chat bubbles, notifications and messages."
+    "scenes": {
+      "label": "Scenes",
+      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
     }
   },
   "illustrations": {
@@ -204,6 +208,375 @@
         "success",
         "congrats",
         "star"
+      ]
+    },
+    "correct-answer": {
+      "title": "Correct Answer",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "correct",
+        "check",
+        "answer",
+        "feedback"
+      ]
+    },
+    "exam-success": {
+      "title": "Exam Success",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "exam",
+        "success",
+        "celebration",
+        "confetti"
+      ]
+    },
+    "math-complex-plane": {
+      "title": "Complex Plane",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "complex",
+        "argand",
+        "plane",
+        "modulus",
+        "argument"
+      ]
+    },
+    "math-continuity-jump": {
+      "title": "Continuity and Jump",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "continuity",
+        "jump",
+        "discontinuity",
+        "pencil"
+      ]
+    },
+    "math-derivative-tangent": {
+      "title": "Derivative as Tangent",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "derivative",
+        "tangent",
+        "slope",
+        "curve"
+      ]
+    },
+    "math-equation-balance": {
+      "title": "Equation Balance",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "equation",
+        "balance",
+        "scale",
+        "algebra",
+        "solve"
+      ]
+    },
+    "math-function-graph": {
+      "title": "Function Graph",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "function",
+        "graph",
+        "parabola",
+        "roots",
+        "vertex"
+      ]
+    },
+    "math-geometry-tools": {
+      "title": "Geometry Tools",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "compass",
+        "ruler",
+        "protractor",
+        "set-square",
+        "geometry"
+      ]
+    },
+    "math-infinity-loop": {
+      "title": "Infinity Loop",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "infinity",
+        "loop",
+        "endless",
+        "lemniscate"
+      ]
+    },
+    "math-integral-area": {
+      "title": "Integral as Area",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "integral",
+        "area",
+        "riemann",
+        "sum",
+        "calculus"
+      ]
+    },
+    "math-limit-approach": {
+      "title": "Limit Approach",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "limit",
+        "curve",
+        "approach",
+        "hole",
+        "calculus"
+      ]
+    },
+    "math-limit-infinity": {
+      "title": "Limit at Infinity",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "limit",
+        "infinity",
+        "asymptote",
+        "horizontal"
+      ]
+    },
+    "math-number-line": {
+      "title": "Number Line",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "number-line",
+        "interval",
+        "inequality",
+        "real-numbers"
+      ]
+    },
+    "math-probability-dice": {
+      "title": "Probability Dice",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "dice",
+        "probability",
+        "random",
+        "chance"
+      ]
+    },
+    "math-pythagoras": {
+      "title": "Pythagoras",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "pythagoras",
+        "right-triangle",
+        "squares",
+        "theorem"
+      ]
+    },
+    "math-sequence-convergence": {
+      "title": "Sequence Convergence",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sequence",
+        "convergence",
+        "epsilon",
+        "limit"
+      ]
+    },
+    "math-sets-venn": {
+      "title": "Sets Venn",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sets",
+        "venn",
+        "intersection",
+        "union"
+      ]
+    },
+    "math-sigma-sum": {
+      "title": "Sigma Sum",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sigma",
+        "sum",
+        "series",
+        "staircase",
+        "gauss"
+      ]
+    },
+    "math-sine-wave": {
+      "title": "Sine Wave",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sine",
+        "wave",
+        "periodic",
+        "trigonometry"
+      ]
+    },
+    "math-statistics-chart": {
+      "title": "Statistics Chart",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "statistics",
+        "histogram",
+        "gaussian",
+        "mean",
+        "chart"
+      ]
+    },
+    "math-unit-circle": {
+      "title": "Unit Circle",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "unit-circle",
+        "trigonometry",
+        "sine",
+        "cosine",
+        "angle"
+      ]
+    },
+    "math-vectors": {
+      "title": "Vectors",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "vectors",
+        "addition",
+        "parallelogram",
+        "arrows"
+      ]
+    },
+    "pipsy-calculating": {
+      "title": "Pipsy Calculating",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "calculating",
+        "arithmetic",
+        "scratchpad"
+      ]
+    },
+    "pipsy-confused": {
+      "title": "Pipsy Confused",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "confused",
+        "puzzled",
+        "question"
+      ]
+    },
+    "pipsy-eureka": {
+      "title": "Pipsy Eureka",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "eureka",
+        "idea",
+        "discovery"
+      ]
+    },
+    "pipsy-teaching": {
+      "title": "Pipsy Teaching",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "teaching",
+        "whiteboard",
+        "parabola"
+      ]
+    },
+    "pipsy-thinking": {
+      "title": "Pipsy Thinking",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "thinking",
+        "question",
+        "idea"
+      ]
+    },
+    "student-calculating": {
+      "title": "Student Calculating",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "student",
+        "calculating",
+        "writing",
+        "arithmetic"
+      ]
+    },
+    "student-thinking": {
+      "title": "Student Thinking",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "student",
+        "thinking",
+        "desk",
+        "lightbulb"
+      ]
+    },
+    "timer-challenge": {
+      "title": "Timer Challenge",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "timer",
+        "stopwatch",
+        "countdown",
+        "challenge"
       ]
     }
   },

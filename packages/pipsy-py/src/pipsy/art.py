@@ -13,16 +13,46 @@ from ._types import Illustration as _Illustration
 __all__ = [
     'cat_nap',
     'cloud_rain',
+    'correct_answer',
     'empty_inbox',
+    'exam_success',
     'ghost',
     'love_letter',
+    'math_complex_plane',
+    'math_continuity_jump',
+    'math_derivative_tangent',
+    'math_equation_balance',
+    'math_function_graph',
+    'math_geometry_tools',
+    'math_infinity_loop',
+    'math_integral_area',
+    'math_limit_approach',
+    'math_limit_infinity',
+    'math_number_line',
+    'math_probability_dice',
+    'math_pythagoras',
+    'math_sequence_convergence',
+    'math_sets_venn',
+    'math_sigma_sum',
+    'math_sine_wave',
+    'math_statistics_chart',
+    'math_unit_circle',
+    'math_vectors',
     'not_found',
     'party_popper',
     'pip',
+    'pipsy_calculating',
+    'pipsy_confused',
+    'pipsy_eureka',
+    'pipsy_teaching',
+    'pipsy_thinking',
     'potted_plant',
     'rocket',
     'server_down',
+    'student_calculating',
+    'student_thinking',
     'sunrise',
+    'timer_challenge',
     'trophy',
 ]
 
@@ -85,6 +115,156 @@ def sunrise() -> _Illustration:
 def trophy() -> _Illustration:
     """The ``trophy`` illustration (Trophy)."""
     return _BY_NAME['trophy']
+
+
+def correct_answer() -> _Illustration:
+    """The ``correct-answer`` illustration (Correct Answer)."""
+    return _BY_NAME['correct-answer']
+
+
+def exam_success() -> _Illustration:
+    """The ``exam-success`` illustration (Exam Success)."""
+    return _BY_NAME['exam-success']
+
+
+def math_complex_plane() -> _Illustration:
+    """The ``math-complex-plane`` illustration (Complex Plane)."""
+    return _BY_NAME['math-complex-plane']
+
+
+def math_continuity_jump() -> _Illustration:
+    """The ``math-continuity-jump`` illustration (Continuity and Jump)."""
+    return _BY_NAME['math-continuity-jump']
+
+
+def math_derivative_tangent() -> _Illustration:
+    """The ``math-derivative-tangent`` illustration (Derivative as Tangent)."""
+    return _BY_NAME['math-derivative-tangent']
+
+
+def math_equation_balance() -> _Illustration:
+    """The ``math-equation-balance`` illustration (Equation Balance)."""
+    return _BY_NAME['math-equation-balance']
+
+
+def math_function_graph() -> _Illustration:
+    """The ``math-function-graph`` illustration (Function Graph)."""
+    return _BY_NAME['math-function-graph']
+
+
+def math_geometry_tools() -> _Illustration:
+    """The ``math-geometry-tools`` illustration (Geometry Tools)."""
+    return _BY_NAME['math-geometry-tools']
+
+
+def math_infinity_loop() -> _Illustration:
+    """The ``math-infinity-loop`` illustration (Infinity Loop)."""
+    return _BY_NAME['math-infinity-loop']
+
+
+def math_integral_area() -> _Illustration:
+    """The ``math-integral-area`` illustration (Integral as Area)."""
+    return _BY_NAME['math-integral-area']
+
+
+def math_limit_approach() -> _Illustration:
+    """The ``math-limit-approach`` illustration (Limit Approach)."""
+    return _BY_NAME['math-limit-approach']
+
+
+def math_limit_infinity() -> _Illustration:
+    """The ``math-limit-infinity`` illustration (Limit at Infinity)."""
+    return _BY_NAME['math-limit-infinity']
+
+
+def math_number_line() -> _Illustration:
+    """The ``math-number-line`` illustration (Number Line)."""
+    return _BY_NAME['math-number-line']
+
+
+def math_probability_dice() -> _Illustration:
+    """The ``math-probability-dice`` illustration (Probability Dice)."""
+    return _BY_NAME['math-probability-dice']
+
+
+def math_pythagoras() -> _Illustration:
+    """The ``math-pythagoras`` illustration (Pythagoras)."""
+    return _BY_NAME['math-pythagoras']
+
+
+def math_sequence_convergence() -> _Illustration:
+    """The ``math-sequence-convergence`` illustration (Sequence Convergence)."""
+    return _BY_NAME['math-sequence-convergence']
+
+
+def math_sets_venn() -> _Illustration:
+    """The ``math-sets-venn`` illustration (Sets Venn)."""
+    return _BY_NAME['math-sets-venn']
+
+
+def math_sigma_sum() -> _Illustration:
+    """The ``math-sigma-sum`` illustration (Sigma Sum)."""
+    return _BY_NAME['math-sigma-sum']
+
+
+def math_sine_wave() -> _Illustration:
+    """The ``math-sine-wave`` illustration (Sine Wave)."""
+    return _BY_NAME['math-sine-wave']
+
+
+def math_statistics_chart() -> _Illustration:
+    """The ``math-statistics-chart`` illustration (Statistics Chart)."""
+    return _BY_NAME['math-statistics-chart']
+
+
+def math_unit_circle() -> _Illustration:
+    """The ``math-unit-circle`` illustration (Unit Circle)."""
+    return _BY_NAME['math-unit-circle']
+
+
+def math_vectors() -> _Illustration:
+    """The ``math-vectors`` illustration (Vectors)."""
+    return _BY_NAME['math-vectors']
+
+
+def pipsy_calculating() -> _Illustration:
+    """The ``pipsy-calculating`` illustration (Pipsy Calculating)."""
+    return _BY_NAME['pipsy-calculating']
+
+
+def pipsy_confused() -> _Illustration:
+    """The ``pipsy-confused`` illustration (Pipsy Confused)."""
+    return _BY_NAME['pipsy-confused']
+
+
+def pipsy_eureka() -> _Illustration:
+    """The ``pipsy-eureka`` illustration (Pipsy Eureka)."""
+    return _BY_NAME['pipsy-eureka']
+
+
+def pipsy_teaching() -> _Illustration:
+    """The ``pipsy-teaching`` illustration (Pipsy Teaching)."""
+    return _BY_NAME['pipsy-teaching']
+
+
+def pipsy_thinking() -> _Illustration:
+    """The ``pipsy-thinking`` illustration (Pipsy Thinking)."""
+    return _BY_NAME['pipsy-thinking']
+
+
+def student_calculating() -> _Illustration:
+    """The ``student-calculating`` illustration (Student Calculating)."""
+    return _BY_NAME['student-calculating']
+
+
+def student_thinking() -> _Illustration:
+    """The ``student-thinking`` illustration (Student Thinking)."""
+    return _BY_NAME['student-thinking']
+
+
+def timer_challenge() -> _Illustration:
+    """The ``timer-challenge`` illustration (Timer Challenge)."""
+    return _BY_NAME['timer-challenge']
 
 
 def ghost() -> _Illustration:

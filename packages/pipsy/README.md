@@ -42,22 +42,29 @@ const { get } = require('pipsy');
 
 - `dist/index.js` / `dist/index.cjs` / `dist/index.d.ts` — the full API
 - `dist/global.js` — browser global (`Pipsy`), also served by jsDelivr/unpkg
+- `react.js` / `react.cjs` / `react.d.ts` — the `pipsy/react` subpath
+  (`import { Pipsy } from 'pipsy/react'`; React is a peer dependency)
 - `illustrations/<name>.svg` — flat SVGs for `<img>`, CSS or direct fetch
 - `dist/illustrations/<name>.js` — per-illustration ES modules
   (`import rocket from 'pipsy/dist/illustrations/rocket.js'`)
 - `catalog.json` — names, titles, categories, tags, palette, aliases
 - `pipsy.css` — the palette as CSS custom properties (`--pipsy-primary`,
   `--pipsy-accent`, `--pipsy-secondary`, `--pipsy-mint`, `--pipsy-ink`,
-  `--pipsy-cream`, `--pipsy-white`)
+  `--pipsy-cream`, `--pipsy-white`, plus the math-pack `--pipsy-soft`,
+  `--pipsy-skin-1..5` and dark-mode variants)
 
 ## Accessibility
 
 Illustrations are decorative by default (`aria-hidden="true"`). When the art
 carries meaning, pass a label: `element('rocket', { label: 'Rocket' })` or
-keep the `aria-label` on your `<i data-pipsy>` placeholder.
+keep the `aria-label` on your `<i data-pipsy>` placeholder. Math-pack art
+carries its own `<title>` and `role="img"`, and inline CSS theming: inline the
+SVG (do not use `<img>`) when you need dark mode and theming to apply, and
+render with `animate={false}` (or honor `prefers-reduced-motion`) to freeze
+the animation on its static frame.
 
 ## The collection
 
-0.1.0 ships 12 illustrations: `cat-nap`, `cloud-rain`, `empty-inbox`, `love-letter`, `not-found`, `party-popper`, `pip`, `potted-plant`, `rocket`, `server-down`, `sunrise`, `trophy`.
+0.1.0 ships 42 illustrations: `cat-nap`, `cloud-rain`, `empty-inbox`, `love-letter`, `not-found`, `party-popper`, `pip`, `potted-plant`, `rocket`, `server-down`, `sunrise`, `trophy`, `correct-answer`, `exam-success`, `math-complex-plane`, `math-continuity-jump`, `math-derivative-tangent`, `math-equation-balance`, `math-function-graph`, `math-geometry-tools`, `math-infinity-loop`, `math-integral-area`, `math-limit-approach`, `math-limit-infinity`, `math-number-line`, `math-probability-dice`, `math-pythagoras`, `math-sequence-convergence`, `math-sets-venn`, `math-sigma-sum`, `math-sine-wave`, `math-statistics-chart`, `math-unit-circle`, `math-vectors`, `pipsy-calculating`, `pipsy-confused`, `pipsy-eureka`, `pipsy-teaching`, `pipsy-thinking`, `student-calculating`, `student-thinking`, `timer-challenge`.
 
 License: MIT or Apache-2.0, at your option.

@@ -10,7 +10,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'site', 'dist');
 const src = join(root, 'site', 'src');
 const catalogPath = join(root, 'packages', 'pipsy', 'catalog.json');
-const artDir = join(root, 'crates', 'pipsy', 'illustrations');
+// packages/pipsy/illustrations holds flat copies of every registered item
+// (crate-sourced SVGs and math-pack art extracted from its Rust sources).
+const artDir = join(root, 'packages', 'pipsy', 'illustrations');
 const actixIconsBundle = join(root, 'node_modules', 'actix-icons', 'dist', 'actix-icons.min.js');
 const actixIconsNotices = join(root, 'node_modules', 'actix-icons', 'THIRD_PARTY_NOTICES.md');
 

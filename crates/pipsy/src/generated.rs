@@ -26,6 +26,66 @@ pub const ALL: &[crate::Illustration] = &[
     crate::Illustration { name: "sunrise", title: "Sunrise", svg: include_str!("../illustrations/sunrise.svg"), categories: &["nature", "scenes"] },
     #[cfg(feature = "celebrations")]
     crate::Illustration { name: "trophy", title: "Trophy", svg: include_str!("../illustrations/trophy.svg"), categories: &["celebrations", "scenes"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "correct-answer", title: "Correct Answer", svg: crate::math::correct_answer::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "exam-success", title: "Exam Success", svg: crate::math::exam_success::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-complex-plane", title: "Complex Plane", svg: crate::math::complex_plane::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-continuity-jump", title: "Continuity and Jump", svg: crate::math::continuity_jump::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-derivative-tangent", title: "Derivative as Tangent", svg: crate::math::derivative_tangent::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-equation-balance", title: "Equation Balance", svg: crate::math::equation_balance::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-function-graph", title: "Function Graph", svg: crate::math::function_graph::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-geometry-tools", title: "Geometry Tools", svg: crate::math::geometry_tools::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-infinity-loop", title: "Infinity Loop", svg: crate::math::infinity_loop::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-integral-area", title: "Integral as Area", svg: crate::math::integral_area::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-limit-approach", title: "Limit Approach", svg: crate::math::limit_approach::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-limit-infinity", title: "Limit at Infinity", svg: crate::math::limit_infinity::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-number-line", title: "Number Line", svg: crate::math::number_line::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-probability-dice", title: "Probability Dice", svg: crate::math::probability_dice::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-pythagoras", title: "Pythagoras", svg: crate::math::pythagoras::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-sequence-convergence", title: "Sequence Convergence", svg: crate::math::sequence_convergence::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-sets-venn", title: "Sets Venn", svg: crate::math::sets_venn::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-sigma-sum", title: "Sigma Sum", svg: crate::math::sigma_sum::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-sine-wave", title: "Sine Wave", svg: crate::math::sine_wave::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-statistics-chart", title: "Statistics Chart", svg: crate::math::statistics_chart::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-unit-circle", title: "Unit Circle", svg: crate::math::unit_circle::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-vectors", title: "Vectors", svg: crate::math::vectors::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-calculating", title: "Pipsy Calculating", svg: crate::math::pipsy_calculating::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-confused", title: "Pipsy Confused", svg: crate::math::pipsy_confused::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-eureka", title: "Pipsy Eureka", svg: crate::math::pipsy_eureka::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-teaching", title: "Pipsy Teaching", svg: crate::math::pipsy_teaching::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-thinking", title: "Pipsy Thinking", svg: crate::math::pipsy_thinking::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "student-calculating", title: "Student Calculating", svg: crate::math::student_calculating::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "student-thinking", title: "Student Thinking", svg: crate::math::student_thinking::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "timer-challenge", title: "Timer Challenge", svg: crate::math::timer_challenge::SVG, categories: &["math"] },
 ];
 
 /// Sorted canonical illustration names, aligned with `ALL`.
@@ -54,6 +114,66 @@ pub const NAMES: &[&str] = &[
     "sunrise",
     #[cfg(feature = "celebrations")]
     "trophy",
+    #[cfg(feature = "math")]
+    "correct-answer",
+    #[cfg(feature = "math")]
+    "exam-success",
+    #[cfg(feature = "math")]
+    "math-complex-plane",
+    #[cfg(feature = "math")]
+    "math-continuity-jump",
+    #[cfg(feature = "math")]
+    "math-derivative-tangent",
+    #[cfg(feature = "math")]
+    "math-equation-balance",
+    #[cfg(feature = "math")]
+    "math-function-graph",
+    #[cfg(feature = "math")]
+    "math-geometry-tools",
+    #[cfg(feature = "math")]
+    "math-infinity-loop",
+    #[cfg(feature = "math")]
+    "math-integral-area",
+    #[cfg(feature = "math")]
+    "math-limit-approach",
+    #[cfg(feature = "math")]
+    "math-limit-infinity",
+    #[cfg(feature = "math")]
+    "math-number-line",
+    #[cfg(feature = "math")]
+    "math-probability-dice",
+    #[cfg(feature = "math")]
+    "math-pythagoras",
+    #[cfg(feature = "math")]
+    "math-sequence-convergence",
+    #[cfg(feature = "math")]
+    "math-sets-venn",
+    #[cfg(feature = "math")]
+    "math-sigma-sum",
+    #[cfg(feature = "math")]
+    "math-sine-wave",
+    #[cfg(feature = "math")]
+    "math-statistics-chart",
+    #[cfg(feature = "math")]
+    "math-unit-circle",
+    #[cfg(feature = "math")]
+    "math-vectors",
+    #[cfg(feature = "math")]
+    "pipsy-calculating",
+    #[cfg(feature = "math")]
+    "pipsy-confused",
+    #[cfg(feature = "math")]
+    "pipsy-eureka",
+    #[cfg(feature = "math")]
+    "pipsy-teaching",
+    #[cfg(feature = "math")]
+    "pipsy-thinking",
+    #[cfg(feature = "math")]
+    "student-calculating",
+    #[cfg(feature = "math")]
+    "student-thinking",
+    #[cfg(feature = "math")]
+    "timer-challenge",
 ];
 
 /// Typed accessors, one const function per illustration. Kebab-case becomes
@@ -108,6 +228,126 @@ pub mod art {
     #[inline]
     #[cfg(feature = "celebrations")]
     pub const fn trophy() -> crate::Illustration { super::ALL[super::slot("trophy")] }
+    /// The `correct-answer` illustration (Correct Answer).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn correct_answer() -> crate::Illustration { super::ALL[super::slot("correct-answer")] }
+    /// The `exam-success` illustration (Exam Success).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn exam_success() -> crate::Illustration { super::ALL[super::slot("exam-success")] }
+    /// The `math-complex-plane` illustration (Complex Plane).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_complex_plane() -> crate::Illustration { super::ALL[super::slot("math-complex-plane")] }
+    /// The `math-continuity-jump` illustration (Continuity and Jump).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_continuity_jump() -> crate::Illustration { super::ALL[super::slot("math-continuity-jump")] }
+    /// The `math-derivative-tangent` illustration (Derivative as Tangent).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_derivative_tangent() -> crate::Illustration { super::ALL[super::slot("math-derivative-tangent")] }
+    /// The `math-equation-balance` illustration (Equation Balance).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_equation_balance() -> crate::Illustration { super::ALL[super::slot("math-equation-balance")] }
+    /// The `math-function-graph` illustration (Function Graph).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_function_graph() -> crate::Illustration { super::ALL[super::slot("math-function-graph")] }
+    /// The `math-geometry-tools` illustration (Geometry Tools).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_geometry_tools() -> crate::Illustration { super::ALL[super::slot("math-geometry-tools")] }
+    /// The `math-infinity-loop` illustration (Infinity Loop).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_infinity_loop() -> crate::Illustration { super::ALL[super::slot("math-infinity-loop")] }
+    /// The `math-integral-area` illustration (Integral as Area).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_integral_area() -> crate::Illustration { super::ALL[super::slot("math-integral-area")] }
+    /// The `math-limit-approach` illustration (Limit Approach).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_limit_approach() -> crate::Illustration { super::ALL[super::slot("math-limit-approach")] }
+    /// The `math-limit-infinity` illustration (Limit at Infinity).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_limit_infinity() -> crate::Illustration { super::ALL[super::slot("math-limit-infinity")] }
+    /// The `math-number-line` illustration (Number Line).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_number_line() -> crate::Illustration { super::ALL[super::slot("math-number-line")] }
+    /// The `math-probability-dice` illustration (Probability Dice).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_probability_dice() -> crate::Illustration { super::ALL[super::slot("math-probability-dice")] }
+    /// The `math-pythagoras` illustration (Pythagoras).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_pythagoras() -> crate::Illustration { super::ALL[super::slot("math-pythagoras")] }
+    /// The `math-sequence-convergence` illustration (Sequence Convergence).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_sequence_convergence() -> crate::Illustration { super::ALL[super::slot("math-sequence-convergence")] }
+    /// The `math-sets-venn` illustration (Sets Venn).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_sets_venn() -> crate::Illustration { super::ALL[super::slot("math-sets-venn")] }
+    /// The `math-sigma-sum` illustration (Sigma Sum).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_sigma_sum() -> crate::Illustration { super::ALL[super::slot("math-sigma-sum")] }
+    /// The `math-sine-wave` illustration (Sine Wave).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_sine_wave() -> crate::Illustration { super::ALL[super::slot("math-sine-wave")] }
+    /// The `math-statistics-chart` illustration (Statistics Chart).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_statistics_chart() -> crate::Illustration { super::ALL[super::slot("math-statistics-chart")] }
+    /// The `math-unit-circle` illustration (Unit Circle).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_unit_circle() -> crate::Illustration { super::ALL[super::slot("math-unit-circle")] }
+    /// The `math-vectors` illustration (Vectors).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_vectors() -> crate::Illustration { super::ALL[super::slot("math-vectors")] }
+    /// The `pipsy-calculating` illustration (Pipsy Calculating).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_calculating() -> crate::Illustration { super::ALL[super::slot("pipsy-calculating")] }
+    /// The `pipsy-confused` illustration (Pipsy Confused).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_confused() -> crate::Illustration { super::ALL[super::slot("pipsy-confused")] }
+    /// The `pipsy-eureka` illustration (Pipsy Eureka).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_eureka() -> crate::Illustration { super::ALL[super::slot("pipsy-eureka")] }
+    /// The `pipsy-teaching` illustration (Pipsy Teaching).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_teaching() -> crate::Illustration { super::ALL[super::slot("pipsy-teaching")] }
+    /// The `pipsy-thinking` illustration (Pipsy Thinking).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_thinking() -> crate::Illustration { super::ALL[super::slot("pipsy-thinking")] }
+    /// The `student-calculating` illustration (Student Calculating).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn student_calculating() -> crate::Illustration { super::ALL[super::slot("student-calculating")] }
+    /// The `student-thinking` illustration (Student Thinking).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn student_thinking() -> crate::Illustration { super::ALL[super::slot("student-thinking")] }
+    /// The `timer-challenge` illustration (Timer Challenge).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn timer_challenge() -> crate::Illustration { super::ALL[super::slot("timer-challenge")] }
     /// The `ghost` illustration (Not Found Ghost); alias of `not-found`.
     #[inline]
     #[cfg(feature = "scenes")]

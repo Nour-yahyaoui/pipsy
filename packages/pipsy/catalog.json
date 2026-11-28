@@ -14,19 +14,24 @@
   },
   "categories": [
     {
+      "id": "celebrations",
+      "label": "Celebrations",
+      "description": "Parties, achievements, confetti and small moments of joy."
+    },
+    {
       "id": "characters",
       "label": "Characters",
       "description": "Mascots, people and friendly creatures with big heads and big eyes."
     },
     {
-      "id": "scenes",
-      "label": "Scenes",
-      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
+      "id": "communication",
+      "label": "Communication",
+      "description": "Mail, chat bubbles, notifications and messages."
     },
     {
-      "id": "objects",
-      "label": "Objects",
-      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
+      "id": "math",
+      "label": "Math",
+      "description": "The math pack: lesson illustrations with computed curves, monoline glyph symbols and CSS-variable theming (see MATH-PACK.md)."
     },
     {
       "id": "nature",
@@ -34,14 +39,14 @@
       "description": "Weather, plants, landscapes and little bits of the outdoors."
     },
     {
-      "id": "celebrations",
-      "label": "Celebrations",
-      "description": "Parties, achievements, confetti and small moments of joy."
+      "id": "objects",
+      "label": "Objects",
+      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
     },
     {
-      "id": "communication",
-      "label": "Communication",
-      "description": "Mail, chat bubbles, notifications and messages."
+      "id": "scenes",
+      "label": "Scenes",
+      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
     }
   ],
   "illustrations": [
@@ -79,6 +84,22 @@
       ]
     },
     {
+      "name": "correct-answer",
+      "title": "Correct Answer",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "correct",
+        "check",
+        "answer",
+        "feedback"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/correct_answer.rs"
+    },
+    {
       "name": "empty-inbox",
       "title": "Empty Inbox",
       "categories": [
@@ -92,6 +113,22 @@
         "messages",
         "zero"
       ]
+    },
+    {
+      "name": "exam-success",
+      "title": "Exam Success",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "exam",
+        "success",
+        "celebration",
+        "confetti"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/exam_success.rs"
     },
     {
       "name": "love-letter",
@@ -108,6 +145,335 @@
         "message",
         "thanks"
       ]
+    },
+    {
+      "name": "math-complex-plane",
+      "title": "Complex Plane",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "complex",
+        "argand",
+        "plane",
+        "modulus",
+        "argument"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/complex_plane.rs"
+    },
+    {
+      "name": "math-continuity-jump",
+      "title": "Continuity and Jump",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "continuity",
+        "jump",
+        "discontinuity",
+        "pencil"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/continuity_jump.rs"
+    },
+    {
+      "name": "math-derivative-tangent",
+      "title": "Derivative as Tangent",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "derivative",
+        "tangent",
+        "slope",
+        "curve"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/derivative_tangent.rs"
+    },
+    {
+      "name": "math-equation-balance",
+      "title": "Equation Balance",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "equation",
+        "balance",
+        "scale",
+        "algebra",
+        "solve"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/equation_balance.rs"
+    },
+    {
+      "name": "math-function-graph",
+      "title": "Function Graph",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "function",
+        "graph",
+        "parabola",
+        "roots",
+        "vertex"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/function_graph.rs"
+    },
+    {
+      "name": "math-geometry-tools",
+      "title": "Geometry Tools",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "compass",
+        "ruler",
+        "protractor",
+        "set-square",
+        "geometry"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/geometry_tools.rs"
+    },
+    {
+      "name": "math-infinity-loop",
+      "title": "Infinity Loop",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "infinity",
+        "loop",
+        "endless",
+        "lemniscate"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/infinity_loop.rs"
+    },
+    {
+      "name": "math-integral-area",
+      "title": "Integral as Area",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "integral",
+        "area",
+        "riemann",
+        "sum",
+        "calculus"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/integral_area.rs"
+    },
+    {
+      "name": "math-limit-approach",
+      "title": "Limit Approach",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "limit",
+        "curve",
+        "approach",
+        "hole",
+        "calculus"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/limit_approach.rs"
+    },
+    {
+      "name": "math-limit-infinity",
+      "title": "Limit at Infinity",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "limit",
+        "infinity",
+        "asymptote",
+        "horizontal"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/limit_infinity.rs"
+    },
+    {
+      "name": "math-number-line",
+      "title": "Number Line",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "number-line",
+        "interval",
+        "inequality",
+        "real-numbers"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/number_line.rs"
+    },
+    {
+      "name": "math-probability-dice",
+      "title": "Probability Dice",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "dice",
+        "probability",
+        "random",
+        "chance"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/probability_dice.rs"
+    },
+    {
+      "name": "math-pythagoras",
+      "title": "Pythagoras",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "pythagoras",
+        "right-triangle",
+        "squares",
+        "theorem"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/pythagoras.rs"
+    },
+    {
+      "name": "math-sequence-convergence",
+      "title": "Sequence Convergence",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sequence",
+        "convergence",
+        "epsilon",
+        "limit"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/sequence_convergence.rs"
+    },
+    {
+      "name": "math-sets-venn",
+      "title": "Sets Venn",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sets",
+        "venn",
+        "intersection",
+        "union"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/sets_venn.rs"
+    },
+    {
+      "name": "math-sigma-sum",
+      "title": "Sigma Sum",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sigma",
+        "sum",
+        "series",
+        "staircase",
+        "gauss"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/sigma_sum.rs"
+    },
+    {
+      "name": "math-sine-wave",
+      "title": "Sine Wave",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sine",
+        "wave",
+        "periodic",
+        "trigonometry"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/sine_wave.rs"
+    },
+    {
+      "name": "math-statistics-chart",
+      "title": "Statistics Chart",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "statistics",
+        "histogram",
+        "gaussian",
+        "mean",
+        "chart"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/statistics_chart.rs"
+    },
+    {
+      "name": "math-unit-circle",
+      "title": "Unit Circle",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "unit-circle",
+        "trigonometry",
+        "sine",
+        "cosine",
+        "angle"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/unit_circle.rs"
+    },
+    {
+      "name": "math-vectors",
+      "title": "Vectors",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "vectors",
+        "addition",
+        "parallelogram",
+        "arrows"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/vectors.rs"
     },
     {
       "name": "not-found",
@@ -156,6 +522,86 @@
       ]
     },
     {
+      "name": "pipsy-calculating",
+      "title": "Pipsy Calculating",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "calculating",
+        "arithmetic",
+        "scratchpad"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/pipsy_calculating.rs"
+    },
+    {
+      "name": "pipsy-confused",
+      "title": "Pipsy Confused",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "confused",
+        "puzzled",
+        "question"
+      ],
+      "animated": false,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/pipsy_confused.rs"
+    },
+    {
+      "name": "pipsy-eureka",
+      "title": "Pipsy Eureka",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "eureka",
+        "idea",
+        "discovery"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/pipsy_eureka.rs"
+    },
+    {
+      "name": "pipsy-teaching",
+      "title": "Pipsy Teaching",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "teaching",
+        "whiteboard",
+        "parabola"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/pipsy_teaching.rs"
+    },
+    {
+      "name": "pipsy-thinking",
+      "title": "Pipsy Thinking",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "thinking",
+        "question",
+        "idea"
+      ],
+      "animated": false,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/pipsy_thinking.rs"
+    },
+    {
       "name": "potted-plant",
       "title": "Potted Plant",
       "categories": [
@@ -202,6 +648,38 @@
       ]
     },
     {
+      "name": "student-calculating",
+      "title": "Student Calculating",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "student",
+        "calculating",
+        "writing",
+        "arithmetic"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/student_calculating.rs"
+    },
+    {
+      "name": "student-thinking",
+      "title": "Student Thinking",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "student",
+        "thinking",
+        "desk",
+        "lightbulb"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/student_thinking.rs"
+    },
+    {
       "name": "sunrise",
       "title": "Sunrise",
       "categories": [
@@ -216,6 +694,22 @@
         "good-morning",
         "fresh-start"
       ]
+    },
+    {
+      "name": "timer-challenge",
+      "title": "Timer Challenge",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "timer",
+        "stopwatch",
+        "countdown",
+        "challenge"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/timer_challenge.rs"
     },
     {
       "name": "trophy",

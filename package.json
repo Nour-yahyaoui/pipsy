@@ -18,6 +18,7 @@
   },
   "devDependencies": {
     "actix-icons": "^1.0.0",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.0.1",
+    "react": "^18.3.1"
   }
 }

@@ -27,13 +27,16 @@ include = [
 default = ["full"]
 # `full` enables every category. Each category feature compiles in only the
 # illustrations whose primary category matches, trimming embedded SVG bytes.
-full = ["characters", "scenes", "objects", "nature", "celebrations", "communication"]
+# The math pack additionally compiles in the glyph/graph helpers and needs
+# string building, so the crate is no_std only when `math` is disabled.
+full = ["characters", "scenes", "objects", "nature", "celebrations", "communication", "math"]
 characters = []
 scenes = []
 objects = []
 nature = []
 celebrations = []
 communication = []
+math = []
 
 [package.metadata.docs.rs]
 all-features = true

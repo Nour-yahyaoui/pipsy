@@ -77,6 +77,6 @@ before returning `SafeSvg` / `Markup` / `SafeString`.
 
 ## The collection
 
-0.1.0 ships 12 illustrations: `cat-nap`, `cloud-rain`, `empty-inbox`, `love-letter`, `not-found`, `party-popper`, `pip`, `potted-plant`, `rocket`, `server-down`, `sunrise`, `trophy`.
+0.1.0 ships 42 illustrations: `cat-nap`, `cloud-rain`, `empty-inbox`, `love-letter`, `not-found`, `party-popper`, `pip`, `potted-plant`, `rocket`, `server-down`, `sunrise`, `trophy`, `correct-answer`, `exam-success`, `math-complex-plane`, `math-continuity-jump`, `math-derivative-tangent`, `math-equation-balance`, `math-function-graph`, `math-geometry-tools`, `math-infinity-loop`, `math-integral-area`, `math-limit-approach`, `math-limit-infinity`, `math-number-line`, `math-probability-dice`, `math-pythagoras`, `math-sequence-convergence`, `math-sets-venn`, `math-sigma-sum`, `math-sine-wave`, `math-statistics-chart`, `math-unit-circle`, `math-vectors`, `pipsy-calculating`, `pipsy-confused`, `pipsy-eureka`, `pipsy-teaching`, `pipsy-thinking`, `student-calculating`, `student-thinking`, `timer-challenge`.
 
 License: MIT or Apache-2.0, at your option.
