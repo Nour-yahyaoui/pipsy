@@ -9,7 +9,7 @@
 //! these constants; the test below pins the two together.
 //!
 //! ```
-//! let pip = pipsy::math::mascot::Mascot::new(256.0, 296.0, 1.0, 5.0);
+//! let pip = pipsy::mascot::Mascot::new(256.0, 296.0, 1.0, 5.0);
 //! assert!(pip.body().contains("cx=\"256\" cy=\"296\" rx=\"148\" ry=\"158\""));
 //! ```
 
