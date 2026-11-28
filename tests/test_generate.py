@@ -26,6 +26,20 @@ class NamingTests(unittest.TestCase):
         self.assertEqual(generate.rust_name("box"), "box_art")
         self.assertEqual(generate.rust_name("type"), "type_art")
 
+    def test_python_names(self):
+        self.assertEqual(generate.python_name("rocket"), "rocket")
+        self.assertEqual(generate.python_name("empty-inbox"), "empty_inbox")
+        self.assertEqual(generate.python_name("class"), "class_art")
+        self.assertEqual(generate.python_name("from"), "from_art")
+        self.assertEqual(generate.python_name("match"), "match_art")
+        self.assertEqual(generate.python_name("type"), "type_art")
+
+    def test_empty_python_modules_compile(self):
+        gen_src = generate.python_generated_module([], [], "0.1.0")
+        art_src = generate.python_art_module([], [])
+        compile(gen_src, "<_generated.py>", "exec")
+        compile(art_src, "<art.py>", "exec")
+
     def test_kebab_pattern(self):
         for good in ("rocket", "empty-inbox", "sunrise-cat", "a1-b2"):
             self.assertIsNotNone(generate.NAME.match(good))
