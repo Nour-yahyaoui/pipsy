@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 19,
+  "count": 29,
   "categories": {
     "celebrations": {
       "label": "Celebrations",
@@ -210,6 +210,19 @@
         "star"
       ]
     },
+    "math-complex-plane": {
+      "title": "Complex Plane",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "complex",
+        "argand",
+        "plane",
+        "modulus",
+        "argument"
+      ]
+    },
     "math-continuity-jump": {
       "title": "Continuity and Jump",
       "categories": [
@@ -232,6 +245,45 @@
         "tangent",
         "slope",
         "curve"
+      ]
+    },
+    "math-equation-balance": {
+      "title": "Equation Balance",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "equation",
+        "balance",
+        "scale",
+        "algebra",
+        "solve"
+      ]
+    },
+    "math-function-graph": {
+      "title": "Function Graph",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "function",
+        "graph",
+        "parabola",
+        "roots",
+        "vertex"
+      ]
+    },
+    "math-geometry-tools": {
+      "title": "Geometry Tools",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "compass",
+        "ruler",
+        "protractor",
+        "set-square",
+        "geometry"
       ]
     },
     "math-infinity-loop": {
@@ -284,6 +336,30 @@
         "horizontal"
       ]
     },
+    "math-number-line": {
+      "title": "Number Line",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "number-line",
+        "interval",
+        "inequality",
+        "real-numbers"
+      ]
+    },
+    "math-pythagoras": {
+      "title": "Pythagoras",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "pythagoras",
+        "right-triangle",
+        "squares",
+        "theorem"
+      ]
+    },
     "math-sequence-convergence": {
       "title": "Sequence Convergence",
       "categories": [
@@ -294,6 +370,56 @@
         "convergence",
         "epsilon",
         "limit"
+      ]
+    },
+    "math-sigma-sum": {
+      "title": "Sigma Sum",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sigma",
+        "sum",
+        "series",
+        "staircase",
+        "gauss"
+      ]
+    },
+    "math-sine-wave": {
+      "title": "Sine Wave",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sine",
+        "wave",
+        "periodic",
+        "trigonometry"
+      ]
+    },
+    "math-unit-circle": {
+      "title": "Unit Circle",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "unit-circle",
+        "trigonometry",
+        "sine",
+        "cosine",
+        "angle"
+      ]
+    },
+    "math-vectors": {
+      "title": "Vectors",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "vectors",
+        "addition",
+        "parallelogram",
+        "arrows"
       ]
     }
   },
