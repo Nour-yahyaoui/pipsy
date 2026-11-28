@@ -35,5 +35,11 @@ semantic versioning.
   `vercel.json`, and covered by build/smoke tests.
 - DOM test suite (jsdom) covering `create()`, `element()`, the browser global
   and per-illustration modules; drift-detection tests for the npm SVG copies.
+- `packages/pipsy-py` PyPI package (`pipsy-py` -> `import pipsy`): zero runtime
+  dependencies, PEP 561 `py.typed` annotations, generated `pipsy.art` typed
+  accessors (with `_art` Python keyword suffix), `SafeSvg` HTML-safe rendering
+  (`__html__` + strict attribute escaping), `pipsy.flask.Pipsy` Flask/Jinja2
+  extension (template globals + static Blueprint), and `pipsy.django` Django
+  app (`{% load pipsy %}` template tags + `staticfiles` discovery).
 - Dual MIT / Apache-2.0 licensing (`LICENSE-MIT`, `LICENSE-APACHE`), release
   process documentation and empty-registry test suites (Python + JS).

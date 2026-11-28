@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pipsy — big, friendly illustrations for web apps</title>
-  <meta name="description" content="Pipsy is a library of large, cute, colorful SVG illustrations — scenes, characters and objects for empty states, onboarding, auth pages and celebrations. Rust crate + npm package.">
+  <meta name="description" content="Pipsy is a library of large, cute, colorful SVG illustrations — scenes, characters and objects for empty states, onboarding, auth pages and celebrations. Rust crate, npm package and Python package for Flask &amp; Django.">
   <link rel="icon" type="image/svg+xml" href="assets/illustrations/pip.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -31,8 +31,8 @@
         <p class="lede">
           Cute 2D SVG scenes and characters with soft flat colors and rounded ink
           strokes — for empty states, onboarding, 404s and celebrations.
-          A dependency-free Rust crate, an npm package and a palette that plays
-          nice with your UI.
+          A dependency-free Rust crate, an npm package, a Python package for
+          Flask &amp; Django, and a palette that plays nice with your UI.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#gallery">Browse the collection</a>
@@ -90,9 +90,18 @@ let rocket = art::rocket();        // typed accessor
 let scene = get("empty-inbox");    // kebab-case lookup
 print!("{rocket}");                // raw SVG markup</code></pre>
         </article>
+        <article class="code-card">
+          <header><span>Python · Flask &amp; Django</span><button class="copy-btn" data-copy-target="code-python" type="button">Copy</button></header>
+          <pre id="code-python"><code>from pipsy import art, render
+
+svg = art.rocket()                             # typed accessor
+tag = render("empty-inbox", size=320)          # SafeSvg (__html__)
+# Flask:  {{ pipsy("rocket", size=320) }}
+# Django: {% load pipsy %}{% pipsy "rocket" size=320 %}</code></pre>
+        </article>
       </div>
       <p class="usage-note">
-        Install once: <code>npm install pipsy</code> or <code>cargo add pipsy</code> (once published).
+        Install once: <code>npm install pipsy</code>, <code>pip install pipsy-py</code> or <code>cargo add pipsy</code> (once published).
         Every illustration is also a plain file: <code>pipsy/illustrations/rocket.svg</code>.
       </p>
     </section>

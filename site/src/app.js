@@ -6,9 +6,18 @@ const RUST_KEYWORDS = new Set(
   'as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while abstract become box do final macro override priv typeof unsized virtual yield try gen'.split(' ')
 );
 
+const PYTHON_KEYWORDS = new Set(
+  'False None True and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return try type while with yield _'.split(' ')
+);
+
 function rustName(name) {
   const snake = name.replaceAll('-', '_');
   return RUST_KEYWORDS.has(snake) ? `${snake}_art` : snake;
+}
+
+function pythonName(name) {
+  const snake = name.replaceAll('-', '_');
+  return PYTHON_KEYWORDS.has(snake) ? `${snake}_art` : snake;
 }
 
 function toast(message) {
@@ -35,8 +44,6 @@ async function copySvg(name) {
 
 function cardHtml(item) {
   const name = item.name;
-  const rust = `pipsy::art::${rustName(name)}()`;
-  const jsImport = `import rocket from 'pipsy/dist/illustrations/${name}.js';`.replace('rocket', rustName(name));
   const chips = item.categories.map((c) => `<span>${c}</span>`).join('');
   return `
     <article class="card" data-name="${name}">
@@ -48,6 +55,7 @@ function cardHtml(item) {
           <button class="icon-btn" data-action="copy-svg" type="button">Copy SVG</button>
           <button class="icon-btn" data-action="copy-html" type="button">HTML</button>
           <button class="icon-btn" data-action="copy-rust" type="button">Rust</button>
+          <button class="icon-btn" data-action="copy-py" type="button">Python</button>
           <button class="icon-btn" data-action="copy-js" type="button">JS</button>
           <a class="icon-btn" href="assets/illustrations/${name}.svg" download="${name}.svg">↓ SVG</a>
         </div>
@@ -133,9 +141,16 @@ document.addEventListener('click', async (event) => {
       await copyText(html, `Copied <img> snippet for ${name}`);
       break;
     }
-    case 'copy-rust':
+    case 'copy-rust': {
+      const rust = `pipsy::art::${rustName(name)}()`;
       await copyText(rust, `Copied Rust snippet for ${name}`);
       break;
+    }
+    case 'copy-py': {
+      const py = `pipsy.art.${pythonName(name)}()`;
+      await copyText(py, `Copied Python snippet for ${name}`);
+      break;
+    }
     case 'copy-js': {
       const js = `import ${rustName(name)} from 'pipsy/dist/illustrations/${name}.js';`;
       await copyText(js, `Copied JS import for ${name}`);

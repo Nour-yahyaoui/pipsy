@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipsy-py"
+version = "0.1.0"
+description = "Big, friendly SVG illustrations for Python, Flask and Django — zero runtime dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [
+    { name = "alphaa-pixel", email = "309249434+alphaa-pixel@users.noreply.github.com" },
+]
+keywords = [
+    "illustrations",
+    "svg",
+    "ui",
+    "web",
+    "flask",
+    "django",
+    "jinja2",
+    "empty-states",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+    "Framework :: Flask",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+    "Topic :: Multimedia :: Graphics",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+flask = ["flask>=2.2"]
+django = ["django>=4.2"]
+
+[project.urls]
+Homepage = "https://github.com/Nour-yahyaoui/pipsy"
+Repository = "https://github.com/Nour-yahyaoui/pipsy"
+Issues = "https://github.com/Nour-yahyaoui/pipsy/issues"
+Changelog = "https://github.com/Nour-yahyaoui/pipsy/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pipsy = ["py.typed"]
+"pipsy.django" = ["static/pipsy/*.css", "static/pipsy/illustrations/*.svg"]

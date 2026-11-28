@@ -1,0 +1,4 @@
+include LICENSE-MIT
+include LICENSE-APACHE
+include README.md
+recursive-include src/pipsy *.py py.typed *.css *.svg
