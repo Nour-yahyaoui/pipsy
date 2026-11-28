@@ -39,6 +39,7 @@ export function registerData(item) {
           `.${name}__die{fill:var(--pipsy-white,#FFFFFF);stroke:var(--_ink);stroke-width:4;stroke-linejoin:round}` +
           `.${name}__side{fill:var(--pipsy-ink,#3B2F4A);opacity:0.14;stroke:none;animation:${name}__tumbleL 4s ease-in-out infinite}` +
           `.${name}__pip{fill:var(--_ink);stroke:none}` +
+          `.${name}__shadow{fill:var(--_ink);opacity:0.10;stroke:none}` +
           `.${name}__groupA{animation:${name}__flipA 4s steps(1,end) infinite}` +
           `.${name}__groupB{opacity:0;animation:${name}__flipB 4s steps(1,end) infinite}` +
           `.${name}__throw{animation:${name}__hop 4s ease-in-out infinite}` +
@@ -49,7 +50,7 @@ export function registerData(item) {
           `@media (prefers-reduced-motion:reduce){.${name}__side,.${name}__throw{animation:none;opacity:1;transform:none}.${name}__groupA{animation:none;opacity:1}.${name}__groupB{animation:none;opacity:0}}`,
       });
       const body = `<rect class="${name}__bg" x="8" y="8" width="184" height="184" rx="24"/>
-<ellipse cx="100" cy="170" rx="80" ry="10" fill="var(--pipsy-ink,#3B2F4A)" opacity="0.10" stroke="none"/>
+<ellipse class="${name}__shadow" cx="100" cy="170" rx="80" ry="10"/>
 <g class="${name}__throw">
 ${die(14, 48)}
 <g class="${name}__groupA">${pips3(14, 48)}</g>

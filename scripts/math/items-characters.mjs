@@ -307,10 +307,11 @@ mod tests {
           pipsyCss(name) +
           `.${name}__board{fill:var(--pipsy-white,#FFFFFF);stroke:var(--_ink);stroke-width:4.5;stroke-linejoin:round}` +
           `.${name}__leg{fill:none;stroke:var(--_ink);stroke-width:5;stroke-linecap:round}` +
-          `.${name}__stick{fill:none;stroke:var(--pipsy-secondary,#6C8CFF);stroke-width:5;stroke-linecap:round}`,
+          `.${name}__stick{fill:none;stroke:var(--pipsy-secondary,#6C8CFF);stroke-width:5;stroke-linecap:round}` +
+          `.${name}__shadow{fill:var(--_ink);opacity:0.10;stroke:none}`,
       }) + `.${name}__glyph{fill:none;stroke:var(--_ink);stroke-linecap:round;stroke-linejoin:round}`;
       const body = `<rect class="${name}__bg" x="8" y="8" width="384" height="284" rx="28"/>
-<ellipse cx="150" cy="266" rx="130" ry="12" fill="var(--pipsy-ink,#3B2F4A)" opacity="0.10" stroke="none"/>
+<ellipse class="${name}__shadow" cx="150" cy="266" rx="130" ry="12"/>
 <rect class="${name}__board" x="36" y="52" width="228" height="152" rx="16"/>
 <path class="${name}__leg" d="M60 204L60 262M240 204L240 262"/>
 <path class="${name}__curve" d="${curvePath}"/>
@@ -380,9 +381,9 @@ ${RUST_FMT}
 <circle class="${name}__hair" cx="150" cy="106" r="47"/>
 <circle class="${name}__skin" cx="150" cy="116" r="42"/>
 <circle class="${name}__eye" cx="134" cy="118" r="5.5"/>
-<circle cx="132" cy="115" r="2" fill="var(--pipsy-white,#FFFFFF)" stroke="none"/>
+<circle class="${name}__eyeHL" cx="132" cy="115" r="2"/>
 <circle class="${name}__eye" cx="166" cy="118" r="5.5"/>
-<circle cx="164" cy="115" r="2" fill="var(--pipsy-white,#FFFFFF)" stroke="none"/>
+<circle class="${name}__eyeHL" cx="164" cy="115" r="2"/>
 <circle class="${name}__blush" cx="120" cy="130" r="8"/>
 <circle class="${name}__blush" cx="180" cy="130" r="8"/>
 <path class="${name}__ink" d="M144 140Q150 145 156 140" stroke-width="3"/>
@@ -458,6 +459,7 @@ mod tests {
           `.${name}__desk{fill:var(--pipsy-primary,#FF8A5B);stroke:var(--_ink);stroke-width:4;stroke-linejoin:round}` +
           `.${name}__leg{fill:none;stroke:var(--_ink);stroke-width:5;stroke-linecap:round}` +
           `.${name}__pencil{fill:var(--pipsy-accent,#FFC857);stroke:var(--_ink);stroke-width:3;stroke-linejoin:round}` +
+          `.${name}__penciltip{fill:var(--_ink);stroke:none}` +
           `.${name}__hand{animation:${name}__write 4s ease-in-out infinite;transform-origin:216px 250px;transform-box:view-box}` +
           `.${name}__d1{animation:${name}__show1 4s linear infinite}.${name}__d2{animation:${name}__show2 4s linear infinite}.${name}__d3{animation:${name}__show3 4s linear infinite}.${name}__d4{animation:${name}__show4 4s linear infinite}` +
           `@keyframes ${name}__write{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-7deg)}75%{transform:rotate(6deg)}}` +
@@ -472,9 +474,9 @@ mod tests {
 <circle class="${name}__hair" cx="128" cy="104" r="45"/>
 <circle class="${name}__skin" cx="128" cy="114" r="40"/>
 <circle class="${name}__eye" cx="114" cy="116" r="5"/>
-<circle cx="112" cy="113" r="1.8" fill="var(--pipsy-white,#FFFFFF)" stroke="none"/>
+<circle class="${name}__eyeHL" cx="112" cy="113" r="1.8"/>
 <circle class="${name}__eye" cx="142" cy="116" r="5"/>
-<circle cx="140" cy="113" r="1.8" fill="var(--pipsy-white,#FFFFFF)" stroke="none"/>
+<circle class="${name}__eyeHL" cx="140" cy="113" r="1.8"/>
 <circle class="${name}__blush" cx="100" cy="128" r="7.5"/>
 <circle class="${name}__blush" cx="156" cy="128" r="7.5"/>
 <path class="${name}__ink" d="M122 136Q128 141 134 136" stroke-width="3"/>
@@ -490,7 +492,7 @@ mod tests {
 <g class="${name}__hand">
 <ellipse class="${name}__skin" cx="240" cy="252" rx="20" ry="14"/>
 <path class="${name}__pencil" d="M246 246L296 218L302 226L254 256Z"/>
-<path d="M296 218L302 226L306 216Z" fill="var(--pipsy-ink,#3B2F4A)" stroke="none"/>
+<path class="${name}__penciltip" d="M296 218L302 226L306 216Z"/>
 </g>
 </svg>
 `;

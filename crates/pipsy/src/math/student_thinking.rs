@@ -12,9 +12,9 @@ pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40
 <circle class="student-thinking__hair" cx="150" cy="106" r="47"/>
 <circle class="student-thinking__skin" cx="150" cy="116" r="42"/>
 <circle class="student-thinking__eye" cx="134" cy="118" r="5.5"/>
-<circle cx="132" cy="115" r="2" fill="var(--pipsy-white,#FFFFFF)" stroke="none"/>
+<circle class="student-thinking__eyeHL" cx="132" cy="115" r="2"/>
 <circle class="student-thinking__eye" cx="166" cy="118" r="5.5"/>
-<circle cx="164" cy="115" r="2" fill="var(--pipsy-white,#FFFFFF)" stroke="none"/>
+<circle class="student-thinking__eyeHL" cx="164" cy="115" r="2"/>
 <circle class="student-thinking__blush" cx="120" cy="130" r="8"/>
 <circle class="student-thinking__blush" cx="180" cy="130" r="8"/>
 <path class="student-thinking__ink" d="M144 140Q150 145 156 140" stroke-width="3"/>

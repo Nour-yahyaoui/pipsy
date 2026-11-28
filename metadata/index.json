@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 39,
+  "count": 42,
   "categories": {
     "celebrations": {
       "label": "Celebrations",
@@ -208,6 +208,30 @@
         "success",
         "congrats",
         "star"
+      ]
+    },
+    "correct-answer": {
+      "title": "Correct Answer",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "correct",
+        "check",
+        "answer",
+        "feedback"
+      ]
+    },
+    "exam-success": {
+      "title": "Exam Success",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "exam",
+        "success",
+        "celebration",
+        "confetti"
       ]
     },
     "math-complex-plane": {
@@ -541,6 +565,18 @@
         "thinking",
         "desk",
         "lightbulb"
+      ]
+    },
+    "timer-challenge": {
+      "title": "Timer Challenge",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "timer",
+        "stopwatch",
+        "countdown",
+        "challenge"
       ]
     }
   },

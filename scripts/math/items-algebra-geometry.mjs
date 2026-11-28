@@ -95,6 +95,7 @@ ${RUST_FMT}
         baseCss(name, {
           extra:
             `.${name}__beam{animation:${name}__settle 6s ease-in-out infinite;transform-origin:200px 92px;transform-box:view-box}` +
+            `.${name}__shadow{fill:var(--_ink);opacity:0.10;stroke:none}` +
             `@keyframes ${name}__settle{0%{transform:rotate(-8deg)}18%{transform:rotate(6deg)}36%{transform:rotate(-3deg)}54%{transform:rotate(1deg)}72%,100%{transform:rotate(0deg)}}` +
             `@media (prefers-reduced-motion:reduce){.${name}__beam{animation:none;transform:rotate(0deg)}}`,
         }) +
@@ -119,7 +120,7 @@ ${cube(328, 104, 'shape')}
 <circle class="${name}__closed" cx="200" cy="92" r="6"/>
 <g class="${name}__glyph">${glyph('=', 182, 196, 36)}</g>
 <path class="${name}__ink" d="M132 196L268 196"/>
-<ellipse cx="200" cy="238" rx="96" ry="11" fill="var(--pipsy-ink,#3B2F4A)" opacity="0.10" stroke="none"/>
+<ellipse class="${name}__shadow" cx="200" cy="238" rx="96" ry="11"/>
 </svg>
 `;
       return mathSvg({ name, viewbox: '0 0 400 300', title: 'A balance scale settling level with x plus 2 on one side', css, body });
