@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 13,
+  "count": 19,
   "categories": {
     "celebrations": {
       "label": "Celebrations",
@@ -210,6 +210,55 @@
         "star"
       ]
     },
+    "math-continuity-jump": {
+      "title": "Continuity and Jump",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "continuity",
+        "jump",
+        "discontinuity",
+        "pencil"
+      ]
+    },
+    "math-derivative-tangent": {
+      "title": "Derivative as Tangent",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "derivative",
+        "tangent",
+        "slope",
+        "curve"
+      ]
+    },
+    "math-infinity-loop": {
+      "title": "Infinity Loop",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "infinity",
+        "loop",
+        "endless",
+        "lemniscate"
+      ]
+    },
+    "math-integral-area": {
+      "title": "Integral as Area",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "integral",
+        "area",
+        "riemann",
+        "sum",
+        "calculus"
+      ]
+    },
     "math-limit-approach": {
       "title": "Limit Approach",
       "categories": [
@@ -221,6 +270,30 @@
         "approach",
         "hole",
         "calculus"
+      ]
+    },
+    "math-limit-infinity": {
+      "title": "Limit at Infinity",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "limit",
+        "infinity",
+        "asymptote",
+        "horizontal"
+      ]
+    },
+    "math-sequence-convergence": {
+      "title": "Sequence Convergence",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sequence",
+        "convergence",
+        "epsilon",
+        "limit"
       ]
     }
   },
