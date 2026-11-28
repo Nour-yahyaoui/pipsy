@@ -22,10 +22,13 @@ test('ESM registry exposes a consistent API', async () => {
   assert.equal(typeof mod.element, 'function');
   assert.equal(typeof mod.create, 'function');
 
-  // Every registry entry must be a complete, self-contained canvas.
+  // Every registry entry must be a complete, self-contained canvas matching
+  // its catalog declaration (512 for the classic pack, 400×300/200×200 for math).
+  const catalog = JSON.parse(readFileSync(path.join(pkg, 'catalog.json'), 'utf8'));
+  const viewboxes = new Map(catalog.illustrations.map((entry) => [entry.name, entry.viewbox || '0 0 512 512']));
   for (const name of mod.names) {
     const svg = mod.get(name);
-    assert.ok(svg.includes('viewBox="0 0 512 512"'), `${name} misses its canvas`);
+    assert.ok(svg.includes(`viewBox="${viewboxes.get(name)}"`), `${name} misses its canvas`);
     assert.ok(svg.trim().endsWith('</svg>'), `${name} is truncated`);
   }
 

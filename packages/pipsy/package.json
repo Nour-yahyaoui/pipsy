@@ -15,6 +15,11 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./react.js",
+      "require": "./react.cjs"
+    },
     "./illustrations/*.svg": "./illustrations/*.svg",
     "./catalog.json": "./catalog.json",
     "./pipsy.css": "./pipsy.css",
@@ -24,12 +29,23 @@
   "files": [
     "dist",
     "illustrations",
+    "react.js",
+    "react.cjs",
+    "react.d.ts",
     "catalog.json",
     "pipsy.css",
     "README.md",
     "LICENSE-MIT",
     "LICENSE-APACHE"
   ],
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
   "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",

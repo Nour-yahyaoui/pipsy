@@ -9,6 +9,13 @@ Status: **v1**, written before the first illustration exists. Expect additive
 revisions (new categories, themable classes); breaking changes require a
 CHANGELOG entry under **Changed**.
 
+**Extension — the Math Pack.** The `math` category follows this style guide
+*plus* its own addendum, [MATH-PACK.md](MATH-PACK.md): CSS-variable theming and
+dark mode live inside the SVG (`<style>`), math symbols are monoline glyph
+paths (no fonts, no `<text>`), canvases are 400×300 or 200×200, and animation
+is transform/opacity only with a reduced-motion frame. `scripts/generate.py`
+runs a math-specific validation mode for that category.
+
 ---
 
 ## 1. Purpose and audience

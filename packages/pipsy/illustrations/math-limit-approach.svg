@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-limit-approach" role="img" aria-labelledby="math-limit-approach__t">
+<title id="math-limit-approach__t">A curve getting closer and closer to a limit point</title>
+<style>
+.math-limit-approach{--_ink:var(--pipsy-ink,#3B2F4A);--_soft:var(--pipsy-soft,#FFF4E6)}
+@media (prefers-color-scheme:dark){.math-limit-approach{--_ink:var(--pipsy-ink-dark,#F3E9FF);--_soft:var(--pipsy-soft-dark,#2A2238)}}
+.math-limit-approach__bg{fill:var(--_soft)}
+.math-limit-approach__axis{fill:none;stroke:var(--_ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.math-limit-approach__guide{fill:none;stroke:var(--pipsy-secondary,#6C8CFF);stroke-width:2.5;stroke-dasharray:6 7;stroke-linecap:round}
+.math-limit-approach__curve{fill:none;stroke:var(--pipsy-primary,#FF8A5B);stroke-width:4.5;stroke-linecap:round}
+.math-limit-approach__hole{fill:var(--_soft);stroke:var(--pipsy-primary,#FF8A5B);stroke-width:4.5}
+.math-limit-approach__runner{fill:var(--pipsy-accent,#FFC857);stroke:var(--_ink);stroke-width:3;animation:math-limit-approach__run 4s ease-in-out infinite alternate}
+@keyframes math-limit-approach__run{0%{transform:translate(0,0)}25%{transform:translate(52.2px,-17.6px)}50%{transform:translate(103px,-50.5px)}75%{transform:translate(150.7px,-91.7px)}100%{transform:translate(194px,-134px)}}
+@media (prefers-reduced-motion:reduce){.math-limit-approach__runner{animation:none;transform:translate(150.7px,-91.7px)}}
+</style>
+<rect class="math-limit-approach__bg" x="8" y="8" width="384" height="284" rx="28"/>
+<path class="math-limit-approach__axis" d="M40 260H372M364 254L372 260L364 266M40 260V32M34 40L40 32L46 40"/>
+<path class="math-limit-approach__guide" d="M40 100H241M250 109V258"/>
+<path class="math-limit-approach__curve" d="M50 240C120 230 190 160 244 106"/>
+<path class="math-limit-approach__curve" d="M256 94C290 62 330 52 362 54"/>
+<circle class="math-limit-approach__hole" cx="250" cy="100" r="7"/>
+<circle class="math-limit-approach__runner" cx="50" cy="240" r="8"/>
+</svg>
