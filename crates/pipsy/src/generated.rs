@@ -4,12 +4,16 @@
 pub const ALL: &[crate::Illustration] = &[
     #[cfg(feature = "characters")]
     crate::Illustration { name: "pip", title: "Pip the Mascot", svg: include_str!("../illustrations/pip.svg"), categories: &["characters"] },
+    #[cfg(feature = "objects")]
+    crate::Illustration { name: "rocket", title: "Rocket", svg: include_str!("../illustrations/rocket.svg"), categories: &["objects", "scenes"] },
 ];
 
 /// Sorted canonical illustration names, aligned with `ALL`.
 pub const NAMES: &[&str] = &[
     #[cfg(feature = "characters")]
     "pip",
+    #[cfg(feature = "objects")]
+    "rocket",
 ];
 
 /// Typed accessors, one const function per illustration. Kebab-case becomes
@@ -20,6 +24,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "characters")]
     pub const fn pip() -> crate::Illustration { super::ALL[super::slot("pip")] }
+    /// The `rocket` illustration (Rocket).
+    #[inline]
+    #[cfg(feature = "objects")]
+    pub const fn rocket() -> crate::Illustration { super::ALL[super::slot("rocket")] }
 }
 
 /// Const lower-bound index of `name` in `NAMES`; accessors pass canonical names.

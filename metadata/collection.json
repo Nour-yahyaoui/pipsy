@@ -58,6 +58,21 @@
         "onboarding",
         "greeting"
       ]
+    },
+    {
+      "name": "rocket",
+      "title": "Rocket",
+      "categories": [
+        "objects",
+        "scenes"
+      ],
+      "tags": [
+        "launch",
+        "startup",
+        "ship",
+        "space",
+        "deploy"
+      ]
     }
   ],
   "aliases": []

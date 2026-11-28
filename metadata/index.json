@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 1,
+  "count": 2,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -41,6 +41,20 @@
         "welcome",
         "onboarding",
         "greeting"
+      ]
+    },
+    "rocket": {
+      "title": "Rocket",
+      "categories": [
+        "objects",
+        "scenes"
+      ],
+      "tags": [
+        "launch",
+        "startup",
+        "ship",
+        "space",
+        "deploy"
       ]
     }
   },
