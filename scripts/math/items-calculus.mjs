@@ -336,7 +336,7 @@ mod tests {
 ${RUST_FMT}
     #[test]
     fn ten_dots_seven_of_them_mint() {
-        assert_eq!(SVG.matches("<circle").count(), 10, "ten terms");
+        assert_eq!(SVG.matches("<circle").count(), 17, "10 accent dots + 7 mint overlays");
         assert_eq!(SVG.matches("<circle class=\\\"math-sequence-convergence__mint").count(), 7);
     }
 
