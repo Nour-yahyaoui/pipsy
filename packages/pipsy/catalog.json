@@ -61,6 +61,22 @@
       ]
     },
     {
+      "name": "not-found",
+      "title": "Not Found Ghost",
+      "categories": [
+        "scenes",
+        "characters"
+      ],
+      "tags": [
+        "404",
+        "error",
+        "lost",
+        "ghost",
+        "missing",
+        "empty"
+      ]
+    },
+    {
       "name": "pip",
       "title": "Pip the Mascot",
       "categories": [

@@ -4,6 +4,8 @@
 pub const ALL: &[crate::Illustration] = &[
     #[cfg(feature = "scenes")]
     crate::Illustration { name: "empty-inbox", title: "Empty Inbox", svg: include_str!("../illustrations/empty-inbox.svg"), categories: &["scenes", "communication"] },
+    #[cfg(feature = "scenes")]
+    crate::Illustration { name: "not-found", title: "Not Found Ghost", svg: include_str!("../illustrations/not-found.svg"), categories: &["scenes", "characters"] },
     #[cfg(feature = "characters")]
     crate::Illustration { name: "pip", title: "Pip the Mascot", svg: include_str!("../illustrations/pip.svg"), categories: &["characters"] },
     #[cfg(feature = "objects")]
@@ -18,6 +20,8 @@ pub const ALL: &[crate::Illustration] = &[
 pub const NAMES: &[&str] = &[
     #[cfg(feature = "scenes")]
     "empty-inbox",
+    #[cfg(feature = "scenes")]
+    "not-found",
     #[cfg(feature = "characters")]
     "pip",
     #[cfg(feature = "objects")]
@@ -36,6 +40,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "scenes")]
     pub const fn empty_inbox() -> crate::Illustration { super::ALL[super::slot("empty-inbox")] }
+    /// The `not-found` illustration (Not Found Ghost).
+    #[inline]
+    #[cfg(feature = "scenes")]
+    pub const fn not_found() -> crate::Illustration { super::ALL[super::slot("not-found")] }
     /// The `pip` illustration (Pip the Mascot).
     #[inline]
     #[cfg(feature = "characters")]

@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 5,
+  "count": 6,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -42,6 +42,21 @@
         "inbox",
         "messages",
         "zero"
+      ]
+    },
+    "not-found": {
+      "title": "Not Found Ghost",
+      "categories": [
+        "scenes",
+        "characters"
+      ],
+      "tags": [
+        "404",
+        "error",
+        "lost",
+        "ghost",
+        "missing",
+        "empty"
       ]
     },
     "pip": {
