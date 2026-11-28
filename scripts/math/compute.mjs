@@ -11,6 +11,7 @@ import { registerCalculus } from './items-calculus.mjs';
 import { registerAlgebra } from './items-algebra-geometry.mjs';
 import { registerData } from './items-data.mjs';
 import { registerCharacters } from './items-characters.mjs';
+import { registerStates } from './items-states.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const OUT_DIR = join(ROOT, 'crates/pipsy/src/math');
@@ -25,6 +26,7 @@ registerCalculus(item);
 registerAlgebra(item);
 registerData(item);
 registerCharacters(item);
+registerStates(item);
 
 function writeRust(name, def) {
   const snake = name.replaceAll('-', '_');

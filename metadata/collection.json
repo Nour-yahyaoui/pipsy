@@ -84,6 +84,22 @@
       ]
     },
     {
+      "name": "correct-answer",
+      "title": "Correct Answer",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "correct",
+        "check",
+        "answer",
+        "feedback"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/correct_answer.rs"
+    },
+    {
       "name": "empty-inbox",
       "title": "Empty Inbox",
       "categories": [
@@ -97,6 +113,22 @@
         "messages",
         "zero"
       ]
+    },
+    {
+      "name": "exam-success",
+      "title": "Exam Success",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "exam",
+        "success",
+        "celebration",
+        "confetti"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/exam_success.rs"
     },
     {
       "name": "love-letter",
@@ -662,6 +694,22 @@
         "good-morning",
         "fresh-start"
       ]
+    },
+    {
+      "name": "timer-challenge",
+      "title": "Timer Challenge",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "timer",
+        "stopwatch",
+        "countdown",
+        "challenge"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/timer_challenge.rs"
     },
     {
       "name": "trophy",

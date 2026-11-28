@@ -1,7 +1,9 @@
 /** Canonical illustration names and supported aliases. Generated from SVG sources. */
 export type IllustrationName = "cat-nap" |
   "cloud-rain" |
+  "correct-answer" |
   "empty-inbox" |
+  "exam-success" |
   "ghost" |
   "love-letter" |
   "math-complex-plane" |
@@ -38,4 +40,5 @@ export type IllustrationName = "cat-nap" |
   "student-calculating" |
   "student-thinking" |
   "sunrise" |
+  "timer-challenge" |
   "trophy";

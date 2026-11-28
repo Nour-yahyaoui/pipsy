@@ -27,6 +27,10 @@ pub const ALL: &[crate::Illustration] = &[
     #[cfg(feature = "celebrations")]
     crate::Illustration { name: "trophy", title: "Trophy", svg: include_str!("../illustrations/trophy.svg"), categories: &["celebrations", "scenes"] },
     #[cfg(feature = "math")]
+    crate::Illustration { name: "correct-answer", title: "Correct Answer", svg: crate::math::correct_answer::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "exam-success", title: "Exam Success", svg: crate::math::exam_success::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
     crate::Illustration { name: "math-complex-plane", title: "Complex Plane", svg: crate::math::complex_plane::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "math-continuity-jump", title: "Continuity and Jump", svg: crate::math::continuity_jump::SVG, categories: &["math"] },
@@ -80,6 +84,8 @@ pub const ALL: &[crate::Illustration] = &[
     crate::Illustration { name: "student-calculating", title: "Student Calculating", svg: crate::math::student_calculating::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "student-thinking", title: "Student Thinking", svg: crate::math::student_thinking::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "timer-challenge", title: "Timer Challenge", svg: crate::math::timer_challenge::SVG, categories: &["math"] },
 ];
 
 /// Sorted canonical illustration names, aligned with `ALL`.
@@ -108,6 +114,10 @@ pub const NAMES: &[&str] = &[
     "sunrise",
     #[cfg(feature = "celebrations")]
     "trophy",
+    #[cfg(feature = "math")]
+    "correct-answer",
+    #[cfg(feature = "math")]
+    "exam-success",
     #[cfg(feature = "math")]
     "math-complex-plane",
     #[cfg(feature = "math")]
@@ -162,6 +172,8 @@ pub const NAMES: &[&str] = &[
     "student-calculating",
     #[cfg(feature = "math")]
     "student-thinking",
+    #[cfg(feature = "math")]
+    "timer-challenge",
 ];
 
 /// Typed accessors, one const function per illustration. Kebab-case becomes
@@ -216,6 +228,14 @@ pub mod art {
     #[inline]
     #[cfg(feature = "celebrations")]
     pub const fn trophy() -> crate::Illustration { super::ALL[super::slot("trophy")] }
+    /// The `correct-answer` illustration (Correct Answer).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn correct_answer() -> crate::Illustration { super::ALL[super::slot("correct-answer")] }
+    /// The `exam-success` illustration (Exam Success).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn exam_success() -> crate::Illustration { super::ALL[super::slot("exam-success")] }
     /// The `math-complex-plane` illustration (Complex Plane).
     #[inline]
     #[cfg(feature = "math")]
@@ -324,6 +344,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "math")]
     pub const fn student_thinking() -> crate::Illustration { super::ALL[super::slot("student-thinking")] }
+    /// The `timer-challenge` illustration (Timer Challenge).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn timer_challenge() -> crate::Illustration { super::ALL[super::slot("timer-challenge")] }
     /// The `ghost` illustration (Not Found Ghost); alias of `not-found`.
     #[inline]
     #[cfg(feature = "scenes")]

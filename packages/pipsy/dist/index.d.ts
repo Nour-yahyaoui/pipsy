@@ -21,6 +21,10 @@ export interface CreateOptions {
 }
 export declare function element(name: IllustrationName | string, options?: ElementOptions): SVGSVGElement | null;
 export declare function create(options?: CreateOptions): number;
+/** Raw SVG markup for the `correct-answer` illustration. */
+export declare const correctAnswer: string;
+/** Raw SVG markup for the `exam-success` illustration. */
+export declare const examSuccess: string;
 /** Raw SVG markup for the `math-complex-plane` illustration. */
 export declare const mathComplexPlane: string;
 /** Raw SVG markup for the `math-continuity-jump` illustration. */
@@ -75,3 +79,5 @@ export declare const pipsyThinking: string;
 export declare const studentCalculating: string;
 /** Raw SVG markup for the `student-thinking` illustration. */
 export declare const studentThinking: string;
+/** Raw SVG markup for the `timer-challenge` illustration. */
+export declare const timerChallenge: string;
