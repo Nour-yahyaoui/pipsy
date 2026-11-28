@@ -115,6 +115,23 @@
       ]
     },
     {
+      "name": "math-complex-plane",
+      "title": "Complex Plane",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "complex",
+        "argand",
+        "plane",
+        "modulus",
+        "argument"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/complex_plane.rs"
+    },
+    {
       "name": "math-continuity-jump",
       "title": "Continuity and Jump",
       "categories": [
@@ -145,6 +162,57 @@
       "animated": true,
       "viewbox": "0 0 400 300",
       "source": "src/math/derivative_tangent.rs"
+    },
+    {
+      "name": "math-equation-balance",
+      "title": "Equation Balance",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "equation",
+        "balance",
+        "scale",
+        "algebra",
+        "solve"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/equation_balance.rs"
+    },
+    {
+      "name": "math-function-graph",
+      "title": "Function Graph",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "function",
+        "graph",
+        "parabola",
+        "roots",
+        "vertex"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/function_graph.rs"
+    },
+    {
+      "name": "math-geometry-tools",
+      "title": "Geometry Tools",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "compass",
+        "ruler",
+        "protractor",
+        "set-square",
+        "geometry"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/geometry_tools.rs"
     },
     {
       "name": "math-infinity-loop",
@@ -213,6 +281,38 @@
       "source": "src/math/limit_infinity.rs"
     },
     {
+      "name": "math-number-line",
+      "title": "Number Line",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "number-line",
+        "interval",
+        "inequality",
+        "real-numbers"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/number_line.rs"
+    },
+    {
+      "name": "math-pythagoras",
+      "title": "Pythagoras",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "pythagoras",
+        "right-triangle",
+        "squares",
+        "theorem"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/pythagoras.rs"
+    },
+    {
       "name": "math-sequence-convergence",
       "title": "Sequence Convergence",
       "categories": [
@@ -227,6 +327,72 @@
       "animated": true,
       "viewbox": "0 0 400 300",
       "source": "src/math/sequence_convergence.rs"
+    },
+    {
+      "name": "math-sigma-sum",
+      "title": "Sigma Sum",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sigma",
+        "sum",
+        "series",
+        "staircase",
+        "gauss"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/sigma_sum.rs"
+    },
+    {
+      "name": "math-sine-wave",
+      "title": "Sine Wave",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "sine",
+        "wave",
+        "periodic",
+        "trigonometry"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/sine_wave.rs"
+    },
+    {
+      "name": "math-unit-circle",
+      "title": "Unit Circle",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "unit-circle",
+        "trigonometry",
+        "sine",
+        "cosine",
+        "angle"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/unit_circle.rs"
+    },
+    {
+      "name": "math-vectors",
+      "title": "Vectors",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "vectors",
+        "addition",
+        "parallelogram",
+        "arrows"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/vectors.rs"
     },
     {
       "name": "not-found",
