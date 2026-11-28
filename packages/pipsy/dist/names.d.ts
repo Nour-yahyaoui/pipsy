@@ -27,8 +27,15 @@ export type IllustrationName = "cat-nap" |
   "not-found" |
   "party-popper" |
   "pip" |
+  "pipsy-calculating" |
+  "pipsy-confused" |
+  "pipsy-eureka" |
+  "pipsy-teaching" |
+  "pipsy-thinking" |
   "potted-plant" |
   "rocket" |
   "server-down" |
+  "student-calculating" |
+  "student-thinking" |
   "sunrise" |
   "trophy";

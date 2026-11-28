@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="student-thinking" role="img" aria-labelledby="student-thinking__t">
+<title id="student-thinking__t">Student pondering at a desk with a lightbulb bubble</title>
+<style>
+.student-thinking{--_ink:var(--pipsy-ink,#3B2F4A);--_soft:var(--pipsy-soft,#FFF4E6)}@media (prefers-color-scheme:dark){.student-thinking{--_ink:var(--pipsy-ink-dark,#F3E9FF);--_soft:var(--pipsy-soft-dark,#2A2238)}}.student-thinking__bg{fill:var(--_soft)}.student-thinking__axis{fill:none;stroke:var(--_ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.student-thinking__grid{fill:none;stroke:var(--_ink);opacity:0.12;stroke-width:2;stroke-linecap:round}.student-thinking__guide{fill:none;stroke:var(--pipsy-secondary,#6C8CFF);stroke-width:2.5;stroke-dasharray:6 7;stroke-linecap:round}.student-thinking__curve{fill:none;stroke:var(--pipsy-primary,#FF8A5B);stroke-width:4.5;stroke-linecap:round}.student-thinking__curve2{fill:none;stroke:var(--pipsy-secondary,#6C8CFF);stroke-width:4;stroke-linecap:round}.student-thinking__area{fill:var(--pipsy-primary,#FF8A5B);fill-opacity:0.25;stroke:none}.student-thinking__dot{fill:var(--pipsy-accent,#FFC857);stroke:var(--_ink);stroke-width:3}.student-thinking__closed{fill:var(--pipsy-primary,#FF8A5B);stroke:var(--_ink);stroke-width:3}.student-thinking__open{fill:var(--_soft);stroke:var(--pipsy-primary,#FF8A5B);stroke-width:4}.student-thinking__mint{fill:var(--pipsy-mint,#7DD8B0);stroke:var(--_ink);stroke-width:3}.student-thinking__ink{fill:none;stroke:var(--_ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.student-thinking__glyph{fill:none;stroke:var(--_ink);stroke-linecap:round;stroke-linejoin:round}.student-thinking__shape{fill:var(--pipsy-primary,#FF8A5B);stroke:var(--_ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.student-thinking__shape2{fill:var(--pipsy-secondary,#6C8CFF);stroke:var(--_ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.student-thinking__shape3{fill:var(--pipsy-mint,#7DD8B0);stroke:var(--_ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.student-thinking__shape4{fill:var(--pipsy-accent,#FFC857);stroke:var(--_ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.student-thinking__paper{fill:var(--pipsy-white,#FFFFFF);stroke:var(--_ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.student-thinking__skin{fill:var(--pipsy-skin-3,#C98E68);stroke:var(--_ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.student-thinking__hair{fill:var(--_ink);stroke:none}.student-thinking__shirt{fill:var(--pipsy-secondary,#6C8CFF);stroke:var(--_ink);stroke-width:4;stroke-linejoin:round}.student-thinking__eye{fill:var(--_ink);stroke:none}.student-thinking__eyeHL{fill:var(--pipsy-white,#FFFFFF);stroke:none}.student-thinking__blush{fill:var(--pipsy-accent,#FFC857);opacity:0.45;stroke:none}.student-thinking__desk{fill:var(--pipsy-primary,#FF8A5B);stroke:var(--_ink);stroke-width:4;stroke-linejoin:round}.student-thinking__leg{fill:none;stroke:var(--_ink);stroke-width:5;stroke-linecap:round}.student-thinking__bubble{fill:var(--pipsy-white,#FFFFFF);stroke:var(--_ink);stroke-width:4;stroke-linejoin:round}.student-thinking__bulb{fill:var(--pipsy-accent,#FFC857);stroke:var(--_ink);stroke-width:3.5;stroke-linejoin:round}.student-thinking__bulbfill{fill:var(--pipsy-white,#FFFFFF);stroke:none}.student-thinking__ray{fill:none;stroke:var(--pipsy-accent,#FFC857);stroke-width:3.5;stroke-linecap:round}.student-thinking__glyph{fill:none;stroke:var(--_ink);stroke-linecap:round;stroke-linejoin:round}
+</style>
+<rect class="student-thinking__bg" x="8" y="8" width="384" height="284" rx="28"/>
+<g class="student-thinking__student">
+<circle class="student-thinking__hair" cx="150" cy="106" r="47"/>
+<circle class="student-thinking__skin" cx="150" cy="116" r="42"/>
+<circle class="student-thinking__eye" cx="134" cy="118" r="5.5"/>
+<circle cx="132" cy="115" r="2" fill="var(--pipsy-white,#FFFFFF)" stroke="none"/>
+<circle class="student-thinking__eye" cx="166" cy="118" r="5.5"/>
+<circle cx="164" cy="115" r="2" fill="var(--pipsy-white,#FFFFFF)" stroke="none"/>
+<circle class="student-thinking__blush" cx="120" cy="130" r="8"/>
+<circle class="student-thinking__blush" cx="180" cy="130" r="8"/>
+<path class="student-thinking__ink" d="M144 140Q150 145 156 140" stroke-width="3"/>
+<path class="student-thinking__skin" d="M118 150C126 144 140 148 144 160C146 168 138 174 130 170C120 166 112 156 118 150Z"/>
+<path class="student-thinking__shirt" d="M116 176C116 168 124 162 136 162L170 162C184 162 192 170 192 182L192 236L116 236Z"/>
+</g>
+<path class="student-thinking__leg" d="M92 236L92 274M308 236L308 274"/>
+<rect class="student-thinking__desk" x="72" y="228" width="256" height="14" rx="7"/>
+<rect class="student-thinking__paper" x="196" y="200" width="80" height="24" rx="6"/>
+<path class="student-thinking__ink" d="M206 212L232 212M240 212L262 212" stroke-width="3"/>
+<circle class="student-thinking__bubble" cx="228" cy="196" r="6"/>
+<circle class="student-thinking__bubble" cx="248" cy="176" r="9"/>
+<path class="student-thinking__bubble" d="M268 164C258 164 252 156 252 148C252 138 260 132 270 132C274 122 284 116 296 116C314 116 328 130 328 148C328 166 314 178 296 178C286 178 276 172 268 164Z"/>
+<g class="student-thinking__bulb"><circle cx="292" cy="144" r="15"/>
+<path class="student-thinking__bulbfill" d="M286 152L298 152L298 158C298 161 286 161 286 158Z"/>
+<path class="student-thinking__ink" d="M288 162L296 162" stroke-width="3"/></g>
+<path class="student-thinking__ray" d="M270 128L264 120M292 122L292 112M312 128L318 120"/>
+</svg>

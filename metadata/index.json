@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 32,
+  "count": 39,
   "categories": {
     "celebrations": {
       "label": "Celebrations",
@@ -457,6 +457,90 @@
         "addition",
         "parallelogram",
         "arrows"
+      ]
+    },
+    "pipsy-calculating": {
+      "title": "Pipsy Calculating",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "calculating",
+        "arithmetic",
+        "scratchpad"
+      ]
+    },
+    "pipsy-confused": {
+      "title": "Pipsy Confused",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "confused",
+        "puzzled",
+        "question"
+      ]
+    },
+    "pipsy-eureka": {
+      "title": "Pipsy Eureka",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "eureka",
+        "idea",
+        "discovery"
+      ]
+    },
+    "pipsy-teaching": {
+      "title": "Pipsy Teaching",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "teaching",
+        "whiteboard",
+        "parabola"
+      ]
+    },
+    "pipsy-thinking": {
+      "title": "Pipsy Thinking",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "thinking",
+        "question",
+        "idea"
+      ]
+    },
+    "student-calculating": {
+      "title": "Student Calculating",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "student",
+        "calculating",
+        "writing",
+        "arithmetic"
+      ]
+    },
+    "student-thinking": {
+      "title": "Student Thinking",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "student",
+        "thinking",
+        "desk",
+        "lightbulb"
       ]
     }
   },

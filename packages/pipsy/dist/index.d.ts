@@ -61,3 +61,17 @@ export declare const mathStatisticsChart: string;
 export declare const mathUnitCircle: string;
 /** Raw SVG markup for the `math-vectors` illustration. */
 export declare const mathVectors: string;
+/** Raw SVG markup for the `pipsy-calculating` illustration. */
+export declare const pipsyCalculating: string;
+/** Raw SVG markup for the `pipsy-confused` illustration. */
+export declare const pipsyConfused: string;
+/** Raw SVG markup for the `pipsy-eureka` illustration. */
+export declare const pipsyEureka: string;
+/** Raw SVG markup for the `pipsy-teaching` illustration. */
+export declare const pipsyTeaching: string;
+/** Raw SVG markup for the `pipsy-thinking` illustration. */
+export declare const pipsyThinking: string;
+/** Raw SVG markup for the `student-calculating` illustration. */
+export declare const studentCalculating: string;
+/** Raw SVG markup for the `student-thinking` illustration. */
+export declare const studentThinking: string;

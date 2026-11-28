@@ -146,8 +146,7 @@ def js(value):
 def math_module(name):
     """Registry name -> Rust module name under src/math (no `math_` prefix)."""
     snake = rust_name(name)
-    require(snake.startswith("math_"), f"{name}: math registry names start with math-")
-    return snake[len("math_"):]
+    return snake[len("math_"):] if snake.startswith("math_") else snake
 
 
 def camel_case(name):

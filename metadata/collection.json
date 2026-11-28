@@ -490,6 +490,86 @@
       ]
     },
     {
+      "name": "pipsy-calculating",
+      "title": "Pipsy Calculating",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "calculating",
+        "arithmetic",
+        "scratchpad"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/pipsy_calculating.rs"
+    },
+    {
+      "name": "pipsy-confused",
+      "title": "Pipsy Confused",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "confused",
+        "puzzled",
+        "question"
+      ],
+      "animated": false,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/pipsy_confused.rs"
+    },
+    {
+      "name": "pipsy-eureka",
+      "title": "Pipsy Eureka",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "eureka",
+        "idea",
+        "discovery"
+      ],
+      "animated": true,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/pipsy_eureka.rs"
+    },
+    {
+      "name": "pipsy-teaching",
+      "title": "Pipsy Teaching",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "teaching",
+        "whiteboard",
+        "parabola"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/pipsy_teaching.rs"
+    },
+    {
+      "name": "pipsy-thinking",
+      "title": "Pipsy Thinking",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "mascot",
+        "thinking",
+        "question",
+        "idea"
+      ],
+      "animated": false,
+      "viewbox": "0 0 200 200",
+      "source": "src/math/pipsy_thinking.rs"
+    },
+    {
       "name": "potted-plant",
       "title": "Potted Plant",
       "categories": [
@@ -534,6 +614,38 @@
         "offline",
         "downtime"
       ]
+    },
+    {
+      "name": "student-calculating",
+      "title": "Student Calculating",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "student",
+        "calculating",
+        "writing",
+        "arithmetic"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/student_calculating.rs"
+    },
+    {
+      "name": "student-thinking",
+      "title": "Student Thinking",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "student",
+        "thinking",
+        "desk",
+        "lightbulb"
+      ],
+      "animated": false,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/student_thinking.rs"
     },
     {
       "name": "sunrise",

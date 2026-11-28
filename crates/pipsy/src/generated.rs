@@ -66,6 +66,20 @@ pub const ALL: &[crate::Illustration] = &[
     crate::Illustration { name: "math-unit-circle", title: "Unit Circle", svg: crate::math::unit_circle::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "math-vectors", title: "Vectors", svg: crate::math::vectors::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-calculating", title: "Pipsy Calculating", svg: crate::math::pipsy_calculating::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-confused", title: "Pipsy Confused", svg: crate::math::pipsy_confused::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-eureka", title: "Pipsy Eureka", svg: crate::math::pipsy_eureka::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-teaching", title: "Pipsy Teaching", svg: crate::math::pipsy_teaching::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "pipsy-thinking", title: "Pipsy Thinking", svg: crate::math::pipsy_thinking::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "student-calculating", title: "Student Calculating", svg: crate::math::student_calculating::SVG, categories: &["math"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "student-thinking", title: "Student Thinking", svg: crate::math::student_thinking::SVG, categories: &["math"] },
 ];
 
 /// Sorted canonical illustration names, aligned with `ALL`.
@@ -134,6 +148,20 @@ pub const NAMES: &[&str] = &[
     "math-unit-circle",
     #[cfg(feature = "math")]
     "math-vectors",
+    #[cfg(feature = "math")]
+    "pipsy-calculating",
+    #[cfg(feature = "math")]
+    "pipsy-confused",
+    #[cfg(feature = "math")]
+    "pipsy-eureka",
+    #[cfg(feature = "math")]
+    "pipsy-teaching",
+    #[cfg(feature = "math")]
+    "pipsy-thinking",
+    #[cfg(feature = "math")]
+    "student-calculating",
+    #[cfg(feature = "math")]
+    "student-thinking",
 ];
 
 /// Typed accessors, one const function per illustration. Kebab-case becomes
@@ -268,6 +296,34 @@ pub mod art {
     #[inline]
     #[cfg(feature = "math")]
     pub const fn math_vectors() -> crate::Illustration { super::ALL[super::slot("math-vectors")] }
+    /// The `pipsy-calculating` illustration (Pipsy Calculating).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_calculating() -> crate::Illustration { super::ALL[super::slot("pipsy-calculating")] }
+    /// The `pipsy-confused` illustration (Pipsy Confused).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_confused() -> crate::Illustration { super::ALL[super::slot("pipsy-confused")] }
+    /// The `pipsy-eureka` illustration (Pipsy Eureka).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_eureka() -> crate::Illustration { super::ALL[super::slot("pipsy-eureka")] }
+    /// The `pipsy-teaching` illustration (Pipsy Teaching).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_teaching() -> crate::Illustration { super::ALL[super::slot("pipsy-teaching")] }
+    /// The `pipsy-thinking` illustration (Pipsy Thinking).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn pipsy_thinking() -> crate::Illustration { super::ALL[super::slot("pipsy-thinking")] }
+    /// The `student-calculating` illustration (Student Calculating).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn student_calculating() -> crate::Illustration { super::ALL[super::slot("student-calculating")] }
+    /// The `student-thinking` illustration (Student Thinking).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn student_thinking() -> crate::Illustration { super::ALL[super::slot("student-thinking")] }
     /// The `ghost` illustration (Not Found Ghost); alias of `not-found`.
     #[inline]
     #[cfg(feature = "scenes")]
