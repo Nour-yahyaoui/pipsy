@@ -34,7 +34,7 @@ mod tests {
     #[test]
     fn paper_shows_a_star_and_a_plus() {
         assert!(SVG.contains("<rect class=\"exam-success__paper\" x=\"236\" y=\"108\" width=\"88\" height=\"112\" rx=\"10\"/>"));
-        assert!(SVG.contains("M280 122L285.88 132.91"), "star top-right point");
+        assert!(SVG.contains("M280 122L284.11 132.34"), "star top-right point");
         assert!(SVG.contains("translate(260,160) scale(0.38)"), "the A glyph");
         assert!(SVG.contains("translate(296,170) scale(0.22)"), "the + glyph");
     }

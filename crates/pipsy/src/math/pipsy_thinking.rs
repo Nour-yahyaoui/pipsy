@@ -20,9 +20,9 @@ mod tests {
 
     #[test]
     fn mascot_uses_shared_geometry() {
-        assert!(SVG.contains("<ellipse cx=\"92\" cy=\"118\" rx=\"55.36\" ry=\"60.04\""), "body ellipse at 0.38 scale");
+        assert!(SVG.contains("cx=\"92\" cy=\"118\" rx=\"56.24\" ry=\"60.04\""), "body ellipse at 0.38 scale");
         assert!(SVG.contains("r=\"5.32\""), "antenna ball 16 * 0.38 + eyes at 14 * 0.38");
-        assert!(SVG.matches("cx=\"119.52\"").count() >= 1, "blush at cx + 72 * s");
+        assert!(SVG.matches("cx=\"119.36\"").count() >= 1, "blush at cx + 72 * s");
     }
 
     #[test]

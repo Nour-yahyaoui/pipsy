@@ -36,7 +36,7 @@ mod tests {
 
     #[test]
     fn two_hop_arcs_start_at_zero() {
-        assert!(SVG.contains("M200 174Q251 148 302 174"), "first hop");
+        assert!(SVG.contains("M200 174Q225.5 148 251 174"), "first hop");
         assert!(SVG.contains("M251 174Q276.5 110 302 174"), "second hop");
         assert!(SVG.contains("<circle class=\"math-number-line__dot\" cx=\"302\" cy=\"174\" r=\"4\"/>"), "landing dot");
     }

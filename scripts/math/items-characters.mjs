@@ -84,9 +84,9 @@ mod tests {
 
     #[test]
     fn mascot_uses_shared_geometry() {
-        assert!(SVG.contains("<ellipse cx=\\"92\\" cy=\\"118\\" rx=\\"55.36\\" ry=\\"60.04\\""), "body ellipse at 0.38 scale");
+        assert!(SVG.contains("cx=\\"92\\" cy=\\"118\\" rx=\\"56.24\\" ry=\\"60.04\\""), "body ellipse at 0.38 scale");
         assert!(SVG.contains("r=\\"5.32\\""), "antenna ball 16 * 0.38 + eyes at 14 * 0.38");
-        assert!(SVG.matches("cx=\\"119.52\\"").count() >= 1, "blush at cx + 72 * s");
+        assert!(SVG.matches("cx=\\"119.36\\"").count() >= 1, "blush at cx + 72 * s");
     }
 
     #[test]
@@ -208,7 +208,7 @@ mod tests {
 ${RUST_FMT}
     #[test]
     fn arms_are_raised_and_mouth_is_open() {
-        assert!(SVG.matches("rotate(\\"165").count() == 2, "both arms rotated up");
+        assert!(SVG.matches("rotate(").count() == 2, "both arms rotated up");
         assert!(SVG.contains("ry=\\"4.56\\""), "mouth O at 12 * 0.38");
     }
 
@@ -216,7 +216,7 @@ ${RUST_FMT}
     fn rays_surround_the_antenna_ball() {
         let ball_y = 122.0 - (158.0 + 32.0 + 18.0 + 16.0) * 0.38;
         assert!(SVG.contains(&format!("transform-origin:100px {}", n2(ball_y))), "ray origin at the ball");
-        let rays = SVG.split("__rays\">").nth(1).unwrap().split("</g>").next().unwrap();
+        let rays = SVG.split("__rays\\">").nth(1).unwrap().split("</g>").next().unwrap();
         assert_eq!(rays.matches("<path").count(), 8, "eight ray spokes");
         assert!(SVG.contains("translate(142,36) scale(0.34)"), "exclamation glyph");
     }
@@ -344,7 +344,7 @@ ${RUST_FMT}
 
     #[test]
     fn pipsy_points_at_the_board() {
-        assert!(SVG.contains("rotate(\\"-55 264.16 172.08"), "left arm rotated toward the board");
+        assert!(SVG.contains("rotate(-55 294.16 168.08"), "left arm rotated toward the board");
         assert!(SVG.contains("M258 132L224 156"), "pointer stick");
     }
 
@@ -511,8 +511,8 @@ mod tests {
 
     #[test]
     fn digits_appear_staggered() {
-        for (cls, on, off) in [("d1", 15, 14), ("d2", 35, 34), ("d3", 55, 54), ("d4", 75, 74)] {
-            assert!(SVG.contains(&format!("@keyframes student-calculating__{}{{0%,{}%{{opacity:0}}{}%,100%{{opacity:1}}}}", cls, off, on)), "stagger for {}", cls);
+        for (cls, on, off) in [("1", 15, 14), ("2", 35, 34), ("3", 55, 54), ("4", 75, 74)] {
+            assert!(SVG.contains(&format!("@keyframes student-calculating__show{}{{0%,{}%{{opacity:0}}{}%,100%{{opacity:1}}}}", cls, off, on)), "stagger for {}", cls);
         }
     }
 

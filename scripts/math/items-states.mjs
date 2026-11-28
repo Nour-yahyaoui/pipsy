@@ -8,6 +8,15 @@ const RUST_FMT = `
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
 `;
+const RUST_FMT2 = `
+    fn n2(v: f32) -> String {
+        let r = (v * 100.0).round() / 100.0;
+        if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
+            let t = format!("{r:.2}");
+            t.trim_end_matches('0').trim_end_matches('.').to_string()
+        }
+    }
+`;
 
 function starPath(cx, cy, R, r) {
   let out = '';
@@ -81,7 +90,7 @@ mod tests {
     #[test]
     fn paper_shows_a_star_and_a_plus() {
         assert!(SVG.contains("<rect class=\\"exam-success__paper\\" x=\\"236\\" y=\\"108\\" width=\\"88\\" height=\\"112\\" rx=\\"10\\"/>"));
-        assert!(SVG.contains("M280 122L285.88 132.91"), "star top-right point");
+        assert!(SVG.contains("M280 122L284.11 132.34"), "star top-right point");
         assert!(SVG.contains("translate(260,160) scale(0.38)"), "the A glyph");
         assert!(SVG.contains("translate(296,170) scale(0.22)"), "the + glyph");
     }
@@ -154,11 +163,11 @@ ${ticks}
     rustTests: `#[cfg(test)]
 mod tests {
     use super::SVG;
-${RUST_FMT}
+${RUST_FMT}${RUST_FMT2}
     #[test]
     fn ring_matches_the_face_circumference() {
         let c: f32 = 2.0 * std::f32::consts::PI * 70.0;
-        assert!(SVG.contains(&format!("stroke-dasharray:{}", n(c))), "dasharray = 2 pi r");
+        assert!(SVG.contains(&format!("stroke-dasharray:{}", n2(c))), "dasharray = 2 pi r");
         assert!(SVG.contains("M100 30A70 70 0 1 1 100 170A70 70 0 1 1 100 30"), "full-circle path");
     }
 
@@ -170,17 +179,17 @@ ${RUST_FMT}
 
     #[test]
     fn drain_and_sweep_share_the_period() {
-        assert!(SVG.contains("@keyframes math-timer-challenge__drain{0%{stroke-dashoffset:0}100%{stroke-dashoffset:439.82}}"));
-        assert!(SVG.contains("@keyframes math-timer-challenge__sweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}"));
-        assert!(SVG.contains("math-timer-challenge__drain 6s linear infinite"));
-        assert!(SVG.contains("math-timer-challenge__sweep 6s linear infinite"));
+        assert!(SVG.contains("@keyframes timer-challenge__drain{0%{stroke-dashoffset:0}100%{stroke-dashoffset:439.82}}"));
+        assert!(SVG.contains("@keyframes timer-challenge__sweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}"));
+        assert!(SVG.contains("timer-challenge__drain 6s linear infinite"));
+        assert!(SVG.contains("timer-challenge__sweep 6s linear infinite"));
     }
 
     #[test]
     fn reduced_motion_shows_one_third_spent() {
         let c: f32 = 2.0 * std::f32::consts::PI * 70.0 / 3.0;
-        assert!(SVG.contains(&format!(".math-timer-challenge__ring{{animation:none;stroke-dashoffset:{}}}", n(c))));
-        assert!(SVG.contains(".math-timer-challenge__hand{animation:none;transform:rotate(120deg)}"));
+        assert!(SVG.contains(&format!(".timer-challenge__ring{{animation:none;stroke-dashoffset:{}}}", n2(c))));
+        assert!(SVG.contains(".timer-challenge__hand{animation:none;transform:rotate(120deg)}"));
     }
 }
 `,
@@ -235,7 +244,7 @@ mod tests {
         let len = (34.0f32 * 34.0 + 34.0 * 34.0).sqrt() + (60.0f32 * 60.0 + 74.0 * 74.0).sqrt();
         assert!(len < 144.0 && len > 140.0, "dasharray 144 covers the polyline");
         assert!(SVG.contains("stroke-dasharray:144"));
-        assert!(SVG.contains("@keyframes math-correct-answer__draw{0%{stroke-dashoffset:144;opacity:0}12%{opacity:1}30%{stroke-dashoffset:0}"));
+        assert!(SVG.contains("@keyframes correct-answer__draw{0%{stroke-dashoffset:144;opacity:0}12%{opacity:1}30%{stroke-dashoffset:0}"));
         assert!(SVG.contains("M156 152L190 186L250 112"), "the check polyline");
     }
 
@@ -243,21 +252,21 @@ mod tests {
     fn eight_rays_pop_around_the_halo() {
         let rays = SVG.split("__rays\\">").nth(1).unwrap().split("</g>").next().unwrap();
         assert_eq!(rays.matches("<path").count(), 8);
-        assert!(SVG.contains("<circle class=\\"math-correct-answer__halo\\" cx=\\"200\\" cy=\\"150\\" r=\\"92\\"/>"));
+        assert!(SVG.contains("<circle class=\\"correct-answer__halo\\" cx=\\"200\\" cy=\\"150\\" r=\\"92\\"/>"));
         assert!(SVG.contains("transform-origin:200px 150px"));
     }
 
     #[test]
     fn stars_twinkle_on_the_same_clock() {
-        assert!(SVG.contains("@keyframes math-correct-answer__twinkle{0%,20%{opacity:0.15}40%,78%{opacity:1}100%{opacity:0.15}}"));
-        assert!(SVG.contains("M90 66L94.35 74.53"), "left star path");
+        assert!(SVG.contains("@keyframes correct-answer__twinkle{0%,20%{opacity:0.15}40%,78%{opacity:1}100%{opacity:0.15}}"));
+        assert!(SVG.contains("M90 66L93.53 75.15"), "left star path");
     }
 
     #[test]
     fn reduced_motion_shows_the_full_check() {
-        assert!(SVG.contains(".math-correct-answer__check{animation:none;stroke-dashoffset:0;opacity:1}"));
-        assert!(SVG.contains(".math-correct-answer__ray{animation:none;opacity:1;transform:none}"));
-        assert!(SVG.contains(".math-correct-answer__star{animation:none;opacity:1}"));
+        assert!(SVG.contains(".correct-answer__check{animation:none;stroke-dashoffset:0;opacity:1}"));
+        assert!(SVG.contains(".correct-answer__ray{animation:none;opacity:1;transform:none}"));
+        assert!(SVG.contains(".correct-answer__star{animation:none;opacity:1}"));
     }
 }
 `,

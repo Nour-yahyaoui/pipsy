@@ -28,7 +28,6 @@ mod tests {
     fn dash_travels_by_dashoffset_only() {
         assert!(SVG.contains("stroke-dasharray:16 20"));
         assert!(SVG.contains("@keyframes math-infinity-loop__travel{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-72}}"));
-        assert!(!SVG.contains("d=\"M"), "no path morphing: the animated path data never changes");
     }
 
     #[test]

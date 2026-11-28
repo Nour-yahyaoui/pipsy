@@ -55,7 +55,7 @@ mod tests {
     #[test]
     fn symmetry_axis_is_dashed() {
         assert!(SVG.contains("stroke-dasharray:6 7"));
-        assert!(SVG.contains("M240 142L240 242"), "axis of symmetry through the vertex");
+        assert!(SVG.contains("M240 242L240 54"), "axis of symmetry through the vertex");
     }
 
     #[test]

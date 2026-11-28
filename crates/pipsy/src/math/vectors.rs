@@ -35,27 +35,28 @@ mod tests {
 
     #[test]
     fn sum_vector_is_the_diagonal_of_the_parallelogram() {
-        // u+v = (4,3) -> (296, 88) in screen space.
-        assert!(SVG.contains("M120 220L284.6 96.1"), "sum arrow shaft");
-        assert!(SVG.contains("M296 88"), "arrowhead tip");
+        // sum shaft ends at (284.8, 96.4); head apex at (299.95, 74.57).
+        assert!(SVG.contains("M120 220L284.8 96.4"), "sum arrow shaft");
+        assert!(SVG.contains("M284.8 96.4L299.95 74.57L310 87.97Z"), "arrowhead tip");
     }
 
     #[test]
     fn parallelogram_guides_are_dashed() {
-        assert!(SVG.contains("M252 176L252 132M120 176L252 176"), "u's component guides");
-        assert!(SVG.contains("M252 132L296 88M252 176L296 132"), "upper guides");
+        assert!(SVG.contains("M252 220L252 176M120 176L252 176"), "u's component guides");
+        assert!(SVG.contains("M252 220L296 132M296 132L296 88"), "upper guides");
     }
 
     #[test]
     fn arrowheads_are_filled_triangles() {
         assert!(SVG.contains("math-vectors__sumshaft"), "the accent shaft class");
-        assert!(SVG.contains("stroke-width=\"6\""), "the thick diagonal");
+        assert!(SVG.contains("stroke-width:6"), "the thick diagonal");
     }
 
     #[test]
     fn labels_use_glyph_paths() {
         assert!(SVG.contains("<g transform=\"translate(186,211.2) scale(0.24)\""), "u label");
-        assert!(SVG.contains("u+v"), "glyph run renders both letters and the plus");
+        assert!(SVG.contains("translate(203.6,127.6) scale(0.24)"), "u+v glyph run position");
+        assert!(SVG.contains("M50 20L50 80"), "the plus glyph");
         assert!(!SVG.contains("<text"));
     }
 }

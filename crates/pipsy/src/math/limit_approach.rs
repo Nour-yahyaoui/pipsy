@@ -64,6 +64,6 @@ mod tests {
     fn the_hole_is_excluded_from_both_branches() {
         assert!(SVG.contains("<circle class=\"math-limit-approach__hole\" cx=\"250\" cy=\"100\" r=\"7\"/>"));
         assert!(SVG.contains("M256 94"), "second branch starts past the hole");
-        assert!(SVG.contains("M244 106"), "first branch ends before the hole");
+        assert!(SVG.contains("M50 240C120 230 190 160 244 106"), "first branch ends before the hole");
     }
 }

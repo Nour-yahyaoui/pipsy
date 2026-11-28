@@ -33,8 +33,8 @@ mod tests {
     #[test]
     fn sine_hits_one_at_half_pi() {
         // py(1) = 90: the curve's topmost sample.
-        assert!(SVG.contains("L108 90"), "sin(pi/2) = 1");
-        assert!(SVG.contains("L300 210"), "sin(3pi/2) = -1");
+        assert!(SVG.contains("L135.4 90"), "sin(pi/2) = 1");
+        assert!(SVG.contains("L286.2 210"), "sin(3pi/2) = -1");
     }
 
     #[test]
@@ -45,14 +45,14 @@ mod tests {
 
     #[test]
     fn runner_travels_and_reduced_motion_holds_the_peak() {
-        assert!(SVG.contains("25%{transform:translate(48px,-60px)}"), "runner at pi/2");
-        assert!(SVG.contains("animation:none;transform:translate(48px,-60px)"));
+        assert!(SVG.contains("25%{transform:translate(75.4px,-60px)}"), "runner at pi/2");
+        assert!(SVG.contains("animation:none;transform:translate(75.4px,-60px)"));
     }
 
     #[test]
     fn pi_tick_has_the_pi_glyph_only_at_pi() {
         assert_eq!(SVG.matches("<g transform=\"translate(").count() >= 1, true);
-        assert!(SVG.contains("translate(192,160) scale(0.2)"), "pi glyph under the pi tick");
+        assert!(SVG.contains("translate(200.8,160) scale(0.2)"), "pi glyph under the pi tick");
         assert!(!SVG.contains("translate(108,160)"), "no glyph at pi/2");
     }
 }

@@ -50,7 +50,7 @@ mod tests {
 
     #[test]
     fn pipsy_points_at_the_board() {
-        assert!(SVG.contains("rotate(\"-55 264.16 172.08"), "left arm rotated toward the board");
+        assert!(SVG.contains("rotate(-55 294.16 168.08"), "left arm rotated toward the board");
         assert!(SVG.contains("M258 132L224 156"), "pointer stick");
     }
 

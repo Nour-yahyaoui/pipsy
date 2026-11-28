@@ -69,6 +69,6 @@ mod tests {
     fn glyphs_are_paths_not_text() {
         assert!(SVG.contains("<g class=\"math-limit-infinity__glyph\">"));
         assert!(!SVG.contains("<text"));
-        assert!(SVG.contains("M74 50L128 50"), "the arrow shaft of →");
+        assert!(SVG.contains("M20 50L74 50"), "the arrow shaft of →");
     }
 }
