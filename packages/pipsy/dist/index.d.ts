@@ -2,7 +2,7 @@
 import type { IllustrationName } from './names';
 
 export type { IllustrationName };
-export declare const names: readonly IllustrationName[];
+export declare const names: readonly string[];
 export declare const version: string;
 export declare function get(name: IllustrationName | string): string | undefined;
 export interface ElementOptions {
