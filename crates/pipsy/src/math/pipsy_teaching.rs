@@ -2,6 +2,7 @@
 // Scene: Pipsy points at a whiteboard with a parabola and the caption y=x².
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Pipsy Teaching illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="pipsy-teaching" role="img" aria-labelledby="pipsy-teaching__t">
 <title id="pipsy-teaching__t">Pipsy teaching a parabola at the board</title>
 <style>

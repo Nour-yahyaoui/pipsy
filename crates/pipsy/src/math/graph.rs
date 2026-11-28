@@ -33,7 +33,13 @@ pub fn axes(left: f32, bottom: f32, right: f32, top: f32) -> String {
 /// Path data for a dashed guide/asymptote segment (the class supplies the
 /// `6 7` dash pattern in `--pipsy-secondary`).
 pub fn guide(x1: f32, y1: f32, x2: f32, y2: f32) -> String {
-    format!("M{a} {b}L{c} {d2}", a = num(x1), b = num(y1), c = num(x2), d2 = num(y2))
+    format!(
+        "M{a} {b}L{c} {d2}",
+        a = num(x1),
+        b = num(y1),
+        c = num(x2),
+        d2 = num(y2)
+    )
 }
 
 /// Sample a function into a smooth polyline path (round caps make the joints

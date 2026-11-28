@@ -2,6 +2,7 @@
 // Scene: universe rectangle, circles A and B, intersection in accent with the cap glyph, union glyph aside.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Sets Venn illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-sets-venn" role="img" aria-labelledby="math-sets-venn__t">
 <title id="math-sets-venn__t">Two overlapping sets with their intersection highlighted</title>
 <style>

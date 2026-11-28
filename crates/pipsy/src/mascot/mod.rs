@@ -23,23 +23,33 @@ pub const EYE_DX: f32 = 34.0;
 pub const EYE_DY: f32 = 28.0;
 /// Pupil radius.
 pub const EYE_R: f32 = 14.0;
-/// Highlight offset and radius relative to a pupil.
+/// Horizontal highlight offset relative to a pupil.
 pub const HIGHLIGHT_DX: f32 = -5.0;
+/// Vertical highlight offset relative to a pupil.
 pub const HIGHLIGHT_DY: f32 = -6.0;
+/// Highlight radius relative to a pupil.
 pub const HIGHLIGHT_R: f32 = 4.5;
-/// Blush radius and offset.
+/// Horizontal blush offset.
 pub const BLUSH_DX: f32 = 72.0;
+/// Vertical blush offset.
 pub const BLUSH_DY: f32 = 2.0;
+/// Blush radius.
 pub const BLUSH_R: f32 = 14.0;
-/// Antenna: line length above the body top and ball radius.
+/// Antenna line length above the body top.
 pub const ANTENNA_LINE: f32 = 32.0;
+/// Antenna ball radius.
 pub const ANTENNA_BALL_R: f32 = 16.0;
-/// Arm and foot ellipse geometry.
+/// Arm ellipse horizontal radius.
 pub const ARM_RX: f32 = 30.0;
+/// Arm ellipse vertical radius.
 pub const ARM_RY: f32 = 50.0;
+/// Foot ellipse horizontal offset.
 pub const FOOT_DX: f32 = 46.0;
+/// Foot ellipse vertical offset.
 pub const FOOT_DY: f32 = 160.0;
+/// Foot ellipse horizontal radius.
 pub const FOOT_RX: f32 = 32.0;
+/// Foot ellipse vertical radius.
 pub const FOOT_RY: f32 = 17.0;
 
 const PRIMARY: &str = "var(--pipsy-primary,#FF8A5B)";
@@ -220,8 +230,12 @@ mod tests {
     fn body_matches_the_canonical_pip_geometry() {
         let pip = Mascot::new(256.0, 296.0, 1.0, 5.0);
         let canonical = get("pip").expect("pip is registered");
-        assert!(canonical.svg().contains("<ellipse cx=\"256\" cy=\"296\" rx=\"148\" ry=\"158\""));
-        assert!(pip.body().contains("cx=\"256\" cy=\"296\" rx=\"148\" ry=\"158\""));
+        assert!(canonical
+            .svg()
+            .contains("<ellipse cx=\"256\" cy=\"296\" rx=\"148\" ry=\"158\""));
+        assert!(pip
+            .body()
+            .contains("cx=\"256\" cy=\"296\" rx=\"148\" ry=\"158\""));
         assert!(pip.body().contains("stroke-width=\"5\""));
     }
 
@@ -229,14 +243,20 @@ mod tests {
     fn antenna_sits_above_the_body() {
         let pip = Mascot::new(256.0, 296.0, 1.0, 5.0);
         // Canonical ball center: (256, 88) = 296 - 158 - 32 - 2 - 16.
-        assert!(pip.antenna().contains("<circle cx=\"256\" cy=\"88\" r=\"16\""));
+        assert!(pip
+            .antenna()
+            .contains("<circle cx=\"256\" cy=\"88\" r=\"16\""));
     }
 
     #[test]
     fn eyes_offset_with_the_gaze() {
         let pip = Mascot::new(256.0, 296.0, 1.0, 5.0);
-        assert!(pip.eyes(0.0, 0.0).contains("<circle cx=\"222\" cy=\"268\" r=\"14\""));
-        assert!(pip.eyes(8.0, -8.0).contains("<circle cx=\"230\" cy=\"260\" r=\"14\""));
+        assert!(pip
+            .eyes(0.0, 0.0)
+            .contains("<circle cx=\"222\" cy=\"268\" r=\"14\""));
+        assert!(pip
+            .eyes(8.0, -8.0)
+            .contains("<circle cx=\"230\" cy=\"260\" r=\"14\""));
     }
 
     #[test]

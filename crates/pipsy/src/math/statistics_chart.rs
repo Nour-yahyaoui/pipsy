@@ -2,6 +2,7 @@
 // Scene: histogram of a normal sample (mu=200, sigma=60) with 7 bars, Gaussian overlay and mean line.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Statistics Chart illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-statistics-chart" role="img" aria-labelledby="math-statistics-chart__t">
 <title id="math-statistics-chart__t">A histogram under a Gaussian curve with the mean marked</title>
 <style>

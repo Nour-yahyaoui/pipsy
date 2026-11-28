@@ -2,6 +2,7 @@
 // Scene: Pipsy tilted with a wavy mouth, sweat drop, two floating question marks and a scribble.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Pipsy Confused illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="pipsy-confused" role="img" aria-labelledby="pipsy-confused__t">
 <title id="pipsy-confused__t">Pipsy puzzled with question marks and a scribble</title>
 <style>

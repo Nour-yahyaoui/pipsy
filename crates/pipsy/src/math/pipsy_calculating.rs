@@ -2,6 +2,7 @@
 // Scene: Pipsy studying a floating scratchpad of 2+2; antenna pulses while the pad bobs.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Pipsy Calculating illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="pipsy-calculating" role="img" aria-labelledby="pipsy-calculating__t">
 <title id="pipsy-calculating__t">Pipsy calculating on a floating scratchpad</title>
 <style>

@@ -3,7 +3,7 @@
 All notable changes to Pipsy are documented here. This project follows
 semantic versioning.
 
-## Unreleased
+## 0.1.0 - 2026-11-28
 
 ### Added
 

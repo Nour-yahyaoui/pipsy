@@ -2,6 +2,7 @@
 // Scene: mint halo with a primary check drawing itself in while rays pop and stars twinkle.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Correct Answer illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="correct-answer" role="img" aria-labelledby="correct-answer__t">
 <title id="correct-answer__t">Check mark drawing itself in with a burst of rays</title>
 <style>

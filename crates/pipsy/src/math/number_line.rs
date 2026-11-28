@@ -2,6 +2,7 @@
 // Scene: ticks -5..5, interval [-2, 3): closed dot at -2, open at 3, two hop arcs from 0.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Number Line illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-number-line" role="img" aria-labelledby="math-number-line__t">
 <title id="math-number-line__t">The interval from minus two to three on a number line</title>
 <style>

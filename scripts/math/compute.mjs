@@ -3,7 +3,7 @@
 // (SVG const + unit tests) under crates/pipsy/src/math/. Coordinates are
 // computed, never eyeballed; curves come from lib.mjs, symbols from the
 // shared glyph table.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { glyph, glyphsRun, strokes } from './glyphs.mjs';
 import { baseCss, mathSvg } from './common.mjs';
@@ -16,6 +16,11 @@ import { registerStates } from './items-states.mjs';
 const ROOT = new URL('../../', import.meta.url).pathname;
 const OUT_DIR = join(ROOT, 'crates/pipsy/src/math');
 mkdirSync(OUT_DIR, { recursive: true });
+
+const TITLES = new Map(
+  JSON.parse(readFileSync(join(ROOT, 'metadata/collection.json'), 'utf8'))
+    .illustrations.map((i) => [i.name, i.title]),
+);
 
 const items = new Map();
 function item(name, def) {
@@ -36,6 +41,7 @@ function writeRust(name, def) {
     ...(def.notes || []),
     '// Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.',
     '#[rustfmt::skip]',
+    `/// ${TITLES.get(name) ?? name} illustration SVG markup.`,
     `pub const SVG: &str = r#"${def.svg.trim()}"#;`,
     '',
   ].join('\n');

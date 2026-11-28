@@ -3,6 +3,7 @@
 // Math: runner keyframes lie on the cubic M50 240C120 230 190 160 244 106 (<0.1px).
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Limit Approach illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-limit-approach" role="img" aria-labelledby="math-limit-approach__t">
 <title id="math-limit-approach__t">A curve getting closer and closer to a limit point</title>
 <style>

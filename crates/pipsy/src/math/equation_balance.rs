@@ -2,6 +2,7 @@
 // Scene: x + 2 = 5 as a balance: left pan holds x plus 2 cubes, right pan 5 cubes.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Equation Balance illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-equation-balance" role="img" aria-labelledby="math-equation-balance__t">
 <title id="math-equation-balance__t">A balance scale settling level with x plus 2 on one side</title>
 <style>

@@ -2,6 +2,7 @@
 // Scene: student at a desk, hand at chin, thought bubble with a lightbulb over head.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Student Thinking illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="student-thinking" role="img" aria-labelledby="student-thinking__t">
 <title id="student-thinking__t">Student pondering at a desk with a lightbulb bubble</title>
 <style>

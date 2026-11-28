@@ -2,6 +2,7 @@
 // Scene: student cheering with raised arms beside a starred A+ paper; confetti everywhere.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Exam Success illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="exam-success" role="img" aria-labelledby="exam-success__t">
 <title id="exam-success__t">Student celebrating an A plus exam paper with confetti</title>
 <style>

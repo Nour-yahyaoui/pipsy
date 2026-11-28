@@ -2,6 +2,7 @@
 // Scene: a lemniscate of Bernoulli (a = 62, center 100,100) with a traveling dash and a pulsing bead.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Infinity Loop illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="math-infinity-loop" role="img" aria-labelledby="math-infinity-loop__t">
 <title id="math-infinity-loop__t">An endless figure-eight loop with a bead</title>
 <style>

@@ -3,6 +3,7 @@
 // Math: screen slope = 0.75 * f'(x); 12 keyframes of translate + rotate.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Derivative as Tangent illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-derivative-tangent" role="img" aria-labelledby="math-derivative-tangent__t">
 <title id="math-derivative-tangent__t">A tangent line sliding along a curve</title>
 <style>

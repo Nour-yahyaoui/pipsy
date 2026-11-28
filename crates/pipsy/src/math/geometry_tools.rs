@@ -2,6 +2,7 @@
 // Scene: flat-lay of ruler, protractor, set square, compass with drawn arc, pencil.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Geometry Tools illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-geometry-tools" role="img" aria-labelledby="math-geometry-tools__t">
 <title id="math-geometry-tools__t">Ruler protractor set square compass and pencil flat lay</title>
 <style>

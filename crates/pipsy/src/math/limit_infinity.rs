@@ -2,6 +2,7 @@
 // Scene: y = 2 + 3/x flattening toward the dashed asymptote y = 2 as x grows.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Limit at Infinity illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-limit-infinity" role="img" aria-labelledby="math-limit-infinity__t">
 <title id="math-limit-infinity__t">A curve flattening toward a horizontal asymptote</title>
 <style>

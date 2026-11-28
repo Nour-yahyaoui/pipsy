@@ -30,7 +30,7 @@ had no Rust toolchain — `cargo` steps below can only run where Rust is
 installed. Everything else runs without it.)
 
 ```sh
-npm ci            # when devDependencies exist; plain `npm test` needs none today
+npm ci            # installs devDependencies (jsdom for the DOM/site suites)
 npm run generate
 npm run validate  # generator --check: generated outputs must match the sources
 npm test

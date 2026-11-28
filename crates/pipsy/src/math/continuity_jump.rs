@@ -3,6 +3,7 @@
 // right panel — jump discontinuity with open/closed dots, lifted pencil, coral cross.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Continuity and Jump illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-continuity-jump" role="img" aria-labelledby="math-continuity-jump__t">
 <title id="math-continuity-jump__t">Drawing without lifting the pencil versus jumping</title>
 <style>

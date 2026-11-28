@@ -2,6 +2,7 @@
 // Scene: z = 3 + 2i with projections, modulus vector, argument arc, conjugate 3 - 2i faint.
 // Change the builder in scripts/math/compute.mjs and regenerate; do not edit by hand.
 #[rustfmt::skip]
+/// Complex Plane illustration SVG markup.
 pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" class="math-complex-plane" role="img" aria-labelledby="math-complex-plane__t">
 <title id="math-complex-plane__t">The complex number three plus two i on the Argand plane</title>
 <style>
