@@ -1,6 +1,7 @@
 // Build the static landing page into site/dist (deterministic, no timestamps).
 // Consumes the same canonical sources as every other distribution:
-// site/src (hand-written) + packages/pipsy/catalog.json + crate illustrations.
+// site/src (hand-written) + packages/pipsy/catalog.json + crate illustrations +
+// actix-icons (npm) for 24x24 UI icons.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,9 +11,15 @@ const dist = join(root, 'site', 'dist');
 const src = join(root, 'site', 'src');
 const catalogPath = join(root, 'packages', 'pipsy', 'catalog.json');
 const artDir = join(root, 'crates', 'pipsy', 'illustrations');
+const actixIconsBundle = join(root, 'node_modules', 'actix-icons', 'dist', 'actix-icons.min.js');
+const actixIconsNotices = join(root, 'node_modules', 'actix-icons', 'THIRD_PARTY_NOTICES.md');
 
 if (!existsSync(catalogPath)) {
   console.error('packages/pipsy/catalog.json is missing — run `npm run generate` first.');
+  process.exit(1);
+}
+if (!existsSync(actixIconsBundle)) {
+  console.error('node_modules/actix-icons is missing — run `npm install` first.');
   process.exit(1);
 }
 
@@ -22,6 +29,8 @@ mkdirSync(join(dist, 'assets', 'illustrations'), { recursive: true });
 
 cpSync(src, dist, { recursive: true });
 writeFileSync(join(dist, 'assets', 'catalog.json'), catalog);
+cpSync(actixIconsBundle, join(dist, 'assets', 'actix-icons.min.js'));
+cpSync(actixIconsNotices, join(dist, 'assets', 'actix-icons-THIRD_PARTY_NOTICES.md'));
 
 let count = 0;
 for (const file of readdirSync(artDir).sort()) {
