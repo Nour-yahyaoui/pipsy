@@ -53,23 +53,46 @@ need **Rust 1.70+** with rustfmt/clippy; consumers of the published crate do
 not need Node or Python.
 
 ```sh
+npm install        # installs the dev tools used by the tests
 npm run generate   # validate all SVGs and regenerate every distribution
 npm run validate   # --check mode: fail if any generated output drifted
 npm test           # Python validator tests + JS distribution tests
 cargo test --workspace   # where a Rust toolchain is installed
 ```
 
-## Usage (planned)
+## The collection
 
-Once the first illustrations land, the APIs will mirror actix-icons:
+Twelve illustrations ship in the starter collection, one commit each:
+
+| name | categories | use it for |
+| --- | --- | --- |
+| `cat-nap` | characters, scenes | rest, pause, do-not-disturb |
+| `cloud-rain` | nature, scenes | weather, refresh, release notes |
+| `empty-inbox` | scenes, communication | zero messages, empty states |
+| `love-letter` | communication, scenes | thanks, feedback, valentines |
+| `not-found` | scenes, characters | 404, lost, missing (alias: `ghost`) |
+| `party-popper` | celebrations, characters | launches, milestones, confetti |
+| `pip` | characters | the mascot; hello, onboarding, empty prompts |
+| `potted-plant` | objects, nature | growth, patience, decorations |
+| `rocket` | objects, scenes | launches, startups, shipping |
+| `server-down` | scenes, objects | maintenance, downtime, errors |
+| `sunrise` | nature, scenes | mornings, fresh starts, onboarding |
+| `trophy` | celebrations, scenes | achievements, wins, congrats |
+
+## Usage
+
+The Rust API mirrors actix-icons (compile-time embedding; no toolchain
+verification was possible in the original dev sandbox — see RELEASE.md):
 
 ```rust
-use pipsy::{get, art};
+use pipsy::{art, get};
 
 let rocket = art::rocket();           // typed accessor
 let any = get("empty-inbox");         // kebab-case lookup -> Option<Illustration>
 println!("{}", rocket);               // raw SVG markup
 ```
+
+The JavaScript package covers ESM, CommonJS, a browser global and flat SVGs:
 
 ```html
 <script type="module">
@@ -78,7 +101,13 @@ println!("{}", rocket);               // raw SVG markup
 </script>
 ```
 
-Full guides arrive with the first release.
+```html
+<script src="https://cdn.jsdelivr.net/npm/pipsy/dist/global.js"></script>
+<i data-pipsy="empty-inbox" data-size="320"></i>
+<script>Pipsy.create();</script>
+```
+
+Nothing is published yet — see RELEASE.md for the release checklist.
 
 ## License
 

@@ -18,7 +18,17 @@ semantic versioning.
   generation of every distribution from the crate sources, with a `--check`
   mode, managed-file pruning and no timestamps.
 - `packages/pipsy` npm package, fully generated: ESM + CommonJS + TypeScript
-  declarations, flat SVG copies, `catalog.json`, `pipsy.css` palette custom
-  properties and per-illustration modules.
+  declarations, a browser global (`dist/global.js`), flat SVG copies,
+  `catalog.json`, `pipsy.css` palette custom properties and per-illustration
+  modules.
+- The starter collection: twelve illustrations across all six categories —
+  `cat-nap`, `cloud-rain`, `empty-inbox`, `love-letter`, `not-found`,
+  `party-popper`, `pip`, `potted-plant`, `rocket`, `server-down`, `sunrise`,
+  `trophy` — each validated against STYLE.md and visually reviewed at 512 px
+  and 256 px.
+- The `ghost` alias for `not-found`; aliases resolve in every distribution
+  (Rust `get`/accessors, JavaScript `get`, TypeScript name union).
+- DOM test suite (jsdom) covering `create()`, `element()`, the browser global
+  and per-illustration modules; drift-detection tests for the npm SVG copies.
 - Dual MIT / Apache-2.0 licensing (`LICENSE-MIT`, `LICENSE-APACHE`), release
   process documentation and empty-registry test suites (Python + JS).
