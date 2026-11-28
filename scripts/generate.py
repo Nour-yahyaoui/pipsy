@@ -1,0 +1,844 @@
+#!/usr/bin/env python3
+"""Validate Pipsy illustrations and deterministically generate every distribution.
+
+Single source of truth: crates/pipsy/illustrations/*.svg plus
+metadata/collection.json (both hand-maintained, one commit per illustration).
+Everything else in packages/pipsy and crates/pipsy/src/generated.rs is
+generated here — no manual copies, no timestamps, no network, no third-party
+Python modules.
+
+With --check, every managed output is compared instead of written; the command
+exits non-zero and lists drift when a generated file is missing, stale or
+orphaned.
+
+Validation enforces STYLE.md section 8: canvas, palette, ink strokes,
+element/attribute allowlists, path grammar and internal reference integrity.
+"""
+
+import argparse
+import json
+import math
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+NAME = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
+TAG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+NUMBER = r"[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?"
+FLOAT = re.compile(NUMBER + r"\Z")
+
+CANVAS = "512"
+VIEWBOX = "0 0 512 512"
+XMLNS = "http://www.w3.org/2000/svg"
+INK = "#2F2E41"
+STROKE_MIN = 4.0
+STROKE_MAX = 6.0
+
+# Palette hex -> (CSS custom property, friendly name). Order defines pipsy.css.
+PALETTE = {
+    "#FF8A5B": ("--pipsy-primary", "coral"),
+    "#FFC857": ("--pipsy-accent", "sunny yellow"),
+    "#6C8CFF": ("--pipsy-secondary", "periwinkle"),
+    "#7DD8B0": ("--pipsy-mint", "mint"),
+    "#2F2E41": ("--pipsy-ink", "dark ink"),
+    "#FFF6E9": ("--pipsy-cream", "cream"),
+    "#FFFFFF": ("--pipsy-white", "white"),
+}
+
+# Rust keywords (plus reserved identifiers) that get an `_art` suffix.
+KEYWORDS = set(
+    "as async await break const continue crate dyn else enum extern false fn for "
+    "if impl in let loop match mod move mut pub ref return self Self static struct "
+    "super trait true type unsafe use where while abstract become box do final "
+    "macro override priv typeof unsized virtual yield try gen".split()
+)
+
+ROOT_ATTRS = {"xmlns": XMLNS, "width": CANVAS, "height": CANVAS, "viewBox": VIEWBOX}
+# Optional inherited defaults on the root element; when present they must be
+# "round", so every stroked shape in the file gets rounded caps and joins.
+ROOT_INHERITED = {"stroke-linecap", "stroke-linejoin"}
+STROKE_ATTRS = ("stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray")
+PAINT_ATTRS = {
+    "fill",
+    "fill-rule",
+    "fill-opacity",
+    "stroke-opacity",
+    "opacity",
+    "clip-path",
+    "clip-rule",
+    "transform",
+    "id",
+}
+SHAPE_ATTRS = {
+    "path": {"d"},
+    "circle": {"cx", "cy", "r"},
+    "ellipse": {"cx", "cy", "rx", "ry"},
+    "rect": {"x", "y", "width", "height", "rx", "ry"},
+    "line": {"x1", "y1", "x2", "y2"},
+    "polyline": {"points"},
+    "polygon": {"points"},
+}
+SHAPE_ELEMENTS = frozenset(SHAPE_ATTRS)
+ALLOWED_ELEMENTS = SHAPE_ELEMENTS | {"svg", "g", "defs", "clipPath", "use"}
+NUMBER_ATTRS = {"cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "x2", "y1", "y2"}
+TRANSFORM_CMD = re.compile(r"(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^()]*)\)")
+
+MANAGED_TREES = ("packages/pipsy/illustrations", "packages/pipsy/dist/illustrations")
+
+
+class ValidationError(ValueError):
+    """Raised when artwork or metadata breaks a STYLE.md rule."""
+
+
+def require(condition, message):
+    if not condition:
+        raise ValidationError(message)
+
+
+def rust_name(name):
+    """Kebab-case to snake_case; Rust keywords get an `_art` suffix."""
+    value = name.replace("-", "_")
+    return value + "_art" if value in KEYWORDS else value
+
+
+def js(value):
+    """Deterministic JavaScript string/JSON literal."""
+    return json.dumps(value, separators=(",", ":"))
+
+
+# ---------------------------------------------------------------- path grammar
+
+
+def validate_path(data):
+    """Walk path command grammar; arc flags and finiteness (as actix-icons does)."""
+    data = data.strip()
+    require(data, "empty path data")
+    require(data[0] in ("M", "m"), "path must start with moveto")
+    arities = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7, "Z": 0}
+    i = 0
+
+    def skip(index):
+        while index < len(data) and data[index] in " ,\t\r\n":
+            index += 1
+        return index
+
+    while i < len(data):
+        command = data[i].upper()
+        require(command in arities, f"unknown path command {data[i]!r}")
+        i = skip(i + 1)
+        arity = arities[command]
+        if arity == 0:
+            require(i == len(data) or data[i].isalpha(), "numbers after closepath")
+            continue
+        groups = 0
+        while i < len(data) and not data[i].isalpha():
+            for argument in range(arity):
+                i = skip(i)
+                if command == "A" and argument in (3, 4):
+                    require(i < len(data) and data[i] in "01", "invalid arc flag")
+                    i += 1
+                else:
+                    number = re.match(NUMBER, data[i:])
+                    require(number is not None, f"wrong number of {command} arguments")
+                    value = number[0]
+                    i += len(value)
+                require(math.isfinite(float(value)), "non-finite path number")
+                if command == "A" and argument in (0, 1):
+                    require(float(value) >= 0, "negative arc radii")
+            groups += 1
+            i = skip(i)
+        require(groups > 0, f"missing {command} arguments")
+
+
+def validate_number(value, label, minimum=None, maximum=None):
+    require(FLOAT.match(value) is not None, f"{label} must be a number, got {value!r}")
+    number = float(value)
+    require(math.isfinite(number), f"{label} must be finite")
+    if minimum is not None:
+        require(number >= minimum, f"{label} must be >= {minimum}")
+    if maximum is not None:
+        require(number <= maximum, f"{label} must be <= {maximum}")
+
+
+def validate_transform(value, label):
+    body = value.strip()
+    require(body != "", f"{label} must not be empty")
+    consumed = 0
+    for match in TRANSFORM_CMD.finditer(body):
+        consumed += 1
+        for argument in re.split(r"[\s,]+", match.group(2).strip()):
+            if argument:
+                validate_number(argument, f"{label} argument")
+    require(consumed > 0, f"{label} has no valid transform command")
+    rebuilt = "".join(match.group(0) for match in TRANSFORM_CMD.finditer(body)).replace(" ", "")
+    require(rebuilt == body.replace(" ", ""), f"{label} contains unsupported syntax")
+
+
+# ------------------------------------------------------------- SVG validation
+
+
+def local_name(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+class Stroke:
+    """Inherited stroke state: (stroke, width, cap, join)."""
+
+    __slots__ = ("stroke", "width", "cap", "join")
+
+    def __init__(self, stroke, width, cap, join):
+        self.stroke = stroke
+        self.width = width
+        self.cap = cap
+        self.join = join
+
+
+def inherit_stroke(state, attrs):
+    """Apply local stroke attributes on top of an inherited (possibly None) state."""
+    return Stroke(
+        attrs.get("stroke", state.stroke if state else None),
+        attrs.get("stroke-width", state.width if state else None),
+        attrs.get("stroke-linecap", state.cap if state else None),
+        attrs.get("stroke-linejoin", state.join if state else None),
+    )
+
+
+def validate_svg(name, text):
+    """Validate one illustration against STYLE.md section 8. Raises ValueError."""
+    require(NAME.match(name) is not None, f"name {name!r} is not kebab-case")
+    require(text.startswith("<svg"), "file must start with the root <svg element")
+    require("\t" not in text and "\r" not in text, "no tabs or carriage returns allowed")
+    require(text.endswith("\n") and not text.endswith("\n\n"), "exactly one trailing newline required")
+    require("var(" not in text, "CSS var() is not allowed")
+    require("<script" not in text and "<style" not in text, "script/style elements are not allowed")
+    require("<text" not in text and "<image" not in text, "text/image elements are not allowed")
+    require("data:" not in text, "data URIs are not allowed")
+    require(
+        text.count("http://") == 1 and XMLNS in text,
+        "external URLs are not allowed (the xmlns declaration is the only URL)",
+    )
+
+    root = ET.fromstring(text)
+    require(local_name(root.tag) == "svg", "root element must be svg")
+    root_attrs = dict(root.attrib)
+    # ElementTree consumes the xmlns declaration; the raw-text check below
+    # guarantees it exists exactly once, so only paintable attrs live in attrib.
+    require(
+        set(root_attrs) <= (set(ROOT_ATTRS) - {"xmlns"}) | ROOT_INHERITED,
+        f"root attributes must be {sorted(ROOT_ATTRS)} plus optional {sorted(ROOT_INHERITED)}",
+    )
+    for key in ROOT_INHERITED & set(root_attrs):
+        require(root_attrs[key] == "round", f"root {key} must be round")
+    for key, expected in ROOT_ATTRS.items():
+        if key == "xmlns":
+            continue
+        require(root_attrs.get(key) == expected, f"root {key} must be {expected!r}")
+
+    ids = {}
+    refs = []
+    drawing_shapes = 0
+
+    def walk(element, stroke, fill, renderable):
+        nonlocal drawing_shapes
+        tag = local_name(element.tag)
+        require(tag in ALLOWED_ELEMENTS, f"element <{tag}> is not allowed")
+        attrs = dict(element.attrib)
+        label = f"<{tag}>"
+
+        if tag == "svg":
+            allowed = (set(ROOT_ATTRS) - {"xmlns"}) | ROOT_INHERITED
+        elif tag == "g":
+            allowed = PAINT_ATTRS | set(STROKE_ATTRS)
+        elif tag == "defs":
+            allowed = {"id"}
+        elif tag == "clipPath":
+            allowed = {"id"}
+        elif tag == "use":
+            allowed = {"href", "x", "y", "id"}
+        else:
+            allowed = SHAPE_ATTRS[tag] | PAINT_ATTRS | set(STROKE_ATTRS)
+        unexpected = set(attrs) - allowed
+        require(not unexpected, f"{label} has unsupported attributes: {sorted(unexpected)}")
+
+        if "id" in attrs:
+            require(attrs["id"] not in ids, f"duplicate id {attrs['id']!r}")
+            ids[attrs["id"]] = tag
+
+        if "transform" in attrs:
+            validate_transform(attrs["transform"], f"{label} transform")
+        for key in ("opacity", "fill-opacity", "stroke-opacity"):
+            if key in attrs:
+                validate_number(attrs[key], f"{label} {key}", minimum=0.0, maximum=1.0)
+        for key in NUMBER_ATTRS & set(attrs):
+            validate_number(attrs[key], f"{label} {key}")
+
+        if tag == "use":
+            href = attrs.get("href", "")
+            require(href.startswith("#") and len(href) > 1, "use href must be a local #id")
+            refs.append((href[1:], "use"))
+            for key in ("x", "y"):
+                if key in attrs:
+                    validate_number(attrs[key], f"use {key}")
+        if "clip-path" in attrs:
+            target = attrs["clip-path"]
+            require(target.startswith("url(#") and target.endswith(")"), "clip-path must be url(#id)")
+            refs.append((target[5:-1], "clip-path"))
+
+        child_stroke = inherit_stroke(stroke, attrs) if renderable else stroke
+        if tag in ("defs", "clipPath"):
+            child_renderable = False
+            child_fill = fill
+        elif tag in SHAPE_ELEMENTS:
+            child_renderable = renderable
+            child_fill = fill
+        else:
+            child_renderable = renderable
+            child_fill = attrs.get("fill", fill)
+
+        if tag in SHAPE_ELEMENTS:
+            if "d" in attrs:
+                validate_path(attrs["d"])
+            if "points" in attrs:
+                numbers = re.findall(NUMBER, attrs["points"])
+                require(
+                    numbers and len(numbers) % 2 == 0 and re.sub(rf"[\s,]|{NUMBER}", "", attrs["points"]) == "",
+                    "points must be numeric coordinate pairs",
+                )
+            if renderable:
+                drawing_shapes += 1
+                fill_value = attrs.get("fill", fill)
+                require(fill_value is not None, f"{label} needs a fill (directly or inherited)")
+                if fill_value != "none":
+                    require(
+                        fill_value in PALETTE,
+                        f"{label} fill {fill_value!r} is not in the palette",
+                    )
+                effective = child_stroke
+                if effective is not None and effective.stroke not in (None, "none"):
+                    require(effective.stroke == INK, f"{label} stroke must be ink {INK}")
+                    require(
+                        effective.width is not None
+                        and STROKE_MIN <= float(effective.width) <= STROKE_MAX,
+                        f"{label} stroke-width must be {STROKE_MIN:g}–{STROKE_MAX:g}",
+                    )
+                    require(effective.cap == "round", f"{label} stroke-linecap must be round")
+                    require(effective.join == "round", f"{label} stroke-linejoin must be round")
+                    if "stroke-dasharray" in attrs:
+                        dashes = attrs["stroke-dasharray"]
+                        if dashes != "none":
+                            require(
+                                all(FLOAT.match(part) for part in re.split(r"[\s,]+", dashes) if part),
+                                "stroke-dasharray must be numeric",
+                            )
+                if fill_value == "none":
+                    require(
+                        effective is not None
+                        and effective.stroke not in (None, "none"),
+                        f"{label} with fill=none must carry a visible ink stroke",
+                    )
+
+        for child in element:
+            walk(child, child_stroke, child_fill, child_renderable)
+
+    walk(root, inherit_stroke(None, root_attrs), None, True)
+    require(drawing_shapes > 0, "illustration must contain at least one drawn shape")
+
+    for target, kind in refs:
+        require(target in ids, f"{kind} references undefined id #{target}")
+        if kind == "clip-path":
+            require(ids[target] == "clipPath", f"clip-path must reference a clipPath, not #{target}")
+
+
+# ------------------------------------------------------------ collection data
+
+
+def load_collection():
+    path = ROOT / "metadata/collection.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    require(data.get("name") == "pipsy", "collection name must be pipsy")
+    require(data.get("title") == "Pipsy", "collection title must be Pipsy")
+    require(SEMVER.match(data.get("version", "")), "collection version must be X.Y.Z")
+    require(isinstance(data.get("description"), str) and data["description"], "description required")
+
+    palette = data.get("palette")
+    expected_palette = {css: hex for hex, (css, _) in PALETTE.items()}
+    require(palette == expected_palette, "collection palette must match the STYLE.md palette")
+
+    categories = data.get("categories")
+    require(isinstance(categories, list) and categories, "at least one category is required")
+    category_ids = set()
+    for category in categories:
+        require(NAME.match(category["id"]) is not None, f"category id {category['id']!r} invalid")
+        require(category["id"] not in category_ids, f"duplicate category {category['id']!r}")
+        require(isinstance(category.get("label"), str) and category["label"], f"{category['id']} needs a label")
+        require(
+            isinstance(category.get("description"), str) and category["description"],
+            f"{category['id']} needs a description",
+        )
+        category_ids.add(category["id"])
+
+    illustrations = []
+    previous = None
+    for entry in data.get("illustrations", []):
+        name = entry["name"]
+        require(NAME.match(name) is not None, f"illustration name {name!r} invalid")
+        require(previous is None or previous < name, "illustrations must be sorted by name")
+        previous = name
+        title = entry["title"]
+        require(isinstance(title, str) and title, f"{name} needs a title")
+        require('"' not in title and "\\" not in title, f"{name} title must avoid quotes/backslashes")
+        cats = entry["categories"]
+        require(isinstance(cats, list) and cats, f"{name} needs at least one category")
+        for slug in cats:
+            require(slug in category_ids, f"{name} references unknown category {slug!r}")
+        tags = entry.get("tags", [])
+        require(all(TAG.match(tag) for tag in tags), f"{name} tags must be lowercase kebab tokens")
+        require(len(set(tags)) == len(tags), f"{name} has duplicate tags")
+        illustrations.append({"name": name, "title": title, "categories": list(cats), "tags": list(tags)})
+
+    aliases = []
+    names = {item["name"] for item in illustrations}
+    for alias in data.get("aliases", []):
+        require(NAME.match(alias["from"]) is not None, "alias from-name invalid")
+        require(alias["from"] not in names, f"alias {alias['from']!r} collides with a canonical name")
+        require(alias["to"] in names, f"alias {alias['from']!r} points at unknown {alias['to']!r}")
+        aliases.append(alias)
+
+    # Manifest versions must agree with the collection version.
+    package_version = json.loads((ROOT / "packages/pipsy/package.json").read_text(encoding="utf-8"))["version"]
+    require(package_version == data["version"], "packages/pipsy/package.json version must match collection")
+    cargo = (ROOT / "crates/pipsy/Cargo.toml").read_text(encoding="utf-8")
+    cargo_version = re.search(r'^version = "([^"]+)"$', cargo, re.MULTILINE)
+    require(cargo_version and cargo_version.group(1) == data["version"], "crate version must match collection")
+
+    return data, illustrations, aliases, category_ids
+
+
+def load_svgs(illustrations):
+    directory = ROOT / "crates/pipsy/illustrations"
+    files = {path.stem: path for path in sorted(directory.glob("*.svg"))}
+    registered = {item["name"] for item in illustrations}
+    missing = registered - set(files)
+    require(not missing, f"missing SVG files for: {sorted(missing)}")
+    unregistered = set(files) - registered
+    require(not unregistered, f"unregistered SVG files: {sorted(unregistered)}")
+
+    assets = []
+    by_name = {item["name"]: item for item in illustrations}
+    for name, path in files.items():
+        text = path.read_text(encoding="utf-8")
+        validate_svg(name, text)
+        assets.append({**by_name[name], "svg": text})
+    return assets
+
+
+# ------------------------------------------------------------------- emission
+
+
+def rust_module(assets, aliases, version):
+    lines = ["// @generated by scripts/generate.py. Do not edit."]
+    lines.append("")
+    lines.append("/// All distinct illustrations, sorted by canonical name. Aliases are not counted.")
+    if assets:
+        lines.append("pub const ALL: &[crate::Illustration] = &[")
+        for asset in assets:
+            feature = asset["categories"][0]
+            categories = ", ".join(f'"{slug}"' for slug in asset["categories"])
+            lines.append(f"    #[cfg(feature = \"{feature}\")]")
+            lines.append(
+                "    crate::Illustration { "
+                f'name: "{asset["name"]}", title: "{asset["title"]}", '
+                f'svg: include_str!("../illustrations/{asset["name"]}.svg"), '
+                f"categories: &[{categories}] "
+                "},"
+            )
+        lines.append("];")
+    else:
+        lines.append("pub const ALL: &[crate::Illustration] = &[];")
+    lines.append("")
+    lines.append("/// Sorted canonical illustration names, aligned with `ALL`.")
+    if assets:
+        lines.append("pub const NAMES: &[&str] = &[")
+        for asset in assets:
+            lines.append(f"    #[cfg(feature = \"{asset['categories'][0]}\")]")
+            lines.append(f'    "{asset["name"]}",')
+        lines.append("];")
+    else:
+        lines.append("pub const NAMES: &[&str] = &[];")
+    lines.append("")
+    lines.append("/// Typed accessors, one const function per illustration. Kebab-case becomes")
+    lines.append("/// snake_case; Rust keywords get an `_art` suffix (e.g. `box_art`).")
+    lines.append("#[rustfmt::skip]")
+    lines.append("pub mod art {")
+    for asset in assets:
+        fn = rust_name(asset["name"])
+        lines.append(f"    /// The `{asset['name']}` illustration ({asset['title']}).")
+        lines.append("    #[inline]")
+        lines.append(f"    #[cfg(feature = \"{asset['categories'][0]}\")]")
+        lines.append(f'    pub const fn {fn}() -> crate::Illustration {{ super::ALL[super::slot("{asset["name"]}")] }}')
+    for alias in aliases:
+        target = next(asset for asset in assets if asset["name"] == alias["to"])
+        fn = rust_name(alias["from"])
+        lines.append(f"    /// The `{alias['from']}` illustration ({target['title']}); alias of `{alias['to']}`.")
+        lines.append("    #[inline]")
+        lines.append(f"    #[cfg(feature = \"{target['categories'][0]}\")]")
+        lines.append(f'    pub const fn {fn}() -> crate::Illustration {{ super::ALL[super::slot("{alias["to"]}")] }}')
+    lines.append("}")
+    if assets:
+        lines.append("")
+        lines.append("/// Const lower-bound index of `name` in `NAMES`; accessors pass canonical names.")
+        lines.append("/// `allow(dead_code)` keeps `--no-default-features` builds warning-free.")
+        lines.append("#[allow(dead_code)]")
+        lines.append("pub(crate) const fn slot(name: &str) -> usize {")
+        lines.append("    let mut lo = 0;")
+        lines.append("    let mut hi = NAMES.len();")
+        lines.append("    while lo < hi {")
+        lines.append("        let mid = (lo + hi) / 2;")
+        lines.append("        if name_lt(NAMES[mid], name) {")
+        lines.append("            lo = mid + 1;")
+        lines.append("        } else {")
+        lines.append("            hi = mid;")
+        lines.append("        }")
+        lines.append("    }")
+        lines.append("    lo")
+        lines.append("}")
+        lines.append("")
+        lines.append("const fn name_lt(a: &str, b: &str) -> bool {")
+        lines.append("    let (a, b) = (a.as_bytes(), b.as_bytes());")
+        lines.append("    let mut i = 0;")
+        lines.append("    while i < a.len() && i < b.len() {")
+        lines.append("        if a[i] != b[i] {")
+        lines.append("            return a[i] < b[i];")
+        lines.append("        }")
+        lines.append("        i += 1;")
+        lines.append("    }")
+        lines.append("    a.len() < b.len()")
+        lines.append("}")
+    lines.append("")
+    lines.append("pub(crate) fn resolve_alias(name: &str) -> &str {")
+    if aliases:
+        lines.append("    match name {")
+        for alias in sorted(aliases, key=lambda item: item["from"]):
+            lines.append(f'        "{alias["from"]}" => "{alias["to"]}",')
+        lines.append("        _ => name,")
+        lines.append("    }")
+    else:
+        lines.append("    name")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def script_exports(kind, assets, aliases, version):
+    """The JavaScript API, rendered for ESM, CommonJS or a browser global."""
+    entries = ",\n".join(
+        f"  {js(asset['name'])}: {js(asset['svg'])}" for asset in assets
+    )
+    registry = "const registry = {};\n" if not assets else f"const registry = {{\n{entries},\n}};\n"
+    alias_entries = ",\n".join(f"  {js(alias['from'])}: {js(alias['to'])}" for alias in aliases)
+    alias_map = "const aliases = {};\n" if not aliases else f"const aliases = {{\n{alias_entries},\n}};\n"
+    core = f"""{registry}{alias_map}
+const names = Object.freeze(Object.keys(registry).sort());
+const version = {js(version)};
+
+function get(name) {{
+  if (typeof name !== 'string') return undefined;
+  const key = Object.prototype.hasOwnProperty.call(aliases, name) ? aliases[name] : name;
+  return Object.prototype.hasOwnProperty.call(registry, key) ? registry[key] : undefined;
+}}
+
+function element(name, options = {{}}) {{
+  const svg = get(name);
+  if (svg === undefined || typeof document === 'undefined') return null;
+  const holder = document.createElement('template');
+  holder.innerHTML = svg.trim();
+  const node = holder.content.firstElementChild;
+  if (!node) return null;
+  const {{ size, label, className }} = options;
+  if (size !== undefined) {{
+    node.setAttribute('width', String(size));
+    node.setAttribute('height', String(size));
+  }}
+  if (label) {{
+    node.setAttribute('role', 'img');
+    node.setAttribute('aria-label', label);
+    node.removeAttribute('aria-hidden');
+  }} else if (!node.hasAttribute('aria-label')) {{
+    node.setAttribute('aria-hidden', 'true');
+  }}
+  if (className) node.setAttribute('class', className);
+  return node;
+}}
+
+function create({{ selector = '[data-pipsy]', size }} = {{}}) {{
+  if (typeof document === 'undefined') return 0;
+  let count = 0;
+  document.querySelectorAll(selector).forEach((node) => {{
+    if (node.getAttribute('data-pipsy-rendered') === 'true') return;
+    const label = node.getAttribute('aria-label') || undefined;
+    const svg = element(node.getAttribute('data-pipsy') || '', {{ size, label }});
+    if (!svg) return;
+    svg.setAttribute('data-pipsy-rendered', 'true');
+    node.replaceWith(svg);
+    count += 1;
+  }});
+  return count;
+}}
+"""
+    header = "// @generated by scripts/generate.py. Do not edit.\n"
+    if kind == "esm":
+        return header + core + "export { names, version, get, element, create };\n"
+    if kind == "global":
+        return (
+            header
+            + "'use strict';\n"
+            + "(function () {\n"
+            + core
+            + "globalThis.Pipsy = { names, version, get, element, create };\n"
+            + "})();\n"
+        )
+    return header + "'use strict';\n" + core + "module.exports = { names, version, get, element, create };\n"
+
+
+def typescript_types(assets, aliases):
+    lookup_names = sorted({asset["name"] for asset in assets} | {alias["from"] for alias in aliases})
+    if lookup_names:
+        union = " |\n  ".join(js(name) for name in lookup_names)
+    else:
+        union = "never"
+    names = (
+        "/** Canonical illustration names and supported aliases. Generated from SVG sources. */\n"
+        f"export type IllustrationName = {union};\n"
+    )
+    index = """// @generated by scripts/generate.py. Do not edit.
+import type { IllustrationName } from './names';
+
+export type { IllustrationName };
+export declare const names: readonly string[];
+export declare const version: string;
+export declare function get(name: IllustrationName | string): string | undefined;
+export interface ElementOptions {
+  /** Rendered width and height; the SVG keeps its intrinsic 512 otherwise. */
+  size?: number | string;
+  /** Accessible label; omit it for decorative artwork. */
+  label?: string;
+  /** Extra class on the root element. */
+  className?: string;
+}
+export interface CreateOptions {
+  /** Selector for placeholder elements. Defaults to `[data-pipsy]`. */
+  selector?: string;
+  /** Default size for rendered illustrations. */
+  size?: number | string;
+}
+export declare function element(name: IllustrationName | string, options?: ElementOptions): SVGSVGElement | null;
+export declare function create(options?: CreateOptions): number;
+"""
+    return names, index
+
+
+def package_readme(data, assets):
+    names = ", ".join(f"`{asset['name']}`" for asset in assets)
+    return f"""# pipsy (npm)
+
+**Big, friendly SVG illustrations for web apps. Zero runtime dependencies.**
+
+> Generated by `scripts/generate.py` from the Rust crate sources — do not edit
+> by hand. The full documentation lives in the repository README.
+
+## Install
+
+```sh
+npm install pipsy
+```
+
+## ESM / TypeScript
+
+```js
+import {{ create, get, element }} from 'pipsy';
+
+create(); // renders every <i data-pipsy="rocket"></i> on the page
+const svg = get('rocket'); // raw SVG string, SSR-safe; undefined if missing
+const node = element('rocket', {{ size: 320, label: 'Rocket' }});
+```
+
+## CommonJS
+
+```js
+const {{ get }} = require('pipsy');
+```
+
+## Plain HTML — no build step
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/pipsy@{data['version']}/dist/global.js"></script>
+<i data-pipsy="rocket"></i>
+<i data-pipsy="empty-inbox" data-size="320" aria-label="Nothing here"></i>
+<script>
+  Pipsy.create();
+</script>
+```
+
+## Files
+
+- `dist/index.js` / `dist/index.cjs` / `dist/index.d.ts` — the full API
+- `dist/global.js` — browser global (`Pipsy`), also served by jsDelivr/unpkg
+- `illustrations/<name>.svg` — flat SVGs for `<img>`, CSS or direct fetch
+- `dist/illustrations/<name>.js` — per-illustration ES modules
+  (`import rocket from 'pipsy/dist/illustrations/rocket.js'`)
+- `catalog.json` — names, titles, categories, tags, palette, aliases
+- `pipsy.css` — the palette as CSS custom properties (`--pipsy-primary`,
+  `--pipsy-accent`, `--pipsy-secondary`, `--pipsy-mint`, `--pipsy-ink`,
+  `--pipsy-cream`, `--pipsy-white`)
+
+## Accessibility
+
+Illustrations are decorative by default (`aria-hidden="true"`). When the art
+carries meaning, pass a label: `element('rocket', {{ label: 'Rocket' }})` or
+keep the `aria-label` on your `<i data-pipsy>` placeholder.
+
+## The collection
+
+{data['version']} ships {len(assets)} illustrations: {names}.
+
+License: MIT or Apache-2.0, at your option.
+"""
+
+
+def pipsy_css():
+    lines = [
+        "/* Pipsy default palette as CSS custom properties.",
+        "   Generated by scripts/generate.py. Do not edit. */",
+        ":root {",
+    ]
+    for hex, (css, friendly) in PALETTE.items():
+        lines.append(f"  {css}: {hex}; /* {friendly} */")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def build_outputs(data, illustrations, aliases, assets):
+    version = data["version"]
+    out = {}
+
+    out["crates/pipsy/src/generated.rs"] = rust_module(assets, aliases, version).encode("utf-8")
+    for license in ("LICENSE-MIT", "LICENSE-APACHE"):
+        payload = (ROOT / license).read_bytes()
+        out[f"crates/pipsy/{license}"] = payload
+        out[f"packages/pipsy/{license}"] = payload
+
+    for asset in assets:
+        payload = asset["svg"].encode("utf-8")
+        out[f"packages/pipsy/illustrations/{asset['name']}.svg"] = payload
+        out[f"packages/pipsy/dist/illustrations/{asset['name']}.js"] = (
+            f"// @generated by scripts/generate.py. Do not edit.\nexport default {js(asset['svg'])};\n"
+        ).encode("utf-8")
+
+    out["packages/pipsy/dist/index.js"] = script_exports("esm", assets, aliases, version).encode("utf-8")
+    out["packages/pipsy/dist/index.cjs"] = script_exports("cjs", assets, aliases, version).encode("utf-8")
+    out["packages/pipsy/dist/global.js"] = script_exports("global", assets, aliases, version).encode("utf-8")
+    names_dts, index_dts = typescript_types(assets, aliases)
+    out["packages/pipsy/dist/names.d.ts"] = names_dts.encode("utf-8")
+    out["packages/pipsy/dist/index.d.ts"] = index_dts.encode("utf-8")
+    out["packages/pipsy/pipsy.css"] = pipsy_css().encode("utf-8")
+    out["packages/pipsy/README.md"] = package_readme(data, assets).encode("utf-8")
+
+    alias_map = {alias["from"]: alias["to"] for alias in aliases}
+    catalog = {
+        "name": data["name"],
+        "title": data["title"],
+        "version": version,
+        "description": data["description"],
+        "palette": {css: hex for hex, (css, _) in PALETTE.items()},
+        "categories": data["categories"],
+        "illustrations": illustrations,
+        "aliases": alias_map,
+    }
+    out["packages/pipsy/catalog.json"] = (json.dumps(catalog, indent=2) + "\n").encode("utf-8")
+
+    index = {
+        "name": data["name"],
+        "title": data["title"],
+        "version": version,
+        "count": len(assets),
+        "categories": {category["id"]: {"label": category["label"], "description": category["description"]} for category in data["categories"]},
+        "illustrations": {
+            asset["name"]: {"title": asset["title"], "categories": asset["categories"], "tags": asset["tags"]}
+            for asset in assets
+        },
+        "aliases": alias_map,
+    }
+    out["metadata/index.json"] = (json.dumps(index, indent=2) + "\n").encode("utf-8")
+    return out
+
+
+def synchronize(out, check):
+    drift = []
+    for relative in sorted(out):
+        path = ROOT / relative
+        want = out[relative]
+        if check:
+            if not path.exists() or path.read_bytes() != want:
+                drift.append(relative)
+        elif path.exists() and path.read_bytes() == want:
+            continue
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(want)
+
+    for tree in MANAGED_TREES:
+        directory = ROOT / tree
+        if not directory.exists():
+            continue
+        for path in sorted(directory.rglob("*")):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(ROOT).as_posix()
+            if relative in out:
+                continue
+            if check:
+                drift.append(f"{relative} (orphan)")
+            else:
+                path.unlink()
+    return drift
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare managed outputs instead of writing")
+    args = parser.parse_args()
+
+    data, illustrations, aliases, _ = load_collection()
+    assets = load_svgs(illustrations)
+    out = build_outputs(data, illustrations, aliases, assets)
+    drift = synchronize(out, args.check)
+
+    if args.check:
+        if drift:
+            print("Drift detected between sources and generated outputs:")
+            for relative in drift:
+                print(f"  - {relative}")
+            print("Run `npm run generate` to regenerate.")
+            return 1
+        print(
+            f"Checked {len(out)} managed outputs: all match. "
+            f"Validated {len(assets)} illustration(s), {len(aliases)} alias(es), "
+            f"{len(data['categories'])} categories."
+        )
+        return 0
+
+    print(
+        f"Validated {len(assets)} illustration(s), {len(aliases)} alias(es) and "
+        f"{len(data['categories'])} categories; wrote {len(out)} managed files."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except ValidationError as error:
+        print(f"error: {error}", file=sys.stderr)
+        sys.exit(1)

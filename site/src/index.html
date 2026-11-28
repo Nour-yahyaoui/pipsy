@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipsy — big, friendly illustrations for web apps</title>
+  <meta name="description" content="Pipsy is a library of large, cute, colorful SVG illustrations — scenes, characters and objects for empty states, onboarding, auth pages and celebrations. Rust crate + npm package.">
+  <link rel="icon" type="image/svg+xml" href="assets/illustrations/pip.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <img src="assets/illustrations/pip.svg" alt="" width="44" height="44">
+      <span>Pipsy</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#gallery">Collection</a>
+      <a href="#palette">Palette</a>
+      <a href="#usage">Usage</a>
+      <a href="https://github.com/Nour-yahyaoui/pipsy">GitHub</a>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">The big-scenes sibling of <a href="https://github.com/Nour-yahyaoui/actix-icons">actix-icons</a></p>
+        <h1>Big, friendly illustrations for web apps.</h1>
+        <p class="lede">
+          Cute 2D SVG scenes and characters with soft flat colors and rounded ink
+          strokes — for empty states, onboarding, 404s and celebrations.
+          A dependency-free Rust crate, an npm package and a palette that plays
+          nice with your UI.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#gallery">Browse the collection</a>
+          <a class="btn btn-ghost" href="#usage">Get started</a>
+        </div>
+        <p class="hero-meta"><span id="hero-count">…</span> illustrations · 512 × 512 SVG · MIT OR Apache-2.0</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/illustrations/pip.svg" alt="" width="360" height="360">
+      </div>
+    </section>
+
+    <section id="palette" class="palette">
+      <h2>A palette that fits right in</h2>
+      <p>Every drawing uses the same seven colors, exposed as CSS custom properties via <code>pipsy.css</code>.</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <h2>The collection</h2>
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr-only">Search illustrations</span>
+          <input id="search" type="search" placeholder="Search: rocket, 404, sleep…" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      </div>
+      <p class="count" id="count" role="status"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="usage" class="usage">
+      <h2>Drop it in</h2>
+      <div class="code-cards">
+        <article class="code-card">
+          <header><span>Plain HTML</span><button class="copy-btn" data-copy-target="code-html" type="button">Copy</button></header>
+          <pre id="code-html"><code>&lt;script src="https://cdn.jsdelivr.net/npm/pipsy/dist/global.js"&gt;&lt;/script&gt;
+&lt;i data-pipsy="rocket"&gt;&lt;/i&gt;
+&lt;i data-pipsy="empty-inbox" data-size="320" aria-label="Nothing here"&gt;&lt;/i&gt;
+&lt;script&gt;Pipsy.create();&lt;/script&gt;</code></pre>
+        </article>
+        <article class="code-card">
+          <header><span>ESM / TypeScript</span><button class="copy-btn" data-copy-target="code-esm" type="button">Copy</button></header>
+          <pre id="code-esm"><code>import { create, get, element } from 'pipsy';
+
+create();                    // render every &lt;i data-pipsy&gt;
+const svg = get('rocket');   // raw SVG string, SSR-safe
+const node = element('pip', { size: 320, label: 'Pip' });</code></pre>
+        </article>
+        <article class="code-card">
+          <header><span>Rust</span><button class="copy-btn" data-copy-target="code-rust" type="button">Copy</button></header>
+          <pre id="code-rust"><code>use pipsy::{art, get};
+
+let rocket = art::rocket();        // typed accessor
+let scene = get("empty-inbox");    // kebab-case lookup
+print!("{rocket}");                // raw SVG markup</code></pre>
+        </article>
+      </div>
+      <p class="usage-note">
+        Install once: <code>npm install pipsy</code> or <code>cargo add pipsy</code> (once published).
+        Every illustration is also a plain file: <code>pipsy/illustrations/rocket.svg</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Made by <a href="https://github.com/Nour-yahyaoui">Nour Yahyaoui</a> —
+      the big-scenes sibling of <a href="https://github.com/Nour-yahyaoui/actix-icons">actix-icons</a>.
+      <span id="footer-count"></span>
+    </p>
+    <p>Dual-licensed MIT OR Apache-2.0. All artwork is original.</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

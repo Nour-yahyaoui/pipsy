@@ -1,0 +1,213 @@
+{
+  "name": "pipsy",
+  "title": "Pipsy",
+  "version": "0.1.0",
+  "count": 12,
+  "categories": {
+    "characters": {
+      "label": "Characters",
+      "description": "Mascots, people and friendly creatures with big heads and big eyes."
+    },
+    "scenes": {
+      "label": "Scenes",
+      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
+    },
+    "objects": {
+      "label": "Objects",
+      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
+    },
+    "nature": {
+      "label": "Nature",
+      "description": "Weather, plants, landscapes and little bits of the outdoors."
+    },
+    "celebrations": {
+      "label": "Celebrations",
+      "description": "Parties, achievements, confetti and small moments of joy."
+    },
+    "communication": {
+      "label": "Communication",
+      "description": "Mail, chat bubbles, notifications and messages."
+    }
+  },
+  "illustrations": {
+    "cat-nap": {
+      "title": "Cat Nap",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "tags": [
+        "cat",
+        "sleep",
+        "nap",
+        "rest",
+        "zzz",
+        "cozy",
+        "pause"
+      ]
+    },
+    "cloud-rain": {
+      "title": "Cloud with Rain",
+      "categories": [
+        "nature",
+        "scenes"
+      ],
+      "tags": [
+        "cloud",
+        "rain",
+        "weather",
+        "sad-but-ok",
+        "refresh",
+        "release"
+      ]
+    },
+    "empty-inbox": {
+      "title": "Empty Inbox",
+      "categories": [
+        "scenes",
+        "communication"
+      ],
+      "tags": [
+        "mail",
+        "empty",
+        "inbox",
+        "messages",
+        "zero"
+      ]
+    },
+    "love-letter": {
+      "title": "Love Letter",
+      "categories": [
+        "communication",
+        "scenes"
+      ],
+      "tags": [
+        "love",
+        "heart",
+        "mail",
+        "valentine",
+        "message",
+        "thanks"
+      ]
+    },
+    "not-found": {
+      "title": "Not Found Ghost",
+      "categories": [
+        "scenes",
+        "characters"
+      ],
+      "tags": [
+        "404",
+        "error",
+        "lost",
+        "ghost",
+        "missing",
+        "empty"
+      ]
+    },
+    "party-popper": {
+      "title": "Party Popper",
+      "categories": [
+        "celebrations",
+        "characters"
+      ],
+      "tags": [
+        "party",
+        "confetti",
+        "celebrate",
+        "launch",
+        "birthday",
+        "yay"
+      ]
+    },
+    "pip": {
+      "title": "Pip the Mascot",
+      "categories": [
+        "characters"
+      ],
+      "tags": [
+        "mascot",
+        "hello",
+        "welcome",
+        "onboarding",
+        "greeting"
+      ]
+    },
+    "potted-plant": {
+      "title": "Potted Plant",
+      "categories": [
+        "objects",
+        "nature"
+      ],
+      "tags": [
+        "plant",
+        "growth",
+        "green",
+        "pot",
+        "leaf"
+      ]
+    },
+    "rocket": {
+      "title": "Rocket",
+      "categories": [
+        "objects",
+        "scenes"
+      ],
+      "tags": [
+        "launch",
+        "startup",
+        "ship",
+        "space",
+        "deploy"
+      ]
+    },
+    "server-down": {
+      "title": "Server Down",
+      "categories": [
+        "scenes",
+        "objects"
+      ],
+      "tags": [
+        "server",
+        "error",
+        "maintenance",
+        "sleep",
+        "offline",
+        "downtime"
+      ]
+    },
+    "sunrise": {
+      "title": "Sunrise",
+      "categories": [
+        "nature",
+        "scenes"
+      ],
+      "tags": [
+        "sun",
+        "morning",
+        "hills",
+        "dawn",
+        "good-morning",
+        "fresh-start"
+      ]
+    },
+    "trophy": {
+      "title": "Trophy",
+      "categories": [
+        "celebrations",
+        "scenes"
+      ],
+      "tags": [
+        "win",
+        "award",
+        "achievement",
+        "success",
+        "congrats",
+        "star"
+      ]
+    }
+  },
+  "aliases": {
+    "ghost": "not-found"
+  }
+}

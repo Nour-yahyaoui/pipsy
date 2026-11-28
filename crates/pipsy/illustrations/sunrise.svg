@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="256" cy="470" rx="170" ry="14" fill="#2F2E41" opacity="0.12"/>
+  <circle cx="256" cy="250" r="70" fill="#FF8A5B" stroke="#2F2E41" stroke-width="5"/>
+  <ellipse cx="256" cy="154" rx="5.5" ry="15" fill="#FFC857" stroke="none"/>
+  <ellipse cx="304" cy="167" rx="5.5" ry="15" fill="#FFC857" stroke="none" transform="rotate(30 304 167)"/>
+  <ellipse cx="208" cy="167" rx="5.5" ry="15" fill="#FFC857" stroke="none" transform="rotate(-30 208 167)"/>
+  <ellipse cx="339" cy="202" rx="5.5" ry="15" fill="#FFC857" stroke="none" transform="rotate(60 339 202)"/>
+  <ellipse cx="173" cy="202" rx="5.5" ry="15" fill="#FFC857" stroke="none" transform="rotate(-60 173 202)"/>
+  <circle cx="234" cy="234" r="10" fill="#2F2E41" stroke="none"/>
+  <circle cx="278" cy="234" r="10" fill="#2F2E41" stroke="none"/>
+  <circle cx="231" cy="230" r="3.5" fill="#FFFFFF" stroke="none"/>
+  <circle cx="275" cy="230" r="3.5" fill="#FFFFFF" stroke="none"/>
+  <path d="M240 262 Q 256 278 272 262" fill="none" stroke="#2F2E41" stroke-width="5"/>
+  <circle cx="212" cy="256" r="9" fill="#FFFFFF" opacity="0.35" stroke="none"/>
+  <circle cx="300" cy="256" r="9" fill="#FFFFFF" opacity="0.35" stroke="none"/>
+  <ellipse cx="150" cy="430" rx="190" ry="120" fill="#7DD8B0" stroke="#2F2E41" stroke-width="5"/>
+  <ellipse cx="384" cy="436" rx="200" ry="120" fill="#6C8CFF" stroke="#2F2E41" stroke-width="5"/>
+  <ellipse cx="150" cy="430" rx="190" ry="120" fill="#7DD8B0" stroke="none"/>
+  <ellipse cx="384" cy="436" rx="200" ry="120" fill="#6C8CFF" stroke="none"/>
+  <circle cx="120" cy="392" r="7" fill="#FFFFFF" stroke="none"/>
+  <circle cx="120" cy="392" r="3" fill="#FFC857" stroke="none"/>
+  <circle cx="430" cy="404" r="7" fill="#FFF6E9" stroke="none"/>
+  <circle cx="430" cy="404" r="3" fill="#FF8A5B" stroke="none"/>
+  <circle cx="336" cy="440" r="6" fill="#FFF6E9" stroke="none"/>
+  <circle cx="336" cy="440" r="2.5" fill="#FFC857" stroke="none"/>
+</svg>

@@ -1,0 +1,240 @@
+{
+  "name": "pipsy",
+  "title": "Pipsy",
+  "version": "0.1.0",
+  "description": "Big, friendly 2D SVG illustrations for web apps: large scenes and characters with soft flat colors and rounded ink strokes.",
+  "palette": {
+    "--pipsy-primary": "#FF8A5B",
+    "--pipsy-accent": "#FFC857",
+    "--pipsy-secondary": "#6C8CFF",
+    "--pipsy-mint": "#7DD8B0",
+    "--pipsy-ink": "#2F2E41",
+    "--pipsy-cream": "#FFF6E9",
+    "--pipsy-white": "#FFFFFF"
+  },
+  "categories": [
+    {
+      "id": "characters",
+      "label": "Characters",
+      "description": "Mascots, people and friendly creatures with big heads and big eyes."
+    },
+    {
+      "id": "scenes",
+      "label": "Scenes",
+      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
+    },
+    {
+      "id": "objects",
+      "label": "Objects",
+      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
+    },
+    {
+      "id": "nature",
+      "label": "Nature",
+      "description": "Weather, plants, landscapes and little bits of the outdoors."
+    },
+    {
+      "id": "celebrations",
+      "label": "Celebrations",
+      "description": "Parties, achievements, confetti and small moments of joy."
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "description": "Mail, chat bubbles, notifications and messages."
+    }
+  ],
+  "illustrations": [
+    {
+      "name": "cat-nap",
+      "title": "Cat Nap",
+      "categories": [
+        "characters",
+        "scenes"
+      ],
+      "tags": [
+        "cat",
+        "sleep",
+        "nap",
+        "rest",
+        "zzz",
+        "cozy",
+        "pause"
+      ]
+    },
+    {
+      "name": "cloud-rain",
+      "title": "Cloud with Rain",
+      "categories": [
+        "nature",
+        "scenes"
+      ],
+      "tags": [
+        "cloud",
+        "rain",
+        "weather",
+        "sad-but-ok",
+        "refresh",
+        "release"
+      ]
+    },
+    {
+      "name": "empty-inbox",
+      "title": "Empty Inbox",
+      "categories": [
+        "scenes",
+        "communication"
+      ],
+      "tags": [
+        "mail",
+        "empty",
+        "inbox",
+        "messages",
+        "zero"
+      ]
+    },
+    {
+      "name": "love-letter",
+      "title": "Love Letter",
+      "categories": [
+        "communication",
+        "scenes"
+      ],
+      "tags": [
+        "love",
+        "heart",
+        "mail",
+        "valentine",
+        "message",
+        "thanks"
+      ]
+    },
+    {
+      "name": "not-found",
+      "title": "Not Found Ghost",
+      "categories": [
+        "scenes",
+        "characters"
+      ],
+      "tags": [
+        "404",
+        "error",
+        "lost",
+        "ghost",
+        "missing",
+        "empty"
+      ]
+    },
+    {
+      "name": "party-popper",
+      "title": "Party Popper",
+      "categories": [
+        "celebrations",
+        "characters"
+      ],
+      "tags": [
+        "party",
+        "confetti",
+        "celebrate",
+        "launch",
+        "birthday",
+        "yay"
+      ]
+    },
+    {
+      "name": "pip",
+      "title": "Pip the Mascot",
+      "categories": [
+        "characters"
+      ],
+      "tags": [
+        "mascot",
+        "hello",
+        "welcome",
+        "onboarding",
+        "greeting"
+      ]
+    },
+    {
+      "name": "potted-plant",
+      "title": "Potted Plant",
+      "categories": [
+        "objects",
+        "nature"
+      ],
+      "tags": [
+        "plant",
+        "growth",
+        "green",
+        "pot",
+        "leaf"
+      ]
+    },
+    {
+      "name": "rocket",
+      "title": "Rocket",
+      "categories": [
+        "objects",
+        "scenes"
+      ],
+      "tags": [
+        "launch",
+        "startup",
+        "ship",
+        "space",
+        "deploy"
+      ]
+    },
+    {
+      "name": "server-down",
+      "title": "Server Down",
+      "categories": [
+        "scenes",
+        "objects"
+      ],
+      "tags": [
+        "server",
+        "error",
+        "maintenance",
+        "sleep",
+        "offline",
+        "downtime"
+      ]
+    },
+    {
+      "name": "sunrise",
+      "title": "Sunrise",
+      "categories": [
+        "nature",
+        "scenes"
+      ],
+      "tags": [
+        "sun",
+        "morning",
+        "hills",
+        "dawn",
+        "good-morning",
+        "fresh-start"
+      ]
+    },
+    {
+      "name": "trophy",
+      "title": "Trophy",
+      "categories": [
+        "celebrations",
+        "scenes"
+      ],
+      "tags": [
+        "win",
+        "award",
+        "achievement",
+        "success",
+        "congrats",
+        "star"
+      ]
+    }
+  ],
+  "aliases": {
+    "ghost": "not-found"
+  }
+}
