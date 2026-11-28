@@ -30,6 +30,7 @@ npm ci            # when devDependencies exist; plain `npm test` needs none toda
 npm run generate
 npm run validate  # generator --check: generated outputs must match the sources
 npm test
+npm run build:site
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo check --workspace
