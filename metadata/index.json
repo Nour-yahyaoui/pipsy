@@ -1,0 +1,34 @@
+{
+  "name": "pipsy",
+  "title": "Pipsy",
+  "version": "0.1.0",
+  "count": 0,
+  "categories": {
+    "characters": {
+      "label": "Characters",
+      "description": "Mascots, people and friendly creatures with big heads and big eyes."
+    },
+    "scenes": {
+      "label": "Scenes",
+      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
+    },
+    "objects": {
+      "label": "Objects",
+      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
+    },
+    "nature": {
+      "label": "Nature",
+      "description": "Weather, plants, landscapes and little bits of the outdoors."
+    },
+    "celebrations": {
+      "label": "Celebrations",
+      "description": "Parties, achievements, confetti and small moments of joy."
+    },
+    "communication": {
+      "label": "Communication",
+      "description": "Mail, chat bubbles, notifications and messages."
+    }
+  },
+  "illustrations": {},
+  "aliases": {}
+}

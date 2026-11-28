@@ -1,0 +1,122 @@
+"""Validator unit tests for scripts/generate.py (STYLE.md section 8)."""
+
+import importlib.util
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("pipsy_generate", ROOT / "scripts" / "generate.py")
+generate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(generate)
+
+VALID = """<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g stroke="#2F2E41" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="120" fill="#FF8A5B"/>
+    <circle cx="220" cy="230" r="18" fill="#2F2E41" stroke="none"/>
+    <path d="M220 320 Q 256 350 292 320" fill="none"/>
+  </g>
+</svg>
+"""
+
+
+class NamingTests(unittest.TestCase):
+    def test_rust_names(self):
+        self.assertEqual(generate.rust_name("rocket"), "rocket")
+        self.assertEqual(generate.rust_name("sun-rays"), "sun_rays")
+        self.assertEqual(generate.rust_name("box"), "box_art")
+        self.assertEqual(generate.rust_name("type"), "type_art")
+
+    def test_kebab_pattern(self):
+        for good in ("rocket", "empty-inbox", "sunrise-cat", "a1-b2"):
+            self.assertIsNotNone(generate.NAME.match(good))
+        for bad in ("Rocket", "rocket-", "-rocket", "rocket--cat", "", "rockét", "rocket.svg"):
+            self.assertIsNone(generate.NAME.match(bad))
+
+
+class SvgValidationTests(unittest.TestCase):
+    def validate(self, svg):
+        generate.validate_svg("probe", svg)
+
+    def test_valid_minimal_illustration_passes(self):
+        self.validate(VALID)
+
+    def test_canvas_is_immutable(self):
+        for change in ('width="256"', 'height="256"', 'viewBox="0 0 256 256"'):
+            self.assertRaises(ValueError, self.validate, VALID.replace('width="512" height="512" viewBox="0 0 512 512"', change))
+
+    def test_foreign_hex_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("#FF8A5B", "#FF0000"))
+
+    def test_lowercase_hex_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("#FF8A5B", "#ff8a5b"))
+
+    def test_thin_stroke_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace('stroke-width="5"', 'stroke-width="2"'))
+
+    def test_miter_join_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace('stroke-linejoin="round"', 'stroke-linejoin="miter"'))
+
+    def test_non_ink_stroke_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace('stroke="#2F2E41"', 'stroke="#FF8A5B"'))
+
+    def test_gradient_rejected(self):
+        svg = VALID.replace(
+            "</svg>",
+            "<defs><linearGradient id=\"g\"><stop offset=\"0\"/></linearGradient></defs></svg>",
+        )
+        self.assertRaises(ValueError, self.validate, svg)
+
+    def test_text_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("</svg>", "<text>hi</text></svg>"))
+
+    def test_class_attribute_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("<g ", '<g class="x" '))
+
+    def test_external_url_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("</svg>", '<g id="x" clip-path="url(#y)"/></svg>'))
+
+    def test_var_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("#FF8A5B", "var(--pipsy-primary, #FF8A5B)"))
+
+    def test_missing_fill_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace(' fill="#FF8A5B"', ""))
+
+    def test_dangling_use_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("</svg>", '<use href="#nope"/></svg>'))
+
+    def test_bad_path_command_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("M220 320", "X220 320"))
+
+    def test_duplicate_id_rejected(self):
+        svg = VALID.replace(
+            "</svg>",
+            '<defs><clipPath id="a"><rect width="10" height="10"/></clipPath>'
+            '<clipPath id="a"><rect width="10" height="10"/></clipPath></defs></svg>',
+        )
+        self.assertRaises(ValueError, self.validate, svg)
+
+    def test_clip_path_must_reference_clippath(self):
+        svg = VALID.replace(
+            "</svg>",
+            '<defs><g id="a"/></defs><g clip-path="url(#a)"><circle r="10" fill="#FF8A5B"/></g></svg>',
+        )
+        self.assertRaises(ValueError, self.validate, svg)
+
+    def test_invisible_shape_rejected(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace(' fill="none"', ' fill="none" stroke="none"'))
+
+    def test_no_newlines_or_tabs(self):
+        self.assertRaises(ValueError, self.validate, VALID.replace("\n", "\r\n"))
+        self.assertRaises(ValueError, self.validate, VALID.replace("<g ", "<g\t"))
+
+
+class CollectionRuleTests(unittest.TestCase):
+    def test_palette_table_is_the_source_of_truth(self):
+        self.assertEqual(
+            {css: hex for hex, (css, _) in generate.PALETTE.items()},
+            generate.load_collection()[0]["palette"],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
