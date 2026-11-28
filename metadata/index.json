@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 4,
+  "count": 5,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -83,6 +83,21 @@
         "ship",
         "space",
         "deploy"
+      ]
+    },
+    "server-down": {
+      "title": "Server Down",
+      "categories": [
+        "scenes",
+        "objects"
+      ],
+      "tags": [
+        "server",
+        "error",
+        "maintenance",
+        "sleep",
+        "offline",
+        "downtime"
       ]
     }
   },

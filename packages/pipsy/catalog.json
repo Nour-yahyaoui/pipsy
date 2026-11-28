@@ -103,6 +103,22 @@
         "space",
         "deploy"
       ]
+    },
+    {
+      "name": "server-down",
+      "title": "Server Down",
+      "categories": [
+        "scenes",
+        "objects"
+      ],
+      "tags": [
+        "server",
+        "error",
+        "maintenance",
+        "sleep",
+        "offline",
+        "downtime"
+      ]
     }
   ],
   "aliases": {}
