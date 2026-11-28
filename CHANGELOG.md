@@ -3,6 +3,23 @@
 All notable changes to Pipsy are documented here. This project follows
 semantic versioning.
 
+## 0.1.1 - 2026-11-28
+
+### Fixed
+
+- npm: the `@nour-yahyaouii/pipsy` 0.1.0 tarball shipped without the
+  generated `dist/` directory (the `rm -rf dist` cleanup intended for
+  the Python package ran inside `packages/pipsy`), so the ESM and
+  CommonJS entry points, the TypeScript declarations and the browser
+  global were missing. The 42 flat SVG copies, `catalog.json` and
+  `pipsy.css` were intact in 0.1.0. 0.1.1 restores the full 98-file
+  package.
+
+### Changed
+
+- npm distribution is scoped as `@nour-yahyaouii/pipsy`; the registry
+  rejects the unscoped `pipsy` name under its typosquat policy (E403).
+
 ## 0.1.0 - 2026-11-28
 
 ### Added

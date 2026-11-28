@@ -11,9 +11,9 @@ the 2,144-icon interface glyph library, and mirrors its conventions: canonical
 kebab-case names, compile-time Rust embedding, generated JavaScript & Python
 distributions and deterministic validation tooling.
 
-> **Status: under active development.** STYLE.md is locked in and the build
-> pipeline exists; illustrations are being drawn one commit at a time. Nothing
-> is published to npm, crates.io or PyPI yet — see RELEASE.md for the plan.
+> **Status: published.** Pipsy 0.1.x is live on crates.io (`pipsy`), npm
+> (`@nour-yahyaouii/pipsy`) and PyPI (`pipsy-py`) — see RELEASE.md for the
+> release process and CHANGELOG.md for what shipped.
 
 ## What's included
 

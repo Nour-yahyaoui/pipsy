@@ -49,7 +49,7 @@ const aliases = {
 };
 
 const names = Object.freeze(Object.keys(registry).sort());
-const version = "0.1.0";
+const version = "0.1.1";
 
 function get(name) {
   if (typeof name !== 'string') return undefined;

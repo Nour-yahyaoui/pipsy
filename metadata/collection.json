@@ -1,7 +1,7 @@
 {
   "name": "pipsy",
   "title": "Pipsy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Big, friendly 2D SVG illustrations for web apps: large scenes and characters with soft flat colors and rounded ink strokes.",
   "palette": {
     "--pipsy-primary": "#FF8A5B",

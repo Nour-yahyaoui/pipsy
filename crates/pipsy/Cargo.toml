@@ -1,6 +1,6 @@
 [package]
 name = "pipsy"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.70"
 description = "Big, friendly SVG illustrations for web apps: compile-time embedding, typed accessors and zero dependencies"

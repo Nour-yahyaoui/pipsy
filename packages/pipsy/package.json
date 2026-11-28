@@ -1,6 +1,6 @@
 {
   "name": "@nour-yahyaouii/pipsy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Big, friendly SVG illustrations for web apps. ESM, CommonJS, TypeScript declarations and zero runtime dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",

@@ -1,7 +1,7 @@
 # Release process
 
-**Pipsy is not published yet.** This file is the maintainer checklist for the
-future 0.1.0 (and later) releases. Use **Pipsy** for the product name,
+**Pipsy is published** to crates.io (`pipsy`), npm (`@nour-yahyaouii/pipsy`)
+and PyPI (`pipsy-py`). This file is the maintainer checklist for releases. Use **Pipsy** for the product name,
 **`pipsy`** for crates.io, **`@nour-yahyaouii/pipsy`** for npm (the unscoped
 `pipsy` name is rejected by the npm typosquat policy), **`pipsy-py`** for PyPI
 (which installs the `pipsy` Python module), `pipsy` for Rust and Python
