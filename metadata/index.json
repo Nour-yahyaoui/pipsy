@@ -2,31 +2,35 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 12,
+  "count": 13,
   "categories": {
+    "celebrations": {
+      "label": "Celebrations",
+      "description": "Parties, achievements, confetti and small moments of joy."
+    },
     "characters": {
       "label": "Characters",
       "description": "Mascots, people and friendly creatures with big heads and big eyes."
     },
-    "scenes": {
-      "label": "Scenes",
-      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
+    "communication": {
+      "label": "Communication",
+      "description": "Mail, chat bubbles, notifications and messages."
     },
-    "objects": {
-      "label": "Objects",
-      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
+    "math": {
+      "label": "Math",
+      "description": "The math pack: lesson illustrations with computed curves, monoline glyph symbols and CSS-variable theming (see MATH-PACK.md)."
     },
     "nature": {
       "label": "Nature",
       "description": "Weather, plants, landscapes and little bits of the outdoors."
     },
-    "celebrations": {
-      "label": "Celebrations",
-      "description": "Parties, achievements, confetti and small moments of joy."
+    "objects": {
+      "label": "Objects",
+      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
     },
-    "communication": {
-      "label": "Communication",
-      "description": "Mail, chat bubbles, notifications and messages."
+    "scenes": {
+      "label": "Scenes",
+      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
     }
   },
   "illustrations": {
@@ -204,6 +208,19 @@
         "success",
         "congrats",
         "star"
+      ]
+    },
+    "math-limit-approach": {
+      "title": "Limit Approach",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "limit",
+        "curve",
+        "approach",
+        "hole",
+        "calculus"
       ]
     }
   },

@@ -14,19 +14,24 @@
   },
   "categories": [
     {
+      "id": "celebrations",
+      "label": "Celebrations",
+      "description": "Parties, achievements, confetti and small moments of joy."
+    },
+    {
       "id": "characters",
       "label": "Characters",
       "description": "Mascots, people and friendly creatures with big heads and big eyes."
     },
     {
-      "id": "scenes",
-      "label": "Scenes",
-      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
+      "id": "communication",
+      "label": "Communication",
+      "description": "Mail, chat bubbles, notifications and messages."
     },
     {
-      "id": "objects",
-      "label": "Objects",
-      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
+      "id": "math",
+      "label": "Math",
+      "description": "The math pack: lesson illustrations with computed curves, monoline glyph symbols and CSS-variable theming (see MATH-PACK.md)."
     },
     {
       "id": "nature",
@@ -34,14 +39,14 @@
       "description": "Weather, plants, landscapes and little bits of the outdoors."
     },
     {
-      "id": "celebrations",
-      "label": "Celebrations",
-      "description": "Parties, achievements, confetti and small moments of joy."
+      "id": "objects",
+      "label": "Objects",
+      "description": "Single friendly objects: rockets, plants, cups, laptops and friends."
     },
     {
-      "id": "communication",
-      "label": "Communication",
-      "description": "Mail, chat bubbles, notifications and messages."
+      "id": "scenes",
+      "label": "Scenes",
+      "description": "Full multi-element illustrations for empty states, errors, onboarding and auth pages."
     }
   ],
   "illustrations": [
@@ -108,6 +113,23 @@
         "message",
         "thanks"
       ]
+    },
+    {
+      "name": "math-limit-approach",
+      "title": "Limit Approach",
+      "categories": [
+        "math"
+      ],
+      "tags": [
+        "limit",
+        "curve",
+        "approach",
+        "hole",
+        "calculus"
+      ],
+      "animated": true,
+      "viewbox": "0 0 400 300",
+      "source": "src/math/limit_approach.rs"
     },
     {
       "name": "not-found",

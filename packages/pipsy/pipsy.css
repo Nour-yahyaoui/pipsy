@@ -8,4 +8,16 @@
   --pipsy-ink: #2F2E41; /* dark ink */
   --pipsy-cream: #FFF6E9; /* cream */
   --pipsy-white: #FFFFFF; /* white */
+  --pipsy-soft: #FFF4E6; /* soft card background (math pack) */
+  --pipsy-skin-1: #F7D1B4; /* skin tone */
+  --pipsy-skin-2: #E8B48C; /* skin tone */
+  --pipsy-skin-3: #C98E68; /* skin tone */
+  --pipsy-skin-4: #9C6748; /* skin tone */
+  --pipsy-skin-5: #6E4630; /* skin tone */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pipsy-ink-dark: #F3E9FF;
+    --pipsy-soft-dark: #2A2238;
+  }
 }

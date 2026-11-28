@@ -9,7 +9,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'site', 'dist');
 const src = join(root, 'site', 'src');
 const catalogPath = join(root, 'packages', 'pipsy', 'catalog.json');
-const artDir = join(root, 'crates', 'pipsy', 'illustrations');
+// packages/pipsy/illustrations holds flat copies of every registered item
+// (crate-sourced SVGs and math-pack art extracted from its Rust sources).
+const artDir = join(root, 'packages', 'pipsy', 'illustrations');
 
 if (!existsSync(catalogPath)) {
   console.error('packages/pipsy/catalog.json is missing — run `npm run generate` first.');

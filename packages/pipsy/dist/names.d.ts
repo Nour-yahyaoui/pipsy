@@ -4,6 +4,7 @@ export type IllustrationName = "cat-nap" |
   "empty-inbox" |
   "ghost" |
   "love-letter" |
+  "math-limit-approach" |
   "not-found" |
   "party-popper" |
   "pip" |

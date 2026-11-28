@@ -26,6 +26,8 @@ pub const ALL: &[crate::Illustration] = &[
     crate::Illustration { name: "sunrise", title: "Sunrise", svg: include_str!("../illustrations/sunrise.svg"), categories: &["nature", "scenes"] },
     #[cfg(feature = "celebrations")]
     crate::Illustration { name: "trophy", title: "Trophy", svg: include_str!("../illustrations/trophy.svg"), categories: &["celebrations", "scenes"] },
+    #[cfg(feature = "math")]
+    crate::Illustration { name: "math-limit-approach", title: "Limit Approach", svg: crate::math::limit_approach::SVG, categories: &["math"] },
 ];
 
 /// Sorted canonical illustration names, aligned with `ALL`.
@@ -54,6 +56,8 @@ pub const NAMES: &[&str] = &[
     "sunrise",
     #[cfg(feature = "celebrations")]
     "trophy",
+    #[cfg(feature = "math")]
+    "math-limit-approach",
 ];
 
 /// Typed accessors, one const function per illustration. Kebab-case becomes
@@ -108,6 +112,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "celebrations")]
     pub const fn trophy() -> crate::Illustration { super::ALL[super::slot("trophy")] }
+    /// The `math-limit-approach` illustration (Limit Approach).
+    #[inline]
+    #[cfg(feature = "math")]
+    pub const fn math_limit_approach() -> crate::Illustration { super::ALL[super::slot("math-limit-approach")] }
     /// The `ghost` illustration (Not Found Ghost); alias of `not-found`.
     #[inline]
     #[cfg(feature = "scenes")]

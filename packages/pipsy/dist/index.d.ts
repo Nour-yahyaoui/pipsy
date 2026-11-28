@@ -21,3 +21,5 @@ export interface CreateOptions {
 }
 export declare function element(name: IllustrationName | string, options?: ElementOptions): SVGSVGElement | null;
 export declare function create(options?: CreateOptions): number;
+/** Raw SVG markup for the `math-limit-approach` illustration. */
+export declare const mathLimitApproach: string;
