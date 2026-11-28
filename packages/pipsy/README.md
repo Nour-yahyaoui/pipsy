@@ -1,4 +1,4 @@
-# pipsy (npm)
+# @nour-yahyaouii/pipsy
 
 **Big, friendly SVG illustrations for web apps. Zero runtime dependencies.**
 
@@ -8,13 +8,13 @@
 ## Install
 
 ```sh
-npm install pipsy
+npm install @nour-yahyaouii/pipsy
 ```
 
 ## ESM / TypeScript
 
 ```js
-import { create, get, element } from 'pipsy';
+import { create, get, element } from '@nour-yahyaouii/pipsy';
 
 create(); // renders every <i data-pipsy="rocket"></i> on the page
 const svg = get('rocket'); // raw SVG string, SSR-safe; undefined if missing
@@ -24,13 +24,13 @@ const node = element('rocket', { size: 320, label: 'Rocket' });
 ## CommonJS
 
 ```js
-const { get } = require('pipsy');
+const { get } = require('@nour-yahyaouii/pipsy');
 ```
 
 ## Plain HTML — no build step
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/pipsy@0.1.0/dist/global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nour-yahyaouii/pipsy@0.1.0/dist/global.js"></script>
 <i data-pipsy="rocket"></i>
 <i data-pipsy="empty-inbox" data-size="320" aria-label="Nothing here"></i>
 <script>

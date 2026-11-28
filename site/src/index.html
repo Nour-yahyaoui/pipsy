@@ -70,14 +70,14 @@
       <div class="code-cards">
         <article class="code-card">
           <header><span>Plain HTML</span><button class="copy-btn" data-copy-target="code-html" type="button"><i data-icon="copy" data-size="15"></i> Copy</button></header>
-          <pre id="code-html"><code>&lt;script src="https://cdn.jsdelivr.net/npm/pipsy/dist/global.js"&gt;&lt;/script&gt;
+          <pre id="code-html"><code>&lt;script src="https://cdn.jsdelivr.net/npm/@nour-yahyaouii/pipsy/dist/global.js"&gt;&lt;/script&gt;
 &lt;i data-pipsy="rocket"&gt;&lt;/i&gt;
 &lt;i data-pipsy="empty-inbox" data-size="320" aria-label="Nothing here"&gt;&lt;/i&gt;
 &lt;script&gt;Pipsy.create();&lt;/script&gt;</code></pre>
         </article>
         <article class="code-card">
           <header><span>ESM / TypeScript</span><button class="copy-btn" data-copy-target="code-esm" type="button"><i data-icon="copy" data-size="15"></i> Copy</button></header>
-          <pre id="code-esm"><code>import { create, get, element } from 'pipsy';
+          <pre id="code-esm"><code>import { create, get, element } from '@nour-yahyaouii/pipsy';
 
 create();                    // render every &lt;i data-pipsy&gt;
 const svg = get('rocket');   // raw SVG string, SSR-safe
@@ -102,7 +102,7 @@ tag = render("empty-inbox", size=320)          # SafeSvg (__html__)
         </article>
       </div>
       <p class="usage-note">
-        Install once: <code>npm install pipsy</code>, <code>pip install pipsy-py</code> or <code>cargo add pipsy</code> (once published).
+        Install once: <code>npm install @nour-yahyaouii/pipsy</code>, <code>pip install pipsy-py</code> or <code>cargo add pipsy</code> (once published).
         Every illustration is also a plain file: <code>pipsy/illustrations/rocket.svg</code>.
       </p>
     </section>

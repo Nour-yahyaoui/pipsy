@@ -4,7 +4,7 @@
 
 Pipsy is a library of large, cute, colorful 2D SVG illustrations — scenes,
 characters and objects for empty states, onboarding, auth pages and
-celebrations — published as a Rust crate (`pipsy`), an npm package (`pipsy`)
+celebrations — published as a Rust crate (`pipsy`), an npm package (`@nour-yahyaouii/pipsy`)
 and a PyPI package (`pipsy-py`), plus a landing page. It is the "big scenes and
 characters" sibling of [actix-icons](https://github.com/Nour-yahyaoui/actix-icons),
 the 2,144-icon interface glyph library, and mirrors its conventions: canonical
@@ -102,13 +102,13 @@ The JavaScript package covers ESM, CommonJS, a browser global and flat SVGs:
 
 ```html
 <script type="module">
-  import { create } from 'pipsy';
+  import { create } from '@nour-yahyaouii/pipsy';
   create(); // renders every <i data-pipsy="rocket"></i> on the page
 </script>
 ```
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/pipsy/dist/global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nour-yahyaouii/pipsy/dist/global.js"></script>
 <i data-pipsy="empty-inbox" data-size="320"></i>
 <script>Pipsy.create();</script>
 ```
