@@ -1,0 +1,39 @@
+[package]
+name = "pipsy"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Big, friendly SVG illustrations for web apps: compile-time embedding, typed accessors and zero dependencies"
+authors = ["Nour Yahyaoui"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Nour-yahyaoui/pipsy"
+homepage = "https://github.com/Nour-yahyaoui/pipsy"
+documentation = "https://docs.rs/pipsy"
+readme = "README.md"
+keywords = ["illustrations", "svg", "ui", "web", "no-std"]
+categories = ["no-std", "web-programming", "gui"]
+include = [
+    "src/**",
+    "illustrations/*.svg",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "Cargo.toml",
+]
+
+[dependencies]
+
+[features]
+default = ["full"]
+# `full` enables every category. Each category feature compiles in only the
+# illustrations whose primary category matches, trimming embedded SVG bytes.
+full = ["characters", "scenes", "objects", "nature", "celebrations", "communication"]
+characters = []
+scenes = []
+objects = []
+nature = []
+celebrations = []
+communication = []
+
+[package.metadata.docs.rs]
+all-features = true

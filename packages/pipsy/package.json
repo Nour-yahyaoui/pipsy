@@ -1,0 +1,56 @@
+{
+  "name": "pipsy",
+  "version": "0.1.0",
+  "description": "Big, friendly SVG illustrations for web apps. ESM, CommonJS, TypeScript declarations and zero runtime dependencies.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./illustrations/*.svg": "./illustrations/*.svg",
+    "./catalog.json": "./catalog.json",
+    "./pipsy.css": "./pipsy.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "illustrations",
+    "catalog.json",
+    "pipsy.css",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nour-yahyaoui/pipsy.git",
+    "directory": "packages/pipsy"
+  },
+  "homepage": "https://github.com/Nour-yahyaoui/pipsy#readme",
+  "bugs": {
+    "url": "https://github.com/Nour-yahyaoui/pipsy/issues"
+  },
+  "keywords": [
+    "illustrations",
+    "svg",
+    "empty-states",
+    "html",
+    "react",
+    "vue",
+    "rust"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
