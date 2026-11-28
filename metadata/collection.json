@@ -234,5 +234,10 @@
       ]
     }
   ],
-  "aliases": []
+  "aliases": [
+    {
+      "from": "ghost",
+      "to": "not-found"
+    }
+  ]
 }

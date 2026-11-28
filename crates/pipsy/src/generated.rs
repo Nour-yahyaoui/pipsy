@@ -108,6 +108,10 @@ pub mod art {
     #[inline]
     #[cfg(feature = "celebrations")]
     pub const fn trophy() -> crate::Illustration { super::ALL[super::slot("trophy")] }
+    /// The `ghost` illustration (Not Found Ghost); alias of `not-found`.
+    #[inline]
+    #[cfg(feature = "scenes")]
+    pub const fn ghost() -> crate::Illustration { super::ALL[super::slot("not-found")] }
 }
 
 /// Const lower-bound index of `name` in `NAMES`; accessors pass canonical names.
@@ -140,5 +144,8 @@ const fn name_lt(a: &str, b: &str) -> bool {
 }
 
 pub(crate) fn resolve_alias(name: &str) -> &str {
-    name
+    match name {
+        "ghost" => "not-found",
+        _ => name,
+    }
 }

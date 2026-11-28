@@ -234,5 +234,7 @@
       ]
     }
   ],
-  "aliases": {}
+  "aliases": {
+    "ghost": "not-found"
+  }
 }

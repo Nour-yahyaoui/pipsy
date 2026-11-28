@@ -2,6 +2,7 @@
 export type IllustrationName = "cat-nap" |
   "cloud-rain" |
   "empty-inbox" |
+  "ghost" |
   "love-letter" |
   "not-found" |
   "party-popper" |
