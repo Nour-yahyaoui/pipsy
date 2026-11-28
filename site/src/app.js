@@ -139,7 +139,7 @@ document.addEventListener('click', async (event) => {
       await copySvg(name);
       break;
     case 'copy-html': {
-      const html = `<img src="https://cdn.jsdelivr.net/npm/pipsy/illustrations/${name}.svg" alt="${item.title}" width="320" height="320">`;
+      const html = `<img src="https://cdn.jsdelivr.net/npm/@nour-yahyaouii/pipsy/illustrations/${name}.svg" alt="${item.title}" width="320" height="320">`;
       await copyText(html, `Copied <img> snippet for ${name}`);
       break;
     }
