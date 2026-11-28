@@ -1,11 +1,23 @@
 # site/ — the Pipsy landing page
 
-A static, dependency-free landing page that showcases the collection: browse
-by category, preview sizes, copy SVG/HTML/Rust/JS snippets. It consumes the
-same canonical SVGs from `crates/pipsy/illustrations/` (via the generator) and
-serves them same-origin, so it works offline and behind any static host.
+A static, dependency-free landing page: browse and search the collection,
+filter by category, copy SVG/HTML/Rust/JS snippets and download individual
+SVGs. It consumes the **same canonical sources** as every other distribution —
+`crates/pipsy/illustrations/` and the generated `catalog.json` — via
+`scripts/build-site.mjs` (never hand-copied).
 
-Planned for the site phase, after the first illustrations exist (there is
-nothing to show before then). It will ship with a `vercel.json` for automatic
-deploys, mirroring actix-icons' website conventions: bind to `0.0.0.0`, accept
-preview hosts, no backend, no environment variables.
+## Build and serve
+
+```sh
+npm run generate   # validate artwork and refresh the catalog
+npm run build:site # build site/dist from site/src + canonical assets
+npm run dev        # serve site/dist on 0.0.0.0:3000 (PORT to change)
+```
+
+The server (`scripts/serve.mjs`) has no dependencies, serves only same-origin
+relative assets, and falls back to the landing page for unknown paths.
+
+## Deploy
+
+`vercel.json` builds with `npm run build:site` and publishes `site/dist` to any
+static host. No backend, no environment variables.

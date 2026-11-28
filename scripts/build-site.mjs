@@ -1,0 +1,35 @@
+// Build the static landing page into site/dist (deterministic, no timestamps).
+// Consumes the same canonical sources as every other distribution:
+// site/src (hand-written) + packages/pipsy/catalog.json + crate illustrations.
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'site', 'dist');
+const src = join(root, 'site', 'src');
+const catalogPath = join(root, 'packages', 'pipsy', 'catalog.json');
+const artDir = join(root, 'crates', 'pipsy', 'illustrations');
+
+if (!existsSync(catalogPath)) {
+  console.error('packages/pipsy/catalog.json is missing — run `npm run generate` first.');
+  process.exit(1);
+}
+
+const catalog = readFileSync(catalogPath, 'utf8');
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(join(dist, 'assets', 'illustrations'), { recursive: true });
+
+cpSync(src, dist, { recursive: true });
+writeFileSync(join(dist, 'assets', 'catalog.json'), catalog);
+
+let count = 0;
+for (const file of readdirSync(artDir).sort()) {
+  if (file.endsWith('.svg')) {
+    cpSync(join(artDir, file), join(dist, 'assets', 'illustrations', file));
+    count += 1;
+  }
+}
+
+const parsed = JSON.parse(catalog);
+console.log(`Built site/dist: ${count} illustration(s), ${parsed.aliases ? Object.keys(parsed.aliases).length : 0} alias(es), catalog v${parsed.version}.`);
