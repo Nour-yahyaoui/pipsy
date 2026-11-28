@@ -24,10 +24,12 @@ mod tests {
         196.0 - 96.0 / x
     }
 
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {

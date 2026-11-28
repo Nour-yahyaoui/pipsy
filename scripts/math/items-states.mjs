@@ -3,12 +3,14 @@ import { glyph, num, num2 } from './lib.mjs';
 import { baseCss, mathSvg } from './common.mjs';
 
 const RUST_FMT = `
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
 `;
 const RUST_FMT2 = `
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
@@ -173,8 +175,7 @@ ${RUST_FMT}${RUST_FMT2}
 
     #[test]
     fn twelve_ticks_mark_the_minutes() {
-        let ticks = SVG.split("__tick").count() - 1;
-        assert_eq!(ticks, 12);
+        assert_eq!(SVG.matches("<path class=\\"timer-challenge__tick\\"").count(), 12);
     }
 
     #[test]

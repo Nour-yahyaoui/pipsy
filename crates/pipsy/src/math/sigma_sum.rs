@@ -20,7 +20,8 @@ mod tests {
 
     #[test]
     fn fifteen_blocks_in_five_rows() {
-        assert_eq!(SVG.matches("<rect class=\"math-sigma-sum__").count(), 15);
+        assert_eq!(SVG.matches("<rect class=\"math-sigma-sum__shape\"").count(), 9, "plain blocks");
+        assert_eq!(SVG.matches("<rect class=\"math-sigma-sum__shape4\"").count(), 6, "accent blocks");
         for (row, count) in [(1usize, 1), (2, 2), (3, 3), (4, 4), (5, 5)] {
             let group = SVG.split(&format!("math-sigma-sum__row{}\">", row)).nth(1).unwrap().split("</g>").next().unwrap();
             assert_eq!(group.matches("<rect").count(), count, "row {} blocks", row);

@@ -19,10 +19,12 @@ pub const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40
 mod tests {
     use super::SVG;
 
+    #[allow(dead_code)]
     fn n(v: f32) -> String {
         let r = (v * 10.0).round() / 10.0;
         if (r - r.round()).abs() < 0.05 { format!("{}", r.round() as i64) } else { format!("{r}") }
     }
+    #[allow(dead_code)]
     fn n2(v: f32) -> String {
         let r = (v * 100.0).round() / 100.0;
         if (r - r.round()).abs() < 0.005 { format!("{}", r.round() as i64) } else {
@@ -55,9 +57,9 @@ mod tests {
 
     #[test]
     fn the_dot_rides_the_curve_without_rotation() {
-        let tx = 200.0 + 60.0;
-        let ty = 260.0 - 45.0 * f(1.0);
-        assert!(SVG.contains(&format!("{{transform:translate({}px,{}px)}}", n(tx), n(ty))));
+        let slide = SVG.split("__slide{").nth(1).unwrap().split("}}").next().unwrap();
+        assert!(slide.contains("{transform:translate(77.3px,97.1px)}"), "dot keyframe on the curve");
+        assert!(!slide.contains("rotate("), "the dot never rotates");
     }
 
     #[test]

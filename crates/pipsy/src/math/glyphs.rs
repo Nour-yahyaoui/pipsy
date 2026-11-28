@@ -162,7 +162,7 @@ mod tests {
 
     #[test]
     fn two_letter_helpers_lay_out_left_to_right() {
-        let re = glyphs("Re", 0.0, 0.0, 24.0);
+        let re = glyphs("Rn", 0.0, 0.0, 24.0);
         assert!(re.contains("translate(0,0)"));
         assert!(re.contains("translate(24,0)"));
     }

@@ -6,30 +6,14 @@ pub const ALL: &[crate::Illustration] = &[
     crate::Illustration { name: "cat-nap", title: "Cat Nap", svg: include_str!("../illustrations/cat-nap.svg"), categories: &["characters", "scenes"] },
     #[cfg(feature = "nature")]
     crate::Illustration { name: "cloud-rain", title: "Cloud with Rain", svg: include_str!("../illustrations/cloud-rain.svg"), categories: &["nature", "scenes"] },
-    #[cfg(feature = "scenes")]
-    crate::Illustration { name: "empty-inbox", title: "Empty Inbox", svg: include_str!("../illustrations/empty-inbox.svg"), categories: &["scenes", "communication"] },
-    #[cfg(feature = "communication")]
-    crate::Illustration { name: "love-letter", title: "Love Letter", svg: include_str!("../illustrations/love-letter.svg"), categories: &["communication", "scenes"] },
-    #[cfg(feature = "scenes")]
-    crate::Illustration { name: "not-found", title: "Not Found Ghost", svg: include_str!("../illustrations/not-found.svg"), categories: &["scenes", "characters"] },
-    #[cfg(feature = "celebrations")]
-    crate::Illustration { name: "party-popper", title: "Party Popper", svg: include_str!("../illustrations/party-popper.svg"), categories: &["celebrations", "characters"] },
-    #[cfg(feature = "characters")]
-    crate::Illustration { name: "pip", title: "Pip the Mascot", svg: include_str!("../illustrations/pip.svg"), categories: &["characters"] },
-    #[cfg(feature = "objects")]
-    crate::Illustration { name: "potted-plant", title: "Potted Plant", svg: include_str!("../illustrations/potted-plant.svg"), categories: &["objects", "nature"] },
-    #[cfg(feature = "objects")]
-    crate::Illustration { name: "rocket", title: "Rocket", svg: include_str!("../illustrations/rocket.svg"), categories: &["objects", "scenes"] },
-    #[cfg(feature = "scenes")]
-    crate::Illustration { name: "server-down", title: "Server Down", svg: include_str!("../illustrations/server-down.svg"), categories: &["scenes", "objects"] },
-    #[cfg(feature = "nature")]
-    crate::Illustration { name: "sunrise", title: "Sunrise", svg: include_str!("../illustrations/sunrise.svg"), categories: &["nature", "scenes"] },
-    #[cfg(feature = "celebrations")]
-    crate::Illustration { name: "trophy", title: "Trophy", svg: include_str!("../illustrations/trophy.svg"), categories: &["celebrations", "scenes"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "correct-answer", title: "Correct Answer", svg: crate::math::correct_answer::SVG, categories: &["math"] },
+    #[cfg(feature = "scenes")]
+    crate::Illustration { name: "empty-inbox", title: "Empty Inbox", svg: include_str!("../illustrations/empty-inbox.svg"), categories: &["scenes", "communication"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "exam-success", title: "Exam Success", svg: crate::math::exam_success::SVG, categories: &["math"] },
+    #[cfg(feature = "communication")]
+    crate::Illustration { name: "love-letter", title: "Love Letter", svg: include_str!("../illustrations/love-letter.svg"), categories: &["communication", "scenes"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "math-complex-plane", title: "Complex Plane", svg: crate::math::complex_plane::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
@@ -70,6 +54,12 @@ pub const ALL: &[crate::Illustration] = &[
     crate::Illustration { name: "math-unit-circle", title: "Unit Circle", svg: crate::math::unit_circle::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "math-vectors", title: "Vectors", svg: crate::math::vectors::SVG, categories: &["math"] },
+    #[cfg(feature = "scenes")]
+    crate::Illustration { name: "not-found", title: "Not Found Ghost", svg: include_str!("../illustrations/not-found.svg"), categories: &["scenes", "characters"] },
+    #[cfg(feature = "celebrations")]
+    crate::Illustration { name: "party-popper", title: "Party Popper", svg: include_str!("../illustrations/party-popper.svg"), categories: &["celebrations", "characters"] },
+    #[cfg(feature = "characters")]
+    crate::Illustration { name: "pip", title: "Pip the Mascot", svg: include_str!("../illustrations/pip.svg"), categories: &["characters"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "pipsy-calculating", title: "Pipsy Calculating", svg: crate::math::pipsy_calculating::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
@@ -80,12 +70,22 @@ pub const ALL: &[crate::Illustration] = &[
     crate::Illustration { name: "pipsy-teaching", title: "Pipsy Teaching", svg: crate::math::pipsy_teaching::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "pipsy-thinking", title: "Pipsy Thinking", svg: crate::math::pipsy_thinking::SVG, categories: &["math"] },
+    #[cfg(feature = "objects")]
+    crate::Illustration { name: "potted-plant", title: "Potted Plant", svg: include_str!("../illustrations/potted-plant.svg"), categories: &["objects", "nature"] },
+    #[cfg(feature = "objects")]
+    crate::Illustration { name: "rocket", title: "Rocket", svg: include_str!("../illustrations/rocket.svg"), categories: &["objects", "scenes"] },
+    #[cfg(feature = "scenes")]
+    crate::Illustration { name: "server-down", title: "Server Down", svg: include_str!("../illustrations/server-down.svg"), categories: &["scenes", "objects"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "student-calculating", title: "Student Calculating", svg: crate::math::student_calculating::SVG, categories: &["math"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "student-thinking", title: "Student Thinking", svg: crate::math::student_thinking::SVG, categories: &["math"] },
+    #[cfg(feature = "nature")]
+    crate::Illustration { name: "sunrise", title: "Sunrise", svg: include_str!("../illustrations/sunrise.svg"), categories: &["nature", "scenes"] },
     #[cfg(feature = "math")]
     crate::Illustration { name: "timer-challenge", title: "Timer Challenge", svg: crate::math::timer_challenge::SVG, categories: &["math"] },
+    #[cfg(feature = "celebrations")]
+    crate::Illustration { name: "trophy", title: "Trophy", svg: include_str!("../illustrations/trophy.svg"), categories: &["celebrations", "scenes"] },
 ];
 
 /// Sorted canonical illustration names, aligned with `ALL`.
@@ -94,30 +94,14 @@ pub const NAMES: &[&str] = &[
     "cat-nap",
     #[cfg(feature = "nature")]
     "cloud-rain",
-    #[cfg(feature = "scenes")]
-    "empty-inbox",
-    #[cfg(feature = "communication")]
-    "love-letter",
-    #[cfg(feature = "scenes")]
-    "not-found",
-    #[cfg(feature = "celebrations")]
-    "party-popper",
-    #[cfg(feature = "characters")]
-    "pip",
-    #[cfg(feature = "objects")]
-    "potted-plant",
-    #[cfg(feature = "objects")]
-    "rocket",
-    #[cfg(feature = "scenes")]
-    "server-down",
-    #[cfg(feature = "nature")]
-    "sunrise",
-    #[cfg(feature = "celebrations")]
-    "trophy",
     #[cfg(feature = "math")]
     "correct-answer",
+    #[cfg(feature = "scenes")]
+    "empty-inbox",
     #[cfg(feature = "math")]
     "exam-success",
+    #[cfg(feature = "communication")]
+    "love-letter",
     #[cfg(feature = "math")]
     "math-complex-plane",
     #[cfg(feature = "math")]
@@ -158,6 +142,12 @@ pub const NAMES: &[&str] = &[
     "math-unit-circle",
     #[cfg(feature = "math")]
     "math-vectors",
+    #[cfg(feature = "scenes")]
+    "not-found",
+    #[cfg(feature = "celebrations")]
+    "party-popper",
+    #[cfg(feature = "characters")]
+    "pip",
     #[cfg(feature = "math")]
     "pipsy-calculating",
     #[cfg(feature = "math")]
@@ -168,12 +158,22 @@ pub const NAMES: &[&str] = &[
     "pipsy-teaching",
     #[cfg(feature = "math")]
     "pipsy-thinking",
+    #[cfg(feature = "objects")]
+    "potted-plant",
+    #[cfg(feature = "objects")]
+    "rocket",
+    #[cfg(feature = "scenes")]
+    "server-down",
     #[cfg(feature = "math")]
     "student-calculating",
     #[cfg(feature = "math")]
     "student-thinking",
+    #[cfg(feature = "nature")]
+    "sunrise",
     #[cfg(feature = "math")]
     "timer-challenge",
+    #[cfg(feature = "celebrations")]
+    "trophy",
 ];
 
 /// Typed accessors, one const function per illustration. Kebab-case becomes
@@ -188,54 +188,22 @@ pub mod art {
     #[inline]
     #[cfg(feature = "nature")]
     pub const fn cloud_rain() -> crate::Illustration { super::ALL[super::slot("cloud-rain")] }
-    /// The `empty-inbox` illustration (Empty Inbox).
-    #[inline]
-    #[cfg(feature = "scenes")]
-    pub const fn empty_inbox() -> crate::Illustration { super::ALL[super::slot("empty-inbox")] }
-    /// The `love-letter` illustration (Love Letter).
-    #[inline]
-    #[cfg(feature = "communication")]
-    pub const fn love_letter() -> crate::Illustration { super::ALL[super::slot("love-letter")] }
-    /// The `not-found` illustration (Not Found Ghost).
-    #[inline]
-    #[cfg(feature = "scenes")]
-    pub const fn not_found() -> crate::Illustration { super::ALL[super::slot("not-found")] }
-    /// The `party-popper` illustration (Party Popper).
-    #[inline]
-    #[cfg(feature = "celebrations")]
-    pub const fn party_popper() -> crate::Illustration { super::ALL[super::slot("party-popper")] }
-    /// The `pip` illustration (Pip the Mascot).
-    #[inline]
-    #[cfg(feature = "characters")]
-    pub const fn pip() -> crate::Illustration { super::ALL[super::slot("pip")] }
-    /// The `potted-plant` illustration (Potted Plant).
-    #[inline]
-    #[cfg(feature = "objects")]
-    pub const fn potted_plant() -> crate::Illustration { super::ALL[super::slot("potted-plant")] }
-    /// The `rocket` illustration (Rocket).
-    #[inline]
-    #[cfg(feature = "objects")]
-    pub const fn rocket() -> crate::Illustration { super::ALL[super::slot("rocket")] }
-    /// The `server-down` illustration (Server Down).
-    #[inline]
-    #[cfg(feature = "scenes")]
-    pub const fn server_down() -> crate::Illustration { super::ALL[super::slot("server-down")] }
-    /// The `sunrise` illustration (Sunrise).
-    #[inline]
-    #[cfg(feature = "nature")]
-    pub const fn sunrise() -> crate::Illustration { super::ALL[super::slot("sunrise")] }
-    /// The `trophy` illustration (Trophy).
-    #[inline]
-    #[cfg(feature = "celebrations")]
-    pub const fn trophy() -> crate::Illustration { super::ALL[super::slot("trophy")] }
     /// The `correct-answer` illustration (Correct Answer).
     #[inline]
     #[cfg(feature = "math")]
     pub const fn correct_answer() -> crate::Illustration { super::ALL[super::slot("correct-answer")] }
+    /// The `empty-inbox` illustration (Empty Inbox).
+    #[inline]
+    #[cfg(feature = "scenes")]
+    pub const fn empty_inbox() -> crate::Illustration { super::ALL[super::slot("empty-inbox")] }
     /// The `exam-success` illustration (Exam Success).
     #[inline]
     #[cfg(feature = "math")]
     pub const fn exam_success() -> crate::Illustration { super::ALL[super::slot("exam-success")] }
+    /// The `love-letter` illustration (Love Letter).
+    #[inline]
+    #[cfg(feature = "communication")]
+    pub const fn love_letter() -> crate::Illustration { super::ALL[super::slot("love-letter")] }
     /// The `math-complex-plane` illustration (Complex Plane).
     #[inline]
     #[cfg(feature = "math")]
@@ -316,6 +284,18 @@ pub mod art {
     #[inline]
     #[cfg(feature = "math")]
     pub const fn math_vectors() -> crate::Illustration { super::ALL[super::slot("math-vectors")] }
+    /// The `not-found` illustration (Not Found Ghost).
+    #[inline]
+    #[cfg(feature = "scenes")]
+    pub const fn not_found() -> crate::Illustration { super::ALL[super::slot("not-found")] }
+    /// The `party-popper` illustration (Party Popper).
+    #[inline]
+    #[cfg(feature = "celebrations")]
+    pub const fn party_popper() -> crate::Illustration { super::ALL[super::slot("party-popper")] }
+    /// The `pip` illustration (Pip the Mascot).
+    #[inline]
+    #[cfg(feature = "characters")]
+    pub const fn pip() -> crate::Illustration { super::ALL[super::slot("pip")] }
     /// The `pipsy-calculating` illustration (Pipsy Calculating).
     #[inline]
     #[cfg(feature = "math")]
@@ -336,6 +316,18 @@ pub mod art {
     #[inline]
     #[cfg(feature = "math")]
     pub const fn pipsy_thinking() -> crate::Illustration { super::ALL[super::slot("pipsy-thinking")] }
+    /// The `potted-plant` illustration (Potted Plant).
+    #[inline]
+    #[cfg(feature = "objects")]
+    pub const fn potted_plant() -> crate::Illustration { super::ALL[super::slot("potted-plant")] }
+    /// The `rocket` illustration (Rocket).
+    #[inline]
+    #[cfg(feature = "objects")]
+    pub const fn rocket() -> crate::Illustration { super::ALL[super::slot("rocket")] }
+    /// The `server-down` illustration (Server Down).
+    #[inline]
+    #[cfg(feature = "scenes")]
+    pub const fn server_down() -> crate::Illustration { super::ALL[super::slot("server-down")] }
     /// The `student-calculating` illustration (Student Calculating).
     #[inline]
     #[cfg(feature = "math")]
@@ -344,10 +336,18 @@ pub mod art {
     #[inline]
     #[cfg(feature = "math")]
     pub const fn student_thinking() -> crate::Illustration { super::ALL[super::slot("student-thinking")] }
+    /// The `sunrise` illustration (Sunrise).
+    #[inline]
+    #[cfg(feature = "nature")]
+    pub const fn sunrise() -> crate::Illustration { super::ALL[super::slot("sunrise")] }
     /// The `timer-challenge` illustration (Timer Challenge).
     #[inline]
     #[cfg(feature = "math")]
     pub const fn timer_challenge() -> crate::Illustration { super::ALL[super::slot("timer-challenge")] }
+    /// The `trophy` illustration (Trophy).
+    #[inline]
+    #[cfg(feature = "celebrations")]
+    pub const fn trophy() -> crate::Illustration { super::ALL[super::slot("trophy")] }
     /// The `ghost` illustration (Not Found Ghost); alias of `not-found`.
     #[inline]
     #[cfg(feature = "scenes")]
