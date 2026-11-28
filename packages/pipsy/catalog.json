@@ -46,6 +46,22 @@
   ],
   "illustrations": [
     {
+      "name": "cloud-rain",
+      "title": "Cloud with Rain",
+      "categories": [
+        "nature",
+        "scenes"
+      ],
+      "tags": [
+        "cloud",
+        "rain",
+        "weather",
+        "sad-but-ok",
+        "refresh",
+        "release"
+      ]
+    },
+    {
       "name": "empty-inbox",
       "title": "Empty Inbox",
       "categories": [

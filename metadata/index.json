@@ -2,7 +2,7 @@
   "name": "pipsy",
   "title": "Pipsy",
   "version": "0.1.0",
-  "count": 7,
+  "count": 8,
   "categories": {
     "characters": {
       "label": "Characters",
@@ -30,6 +30,21 @@
     }
   },
   "illustrations": {
+    "cloud-rain": {
+      "title": "Cloud with Rain",
+      "categories": [
+        "nature",
+        "scenes"
+      ],
+      "tags": [
+        "cloud",
+        "rain",
+        "weather",
+        "sad-but-ok",
+        "refresh",
+        "release"
+      ]
+    },
     "empty-inbox": {
       "title": "Empty Inbox",
       "categories": [
