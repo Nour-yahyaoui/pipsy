@@ -1,0 +1,12 @@
+# Pipsy landing page: a static site with no framework.
+# `generate` (Python 3, standard library only) validates the artwork and
+# refreshes the catalog; `build:site` (Node) assembles site/dist from site/src
+# and the canonical assets. Netlify runs `npm install` from package-lock.json
+# before the command.
+[build]
+  command = "npm run generate && npm run build:site"
+  publish = "site/dist"
+
+[build.environment]
+  # package.json requires Node >= 20.
+  NODE_VERSION = "24"
